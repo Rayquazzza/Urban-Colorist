@@ -1,0 +1,144 @@
+:root {
+}
+
+#node-border {
+    background-color: rgb(60, 60, 60);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+#input {
+    align-items: center;
+}
+
+#output {
+    align-items: center;
+}
+
+#selection-border {
+    border-left-color: rgb(7, 108, 255);
+    border-right-color: rgb(7, 108, 255);
+    border-top-color: rgb(7, 108, 255);
+    border-bottom-color: rgb(7, 108, 255);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+:hover > #selection-border {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+:selected > #selection-border {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+:hover:selected > #selection-border {
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.node {
+    min-width: 150px;
+    max-width: 150px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    max-height: none;
+}
+
+#title {
+    -unity-font-style: bold;
+    font-size: 16px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+#title-label {
+    align-items: center;
+   -unity-font-definition: url("project://database/Assets/_Project/Core/Fonts/Minecraft.ttf?fileID=12800000&guid=efd05f1094afc4548873aa246a89bf93&type=3#Minecraft");
+    -unity-text-align: upper-center;
+    text-overflow: clip;
+    white-space: normal;
+    height: auto;
+    flex-shrink: 0;
+}
+
+#divider {
+    min-height: 1px;
+    background-color: rgb(70, 70, 70);
+}
+
+.action #input {
+    background-color: rgb(89, 201, 165);
+}
+
+.composite #input {
+    background-color: rgb(252, 159, 91);
+}
+
+.decorator #input {
+    background-color: rgb(197, 137, 232);
+}
+
+.root #input {
+    background-color: rgb(51, 101, 138);
+    min-height: 20px;
+}
+
+#node-state {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+}
+
+.running #node-state {
+    background-color: rgb(255, 169, 0);
+}
+
+.success #node-state {
+    background-color: rgb(59, 255, 0);
+}
+
+.failure #node-state {
+    background-color: rgba(255, 18, 0, 0.671);
+}
+
+#description {
+    -unity-text-align: upper-center;
+}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7139171992072080273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5f53ae4f0829ef48b1dc4617d02caae, type: 3}
+  m_Name: New Schematic_RootNode
+  m_EditorClassIdentifier: GraphView.Runtime::RootNode
+  state: 0
+  started: 0
+  guid: 3df940f68dbab284e9a19ad8163d7429
+  position: {x: 0, y: 0}
+  child: {fileID: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6a0dcc457add04ea929e8bfab77c23, type: 3}
+  m_Name: New Schematic
+  m_EditorClassIdentifier: GraphView.Runtime::Schematic
+  rootNode: {fileID: -7139171992072080273}
+  treeState: 0
+  nodes:
+  - {fileID: -7139171992072080273}
+  blackboardEntries: []
