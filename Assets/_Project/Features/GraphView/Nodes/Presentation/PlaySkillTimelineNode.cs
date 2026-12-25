@@ -12,30 +12,30 @@ public class PlaySkillTimelineNode : ActionNode
 
     public override void OnStart()
     {
-//#if UNITY_EDITOR
-//        var owningSchematic = SchematicLookup.FindOwningSchematic(this);
-//        if (owningSchematic != null)
-//            ValidateExpectedSignals(owningSchematic);
-//#endif
+#if UNITY_EDITOR
+        var owningSchematic = SchematicLookup.FindOwningSchematic(this);
+        if (owningSchematic != null)
+            ValidateExpectedSignals(owningSchematic);
+#endif
 
-//        director = Object.FindFirstObjectByType<PlayableDirector>();
+        director = Object.FindFirstObjectByType<PlayableDirector>();
 
-//        var receiver = director.GetComponent<SignalReceiver>();
-//        if (receiver == null)
-//            receiver = director.gameObject.AddComponent<SignalReceiver>();
-//        receiver.Setup(blackBoard);
+        var receiver = director.GetComponent<TimelineSignalBridge>();
+        if (receiver == null)
+            receiver = director.gameObject.AddComponent<TimelineSignalBridge>();
+        receiver.Setup(blackBoard);
 
-//        SkillTimelineBinder.Bind(director, timeline, blackBoard);
-//        ExposedReferenceBinder.BindAll(director, timeline, blackBoard);
+        SkillTimelineBinder.Bind(director, timeline, blackBoard);
+        ExposedReferenceBinder.BindAll(director, timeline, blackBoard);
 
-//        var signalTracks = timeline.GetOutputTracks().Where(t => t is SignalTrack);
-//        foreach (var track in signalTracks)
-//            director.SetGenericBinding(track, receiver.gameObject);
+        var signalTracks = timeline.GetOutputTracks().Where(t => t is SignalTrack);
+        foreach (var track in signalTracks)
+            director.SetGenericBinding(track, receiver.gameObject);
 
-//        director.playableAsset = timeline;
-//        director.Play();
-//        isPlaying = true;
-//        director.stopped += OnDirectorStopped;
+        director.playableAsset = timeline;
+        director.Play();
+        isPlaying = true;
+        director.stopped += OnDirectorStopped;
     }
 
 #if UNITY_EDITOR
