@@ -1,0 +1,135 @@
+:root {
+    --card-width: 140px;
+    --card-height: 200px;
+}
+
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+}
+
+#hand-container {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;          /* Distance depuis le bas de l'écran */
+    height: 220px;         /* Hauteur réservée pour la main */
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end; /* Aligne les cartes vers le bas du conteneur */
+}
+
+.health-bar {
+    width: 300px;
+    height: 28px;
+    position: relative;
+}
+
+.health-bar__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+.health-bar__back {
+    right: 0; /* Prend toujours 100% de la largeur */
+}
+
+.health-bar__fill {
+    width: 100%; /* Modifié en C# entre 0% et 100% */
+    transition-property: width;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.health-bar__cap {
+    width: 14px; /* Ajuste selon la largeur réelle de tes sprites Left/Right */
+    height: 100%;
+    flex-shrink: 0;
+    background-size: 100% 100%;
+}
+
+.health-bar__mid {
+    flex-grow: 1; /* Remplit tout l'espace entre les deux bouts */
+    height: 100%;
+    background-size: 100% 100%;
+}
+
+.health-bar__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-text-align: middle-center;
+    color: white;
+    -unity-font-style: bold;
+}
+
+#combo-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    translate: -50% 0;
+}
+
+.combo-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 18px;
+    background-color: rgba(18, 18, 20, 0.92);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+}
+
+.combo-bar__item {
+    color: rgb(230, 230, 230);
+    font-size: 16px;
+    margin: 0;
+    padding: 0 2px;
+    transition-property: color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.combo-bar__item--active {
+    color: rgb(245, 197, 66);
+    -unity-font-style: bold;
+}
+
+.combo-bar__separator {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 16px;
+    margin: 0 6px;
+    padding: 0;
+}
+
+.timer-bar {
+    width: 300px;
+    height: 18px;
+    position: relative;
+}
+
+.timer-bar__fill {
+    width: 100%;
+    transition-duration: 0s; /* Mise à jour frame par frame sans inertie */
+}
+
+.timer-bar__label {
+    font-size: 12px;
+}
+
+#ai-timer-bar {
+    position: absolute;
+    top: 64px;   /* Ajuste si tu as déplacé ou redimensionné #ai-hp-bar */
+    right: 30px; /* Remplace par left: 30px si ta barre ennemie est à gauche */
+}
