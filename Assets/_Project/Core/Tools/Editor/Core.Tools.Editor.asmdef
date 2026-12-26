@@ -1,0 +1,18 @@
+{
+    "name": "Core.Tools.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:bd402d0bdfedbc64698348d7dda229c3"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
