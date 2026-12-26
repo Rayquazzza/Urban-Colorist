@@ -6,7 +6,9 @@ public interface IBattler
     int MaxHealth { get; }
     bool IsDead { get; }
 
-    event Action<int, int> OnHealthChanged; 
+    event Action<int, int> OnHealthChanged;
+    event Action<int> OnDamaged;
+    event Action OnDied;
 
     bool TakeDamage(int damage); 
 }

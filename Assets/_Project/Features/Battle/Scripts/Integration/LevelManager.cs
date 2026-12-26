@@ -45,6 +45,8 @@ public sealed class LevelManager : MonoBehaviour
     private BattlerHud _playerHud;
     private BattlerHud _enemyHud;
     private EnemyTimerHud _enemyTimerHud;
+    private BattlerAnimationPresenter _playerAnim;
+    private BattlerAnimationPresenter _enemyAnim;
     private BattlePresenter _battlePresenter;
 
     private void Start() => Build();
@@ -62,6 +64,8 @@ public sealed class LevelManager : MonoBehaviour
         _enemyTimerHud?.Dispose();
         _playerHud?.Dispose();
         _enemyHud?.Dispose();
+        _playerAnim?.Dispose();
+        _enemyAnim?.Dispose();
     }
 
     private void Build()
@@ -100,6 +104,8 @@ public sealed class LevelManager : MonoBehaviour
         _playerHud = new BattlerHud(player, root.Q<HealthBar>("player-hp-bar"));
         _enemyHud = new BattlerHud(enemy, root.Q<HealthBar>("ai-hp-bar"));
         _enemyTimerHud = new EnemyTimerHud(_battleManager, root.Q<TimerBar>("ai-timer-bar"));
+        _playerAnim = new BattlerAnimationPresenter(player, _playerObject.GetComponentInChildren<Animator>());
+        _enemyAnim = new BattlerAnimationPresenter(enemy, _enemyObject.GetComponentInChildren<Animator>());
 
         // 3. Branchement
         _battlePresenter = new BattlePresenter(_battleManager, _handPresenter, _cardSelection, comboBar);

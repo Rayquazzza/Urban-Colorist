@@ -34,23 +34,6 @@ MonoBehaviour:
   guid: 0605859cd0ddc05499d00af0f47fb269
   position: {x: 12.000061, y: 461.60004}
   timeline: {fileID: 11400000, guid: e97cb5a6cb225a448a6b23ad218c8a27, type: 2}
---- !u!114 &-3194897223837222035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65e1949caddd4e54a81d7fdf94c1a90b, type: 3}
-  m_Name: High Card Hand Schematic_DebugLogNode
-  m_EditorClassIdentifier: Nodes.Runtime::DebugLogNode
-  state: 0
-  started: 0
-  guid: cdfea2f8646a4ff4a9b8fbe28d90c080
-  position: {x: -322.4, y: 324}
-  message: "\xE7a commence"
 --- !u!114 &-2503238978578813834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,7 +117,6 @@ MonoBehaviour:
   - {fileID: 5347946846193908842}
   - {fileID: 2062507444457477186}
   - {fileID: -4886376610690084852}
-  - {fileID: -3194897223837222035}
   - {fileID: -1255143758547312368}
   - {fileID: -960983731485617031}
   blackboardEntries: []
@@ -174,6 +156,5 @@ MonoBehaviour:
   guid: d3d691cdd10ef71459e017f4e53a5aa9
   position: {x: 12, y: 172.79997}
   children:
-  - {fileID: -3194897223837222035}
   - {fileID: -2503238978578813834}
   - {fileID: 2062507444457477186}

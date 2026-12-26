@@ -8,6 +8,8 @@ public abstract class BattlerBase : IBattler
     public bool IsDead => CurrentHealth <= 0;
 
     public event Action<int, int> OnHealthChanged;
+    public event Action<int> OnDamaged;
+    public event Action OnDied;
 
     protected BattlerBase(int maxHealth)
     {
@@ -21,6 +23,10 @@ public abstract class BattlerBase : IBattler
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        OnDamaged?.Invoke(damage);
+
+        if (IsDead)
+            OnDied?.Invoke();
 
         return IsDead;
     }
