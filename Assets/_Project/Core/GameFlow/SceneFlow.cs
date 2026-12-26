@@ -1,16 +1,13 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class SceneFlow : MonoBehaviour
+public sealed class SceneFlow : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private string _bootstrapScene = "Bootstrap";
+    [SerializeField] private string _titleScreen = "TitleScreen";
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        if (SceneManager.GetActiveScene().name == _bootstrapScene) SceneManager.LoadScene(_titleScreen);
     }
 }
