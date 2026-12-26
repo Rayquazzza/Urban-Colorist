@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/_Project/Features/GraphView/Editor/SchematicEditor.uss?fileID=7433441132597879392&amp;guid=e84656a7a3dd76b4eabc0538c2f2cf69&amp;type=3#SchematicEditor"/>
+    <uie:Toolbar>
+        <uie:ToolbarMenu name="ToolbarMenu" text="Assets"/>
+    </uie:Toolbar>
+    <SplitView fixed-pane-initial-dimension="300" name="SplitView">
+        <ui:VisualElement name="left-panel" style="flex-grow: 1; opacity: 1; flex-shrink: 0; background-color: rgb(51, 50, 50);">
+            <ui:VisualElement name="inspector-container" style="flex-grow: 1;">
+                <ui:Label text="Inspector" style="color: rgb(255, 255, 255); background-color: rgb(37, 37, 37);"/>
+                <InspectorView/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="right-panel" style="flex-grow: 1; flex-shrink: 0;">
+            <ui:Label text="Schematic View" style="color: rgb(255, 255, 255); background-color: rgb(37, 37, 37);"/>
+            <SchematicView style="flex-grow: 1;"/>
+        </ui:VisualElement>
+    </SplitView>
+</ui:UXML>
