@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="TitleScreen.uss" />
+    <ui:VisualElement name="title-root" class="title-root">
+        <ui:Label name="game-title" text="URBAN COLORIST" class="game-title" />
+        <ui:VisualElement name="menu-container" class="menu-container">
+            <ui:Button name="play-button" text="PLAY" class="menu-button play-button" />
+            <ui:Button name="quit-button" text="QUIT" class="menu-button quit-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
