@@ -1,16 +1,33 @@
-using UnityEngine;
-
-public class GameFlowEvents : MonoBehaviour
+namespace Core.GameFlow
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public struct StartRunRequestedEvent
     {
-        
+        public string RouteId;
+        public SceneTransitionMode TransitionMode;
     }
 
-    // Update is called once per frame
-    void Update()
+    public struct ReturnToTitleRequestedEvent
     {
-        
+        public SceneTransitionMode TransitionMode;
+    }
+
+    public struct MapNodeSelectedEvent
+    {
+        public int NodeIndex;
+        public string NodeId;
+        public string EncounterId;
+        public SceneTransitionMode TransitionMode;
+    }
+
+    public struct BattleFinishedEvent
+    {
+        public bool PlayerWon;
+        public SceneTransitionMode TransitionMode;
+    }
+
+    public struct SceneTransitionRequestedEvent
+    {
+        public string SceneName;
+        public SceneTransitionMode TransitionMode;
     }
 }

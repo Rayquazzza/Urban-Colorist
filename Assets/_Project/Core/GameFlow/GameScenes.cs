@@ -1,16 +1,13 @@
-using UnityEngine;
-
-public class GameScenes : MonoBehaviour
+namespace Core.GameFlow
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static class GameScenes
     {
-        
-    }
+        public const string Bootstrap = "Bootstrap";
+        public const string TitleScreen = "TitleScreen";
+        public const string Map = "Map";
+        public const string Battle = "BattleScene";
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public const string AdditiveLoading = "AdditiveLoadingScene";
+        public const string SingleLoading = "LoadingScreen";
     }
 }
