@@ -81,7 +81,7 @@ namespace Core.Tools
     [Serializable]
     public class SceneLoadingSettings
     {
-        public string LoadingSceneName = "AdditiveLoadingScreen";
+        public string LoadingSceneName = "AdditiveLoadingScene";
         public ThreadPriority ThreadPriority = ThreadPriority.High;
         public UnloadMethods UnloadMethod = UnloadMethods.AllScenes;
         [Tooltip("Vérifie que les scènes sont dans le Build Settings avant de lancer")]
