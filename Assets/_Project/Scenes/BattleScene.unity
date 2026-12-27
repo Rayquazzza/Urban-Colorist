@@ -322,7 +322,7 @@ MonoBehaviour:
   _playerObject: {fileID: 771161564}
   _enemyObject: {fileID: 1440719297}
   _playerMaxHp: 30
-  _enemyMaxHp: 120
+  _enemyMaxHp: 5
 --- !u!4 &730619007
 Transform:
   m_ObjectHideFlags: 0
@@ -776,7 +776,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 0}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
