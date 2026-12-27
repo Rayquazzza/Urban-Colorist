@@ -1,16 +1,17 @@
-using UnityEngine;
-
-public class MapNodeType : MonoBehaviour
+namespace Features.Map
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public enum MapNodeType
     {
-        
+        Battle,
+        Elite,
+        Boss,
+        Event
     }
 
-    // Update is called once per frame
-    void Update()
+    public enum MapNodeState
     {
-        
+        Locked,
+        Available,
+        Cleared
     }
 }

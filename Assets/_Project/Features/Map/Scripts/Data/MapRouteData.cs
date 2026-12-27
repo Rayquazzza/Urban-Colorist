@@ -1,16 +1,21 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class MapRouteData : MonoBehaviour
+namespace Features.Map
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [CreateAssetMenu(menuName = "Urban Colorist/Map/Route Data", fileName = "MapRouteData")]
+    public sealed class MapRouteData : ScriptableObject
     {
-        
-    }
+        [SerializeField] private string _routeId;
+        [SerializeField] private List<MapNodeData> _nodes = new List<MapNodeData>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public string RouteId => string.IsNullOrWhiteSpace(_routeId) ? name : _routeId;
+        public IReadOnlyList<MapNodeData> Nodes => _nodes;
+
+        private void OnValidate()
+        {
+            if (string.IsNullOrWhiteSpace(_routeId))
+                _routeId = name;
+        }
     }
 }
