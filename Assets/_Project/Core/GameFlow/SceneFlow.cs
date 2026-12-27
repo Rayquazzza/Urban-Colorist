@@ -1,4 +1,4 @@
-using Core.Events;
+ï»¿using Core.Events;
 using Core.ServiceLocator;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -137,7 +137,7 @@ namespace Core.GameFlow
                 return gameManager != null;
             }
 
-            Debug.LogError("[SceneFlow] Aucun IGameManager enregistré dans GameServiceLocator.");
+            Debug.LogError("[SceneFlow] Aucun IGameManager enregistrÃ© dans GameServiceLocator.");
             gameManager = null;
             return false;
         }
@@ -146,7 +146,7 @@ namespace Core.GameFlow
         {
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogWarning("[SceneFlow] Nom de scène vide.");
+                Debug.LogWarning("[SceneFlow] Nom de scÃ¨ne vide.");
                 return;
             }
 
@@ -156,7 +156,7 @@ namespace Core.GameFlow
                 return;
             }
 
-            Debug.LogWarning($"[SceneFlow] Aucun ISceneTransitionService enregistré, fallback SceneManager.LoadScene(\"{sceneName}\").");
+            Debug.LogWarning($"[SceneFlow] Aucun ISceneTransitionService enregistrÃ©, fallback SceneManager.LoadScene(\"{sceneName}\").");
             SceneManager.LoadScene(sceneName);
         }
     }
