@@ -1,0 +1,21 @@
+{
+    "name": "Battle.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e3abf16d7e1784b43b2fbca077108708",
+        "GUID:c4deaab4f403a004ba977cd92285a9b6",
+        "GUID:2fbe3ff0e5a0bf94dbf42330f670a2a2",
+        "GUID:bec6f9ce346f34a46aab98a230502c04"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
