@@ -15,5 +15,5 @@ MonoBehaviour:
   _nodeId: level_1
   _displayName: 
   _nodeType: 0
-  _encounterId: 
+  _encounterId: level_1
   _icon: {fileID: 0}
