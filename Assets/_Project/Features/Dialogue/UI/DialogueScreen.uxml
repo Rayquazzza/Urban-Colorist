@@ -1,0 +1,33 @@
+﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="DialogueScreen.uss" />
+
+    <ui:VisualElement name="dialogue-root" class="dialogue-root hidden">
+
+        <!-- CHOIX (masqué tant qu'il n'y a pas d'options Yarn) -->
+        <ui:VisualElement name="options-container" class="options-container hidden" />
+
+        <!-- PORTRAIT + BULLE -->
+        <ui:VisualElement class="dialogue-row" picking-mode="Ignore">
+
+            <!-- PORTRAIT -->
+            <ui:VisualElement name="portrait-frame" class="portrait-frame" picking-mode="Ignore">
+                <ui:VisualElement name="portrait-image" class="portrait-image hidden" picking-mode="Ignore" />
+                <ui:Label name="portrait-placeholder" text="A" class="portrait-placeholder" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- BULLE + CARTOUCHE -->
+            <ui:VisualElement class="bubble-wrapper" picking-mode="Ignore">
+                <ui:VisualElement name="bubble-box" class="bubble-box" picking-mode="Ignore">
+                    <ui:Label name="dialogue-text" text="" class="dialogue-text" picking-mode="Ignore" />
+                    <ui:Label name="continue-indicator" text="CONTINUER" class="continue-indicator hidden" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="bubble-tail" class="bubble-tail" picking-mode="Ignore" />
+                <ui:VisualElement name="speaker-badge" class="speaker-badge" picking-mode="Ignore">
+                    <ui:Label name="speaker-label" text="Agence" class="speaker-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
