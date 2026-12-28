@@ -7,6 +7,10 @@
     background-color: rgb(18, 18, 22);
 }
 
+.hidden {
+    display: none;
+}
+
 .game-title {
     font-size: 72px;
     -unity-font-style: bold;
@@ -16,7 +20,7 @@
 }
 
 .menu-container {
-    width: 300px;
+    width: 380px;
     flex-direction: column;
     align-items: stretch;
 }
