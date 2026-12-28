@@ -5,6 +5,7 @@ namespace Core.GameFlow
     public sealed class RunState : IRunStateReader
     {
         private readonly HashSet<string> _clearedNodeIds = new HashSet<string>();
+        private readonly HashSet<string> _seenDialogueNodes = new HashSet<string>();
 
         public string CurrentRouteId { get; private set; }
         public int CurrentNodeIndex { get; private set; }
@@ -14,6 +15,7 @@ namespace Core.GameFlow
         public bool LastBattleWon { get; private set; }
 
         public IReadOnlyCollection<string> ClearedNodeIds => _clearedNodeIds;
+        public IReadOnlyCollection<string> SeenDialogueNodes => _seenDialogueNodes;
 
         public bool IsNodeCleared(string nodeId)
         {
@@ -51,15 +53,52 @@ namespace Core.GameFlow
             LastBattleWon = playerWon;
         }
 
+        public bool HasSeenDialogue(string nodeId)
+        {
+            return !string.IsNullOrEmpty(nodeId) && _seenDialogueNodes.Contains(nodeId);
+        }
+
+        internal void MarkDialogueSeen(string nodeId)
+        {
+            if (!string.IsNullOrEmpty(nodeId))
+                _seenDialogueNodes.Add(nodeId);
+        }
+
         internal void Reset()
         {
             _clearedNodeIds.Clear();
+            _seenDialogueNodes.Clear();
             CurrentRouteId = null;
             CurrentNodeIndex = 0;
             ActiveNodeIndex = -1;
             ActiveNodeId = null;
             ActiveEncounterId = null;
-            LastBattleWon = false;
+            LastBattleWon = false;            
+        }
+
+        internal void LoadFrom(string routeId, int currentNodeIndex, IEnumerable<string> clearedNodeIds, IEnumerable<string> seenDialogueNodes)
+        {
+            Reset();
+            CurrentRouteId = routeId;
+            CurrentNodeIndex = currentNodeIndex < 0 ? 0 : currentNodeIndex;
+
+            if (clearedNodeIds != null)
+            {
+                foreach (string id in clearedNodeIds)
+                {
+                    if (!string.IsNullOrEmpty(id))
+                        _clearedNodeIds.Add(id);
+                }
+            }
+
+            if (seenDialogueNodes != null)
+            {
+                foreach (string id in seenDialogueNodes)
+                {
+                    if (!string.IsNullOrEmpty(id))
+                        _seenDialogueNodes.Add(id);
+                }
+            }
         }
     }
 }

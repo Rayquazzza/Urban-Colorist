@@ -2,6 +2,7 @@
 using Core.ServiceLocator;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Core.Save;
 
 namespace Core.GameFlow
 {
@@ -10,7 +11,8 @@ namespace Core.GameFlow
         IEventListener<ReturnToTitleRequestedEvent>,
         IEventListener<MapNodeSelectedEvent>,
         IEventListener<BattleFinishedEvent>,
-        IEventListener<SceneTransitionRequestedEvent>
+        IEventListener<SceneTransitionRequestedEvent>,
+        IEventListener<ContinueRunRequestedEvent>
     {
         [SerializeField] private string _bootstrapScene = GameScenes.Bootstrap;
         [SerializeField] private string _initialScene = GameScenes.TitleScreen;
@@ -45,6 +47,7 @@ namespace Core.GameFlow
             this.EventStartListening<MapNodeSelectedEvent>();
             this.EventStartListening<BattleFinishedEvent>();
             this.EventStartListening<SceneTransitionRequestedEvent>();
+            this.EventStartListening<ContinueRunRequestedEvent>();
         }
 
         private void Start()
@@ -52,7 +55,21 @@ namespace Core.GameFlow
             if (!_isOwner) return;
 
             if (SceneManager.GetActiveScene().name == _bootstrapScene)
-                LoadScene(_initialScene, _initialTransitionMode);
+            {
+                string targetScene = _initialScene;
+
+#if UNITY_EDITOR
+                const string prefKey = "UrbanColorist.PlayFromBootstrap.TargetScene";
+                string overrideScene = UnityEditor.EditorPrefs.GetString(prefKey, string.Empty);
+                if (!string.IsNullOrEmpty(overrideScene))
+                {
+                    UnityEditor.EditorPrefs.DeleteKey(prefKey);
+                    targetScene = overrideScene;
+                }
+#endif
+
+                LoadScene(targetScene, _initialTransitionMode);
+            }
         }
 
         private void OnDisable()
@@ -64,6 +81,7 @@ namespace Core.GameFlow
             this.EventStopListening<MapNodeSelectedEvent>();
             this.EventStopListening<BattleFinishedEvent>();
             this.EventStopListening<SceneTransitionRequestedEvent>();
+            this.EventStopListening<ContinueRunRequestedEvent>();
         }
 
         private void OnDestroy()
@@ -75,6 +93,9 @@ namespace Core.GameFlow
 
         public void OnEvent(StartRunRequestedEvent e)
         {
+            if (GameServiceLocator.IsAvailable<ISaveService>())
+                GameServiceLocator.Get<ISaveService>().DeleteSave();
+
             if (TryGetGameManager(out var gameManager))
                 gameManager.StartNewRun(e.RouteId);
 
@@ -99,6 +120,10 @@ namespace Core.GameFlow
 
         public void OnEvent(BattleFinishedEvent e)
         {
+            bool returnToTitleOnDefeat = e.OverrideDefeatBehavior
+                ? e.ReturnToTitleOnDefeat
+                : _returnToTitleOnDefeat;
+
             if (TryGetGameManager(out var gameManager))
             {
                 gameManager.RecordBattleResult(e.PlayerWon);
@@ -106,11 +131,15 @@ namespace Core.GameFlow
                 if (e.PlayerWon)
                 {
                     gameManager.CompleteActiveNode();
+
+                    if (GameServiceLocator.IsAvailable<ISaveService>())
+                        GameServiceLocator.Get<ISaveService>().SaveProgress();
+
                     LoadScene(GameScenes.Map, e.TransitionMode);
                     return;
                 }
 
-                if (_returnToTitleOnDefeat)
+                if (returnToTitleOnDefeat)
                 {
                     gameManager.ResetRun();
                     LoadScene(GameScenes.TitleScreen, e.TransitionMode);
@@ -121,7 +150,7 @@ namespace Core.GameFlow
                 return;
             }
 
-            LoadScene(e.PlayerWon || !_returnToTitleOnDefeat ? GameScenes.Map : GameScenes.TitleScreen, e.TransitionMode);
+            LoadScene(e.PlayerWon || !returnToTitleOnDefeat ? GameScenes.Map : GameScenes.TitleScreen, e.TransitionMode);
         }
 
         public void OnEvent(SceneTransitionRequestedEvent e)
@@ -158,6 +187,21 @@ namespace Core.GameFlow
 
             Debug.LogWarning($"[SceneFlow] Aucun ISceneTransitionService enregistré, fallback SceneManager.LoadScene(\"{sceneName}\").");
             SceneManager.LoadScene(sceneName);
+        }
+
+        public void OnEvent(ContinueRunRequestedEvent e)
+        {
+            bool loaded = GameServiceLocator.IsAvailable<ISaveService>()
+                && GameServiceLocator.Get<ISaveService>().LoadProgress();
+
+            if (!loaded)
+            {
+                Debug.LogWarning("[SceneFlow] Échec du chargement de la sauvegarde — nouvelle partie lancée.");
+                if (TryGetGameManager(out var gameManager))
+                    gameManager.StartNewRun(e.FallbackRouteId);
+            }
+
+            LoadScene(GameScenes.Map, e.TransitionMode);
         }
     }
 }

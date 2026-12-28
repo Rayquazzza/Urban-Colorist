@@ -1,5 +1,6 @@
-using System;
 using Core.ServiceLocator;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Core.GameFlow
@@ -55,6 +56,12 @@ namespace Core.GameFlow
             OnRunStateChanged?.Invoke(_runState);
         }
 
+        public void MarkDialogueSeen(string nodeId)
+        {
+            _runState.MarkDialogueSeen(nodeId);
+            OnRunStateChanged?.Invoke(_runState);
+        }
+
         public void RecordBattleResult(bool playerWon)
         {
             _runState.RecordBattleResult(playerWon);
@@ -64,6 +71,12 @@ namespace Core.GameFlow
         public void ResetRun()
         {
             _runState.Reset();
+            OnRunStateChanged?.Invoke(_runState);
+        }
+
+        public void LoadRunState( string routeId, int currentNodeIndex, IEnumerable<string> clearedNodeIds, IEnumerable<string> seenDialogueNodes)
+        {
+            _runState.LoadFrom(routeId, currentNodeIndex, clearedNodeIds, seenDialogueNodes);
             OnRunStateChanged?.Invoke(_runState);
         }
     }

@@ -23,11 +23,19 @@ namespace Core.GameFlow
     {
         public bool PlayerWon;
         public SceneTransitionMode TransitionMode;
+        public bool OverrideDefeatBehavior;
+        public bool ReturnToTitleOnDefeat;
     }
 
     public struct SceneTransitionRequestedEvent
     {
         public string SceneName;
+        public SceneTransitionMode TransitionMode;
+    }
+
+    public struct ContinueRunRequestedEvent
+    {
+        public string FallbackRouteId;
         public SceneTransitionMode TransitionMode;
     }
 }

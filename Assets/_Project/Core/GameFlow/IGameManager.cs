@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Core.GameFlow
 {
@@ -12,5 +13,7 @@ namespace Core.GameFlow
         void CompleteActiveNode();
         void RecordBattleResult(bool playerWon);
         void ResetRun();
+        void MarkDialogueSeen(string nodeId);
+        void LoadRunState(string routeId, int currentNodeIndex, IEnumerable<string> clearedNodeIds, IEnumerable<string> seenDialogueNodes);
     }
 }
