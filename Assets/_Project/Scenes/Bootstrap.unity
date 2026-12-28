@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 321874859}
   - component: {fileID: 321874858}
   m_Layer: 0
-  m_Name: SceneTransitionService
+  m_Name: "\U0001F501---SceneTransitionService---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -183,6 +183,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &901595971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 901595972}
+  - component: {fileID: 901595973}
+  m_Layer: 0
+  m_Name: "\U0001F4BE---SaveManager---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &901595972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901595971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &901595973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901595971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 274b060d2a0f9ac4a87e5f38c86b57e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Core.Save.SaveManager
+  _folderName: Saves
+  _fileName: save.json
+  _deleteSaveOnExitPlay: 1
 --- !u!1 &1237971139
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,7 +241,7 @@ GameObject:
   - component: {fileID: 1237971140}
   - component: {fileID: 1237971141}
   m_Layer: 0
-  m_Name: AudioService
+  m_Name: "\U0001F3A7---AudioService---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -244,7 +291,7 @@ GameObject:
   - component: {fileID: 1710032889}
   - component: {fileID: 1710032888}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: "\U0001F451---GameManager---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -288,7 +335,7 @@ GameObject:
   - component: {fileID: 2066312096}
   - component: {fileID: 2066312097}
   m_Layer: 0
-  m_Name: SceneFlow
+  m_Name: "\U0001F4C8---SceneFlow---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -329,7 +376,8 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1237971140}
-  - {fileID: 2066312096}
   - {fileID: 1710032889}
+  - {fileID: 1237971140}
+  - {fileID: 901595972}
+  - {fileID: 2066312096}
   - {fileID: 321874859}

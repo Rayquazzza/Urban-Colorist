@@ -256,6 +256,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1874416257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3445900235868721999, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+  m_PrefabInstance: {fileID: 3539082291714162766}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52d6d7809d4a2464c8142651adb8facc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Features.Settings.SettingsScreenController
 --- !u!1 &1895777071
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,7 +279,7 @@ GameObject:
   - component: {fileID: 1895777072}
   - component: {fileID: 1895777074}
   m_Layer: 0
-  m_Name: "\U0001F5A5\uFE0F---TitleScreenController---"
+  m_Name: "\U0001F5A5\uFE0F---TitleScreen---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -287,6 +298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleScreenController
   _defaultRouteId: akiba_trash
+  _settingsScreen: {fileID: 1874416257}
 --- !u!4 &1895777073
 Transform:
   m_ObjectHideFlags: 0
@@ -325,9 +337,67 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!1001 &3539082291714162766
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3360791674435302994, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517890761010829819, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
+      propertyPath: m_Name
+      value: "\u2699\uFE0F---SettingsOverlay---"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d5c1a4228ff14dd45b762b9fb74c2fb8, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1528317137}
   - {fileID: 1895777073}
+  - {fileID: 3539082291714162766}

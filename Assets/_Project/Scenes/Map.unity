@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Map::Features.Map.MapNodeView
   _nodeIndex: 0
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 4177571}
   _iconImage: {fileID: 0}
   _label: {fileID: 0}
   _lockedColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.7}
@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 10990233}
   - component: {fileID: 10990234}
   m_Layer: 0
-  m_Name: "\U0001F6E3\uFE0F---MapSceneController---"
+  m_Name: "\U0001F6E3\uFE0F---Map---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -319,6 +319,17 @@ MonoBehaviour:
   _defaultRoute: {fileID: 11400000, guid: 83ab61bc32546d748947e8adc52537d5, type: 2}
   _routes: []
   _markerMoveDuration: 0.6
+  _moveMarkerToFirstNodeAfterIntro: 1
+  _dialogueRules:
+  - NodeIndex: 0
+    YarnNodeName: Start
+    RequireLastBattleWon: 0
+  - NodeIndex: 1
+    YarnNodeName: AFTER_FIRST_BATTLE
+    RequireLastBattleWon: 1
+  - NodeIndex: 4
+    YarnNodeName: AFTER_THIRD_BATTLE
+    RequireLastBattleWon: 1
 --- !u!1 &44910115
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,8 +563,8 @@ Canvas:
   m_GameObject: {fileID: 200568661}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 1160638384}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -848,7 +859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Map::Features.Map.MapNodeView
   _nodeIndex: 4
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 564026853}
   _iconImage: {fileID: 0}
   _label: {fileID: 0}
   _lockedColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.7}
@@ -1187,7 +1198,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 25, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1051091318
 MonoBehaviour:
@@ -1625,7 +1636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Map::Features.Map.MapNodeView
   _nodeIndex: 1
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 1402830966}
   _iconImage: {fileID: 0}
   _label: {fileID: 0}
   _lockedColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.7}
@@ -1766,7 +1777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Map::Features.Map.MapNodeView
   _nodeIndex: 3
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 1414213122}
   _iconImage: {fileID: 0}
   _label: {fileID: 0}
   _lockedColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.7}
@@ -1907,7 +1918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Map::Features.Map.MapNodeView
   _nodeIndex: 2
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 1613487203}
   _iconImage: {fileID: 0}
   _label: {fileID: 0}
   _lockedColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.7}
@@ -1997,12 +2008,70 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &7970826501810285887
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5635953026690802692, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_Name
+      value: "\U0001FAB6---DialogueOverlay---"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814904108296011078, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db97b58bc9747aa499b01f11e4bedcee, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 10990233}
   - {fileID: 200568665}
+  - {fileID: 7970826501810285887}
   - {fileID: 1138389173}
   - {fileID: 756153711}
   - {fileID: 234518428}
