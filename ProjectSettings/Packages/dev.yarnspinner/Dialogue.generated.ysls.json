@@ -1,0 +1,11 @@
+{
+"version":3,
+"commands":[
+{"yarnName":"clear_portrait","definitionName":"global::Features.Dialogue.YarnGameCommands.ClearPortrait","fileName":"Projet Fin D\u0027\u00C9tudes\\Assets\\_Project\\Features\\Dialogue\\Scripts\\YarnGameCommands.cs","language":"csharp","async":false,"containsErrors":false,"location":{"start":{"line":19,"character":27},"end":{"line":19,"character":40}},"parameters":[],"documentation":"Dans le .yarn : \u003C\u003Cclear_portrait\u003E\u003E"},
+{"yarnName":"set_portrait","definitionName":"global::Features.Dialogue.YarnGameCommands.SetPortrait","fileName":"Projet Fin D\u0027\u00C9tudes\\Assets\\_Project\\Features\\Dialogue\\Scripts\\YarnGameCommands.cs","language":"csharp","async":false,"containsErrors":false,"location":{"start":{"line":12,"character":27},"end":{"line":12,"character":38}},"parameters":[{"name":"characterName","isParamsArray":false,"type":"string"},{"name":"expression","defaultValue":"\u0022default\u0022","isParamsArray":false,"type":"string"}],"documentation":"Dans le .yarn : \u003C\u003Cset_portrait Agence angry\u003E\u003E"},
+{"yarnName":"show_tutorial","definitionName":"global::Features.Dialogue.YarnGameCommands.ShowTutorial","fileName":"Projet Fin D\u0027\u00C9tudes\\Assets\\_Project\\Features\\Dialogue\\Scripts\\YarnGameCommands.cs","language":"csharp","async":false,"containsErrors":false,"location":{"start":{"line":26,"character":27},"end":{"line":26,"character":39}},"parameters":[],"documentation":"Dans le .yarn : \u003C\u003Cshow_tutorial\u003E\u003E"}
+],
+"functions":[
+
+]
+}

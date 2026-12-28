@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 178f90a3098235648a43b0448a147bd1, type: 3}
+  m_Name: MapRouteData
+  m_EditorClassIdentifier: Map::Features.Map.MapRouteData
+  _routeId: akiba_trash
+  _nodes:
+  - {fileID: 11400000, guid: 017802f26e4d7d04ea85b0fa1671a25b, type: 2}
+  - {fileID: 11400000, guid: 8463056b76efe254c91f143400f9500a, type: 2}
+  - {fileID: 11400000, guid: 7b275e6f06f7f344e8b4484088326fde, type: 2}
+  - {fileID: 11400000, guid: b37c4aa7092347e45b658caf8fbc26d7, type: 2}
+  - {fileID: 11400000, guid: 6603ba1f71dd4f74c96e1311e3ecac45, type: 2}

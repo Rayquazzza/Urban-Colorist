@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2db4c5d00d954f9409f3b1b6712c89de, type: 3}
+  m_Name: level_4
+  m_EditorClassIdentifier: Battle::Features.Battle.LevelData
+  _thumbnail: {fileID: 0}
+  _encounterId: level_4
+  _displayName: Niveau 4
+  _difficulty: 1
+  _description: 
+  _arenaPrefab: {fileID: 0}
+  _musicCue: {fileID: 0}
+  _introDialogueNode: CMB_BOSS_BATTLE
+  _victoryDialogueNode: 
+  _player:
+    _prefab: {fileID: 3844802355148694632, guid: e0def4a06b543ac4ea4c010fd879c1fd, type: 3}
+    _maxHp: 30
+    _startingHandOverride: 8
+    _spawnOffset: {x: 0, y: 0, z: 0}
+    _spawnEulerAngles: {x: 0, y: 0, z: 0}
+  _enemy:
+    _prefab: {fileID: 8987640834647637459, guid: 0410b045dd83bd4459677059d1da7073, type: 3}
+    _enemyId: enemy_4
+    _displayName: Ennemi
+    _isBoss: 0
+    _maxHp: 60
+    _spawnOffset: {x: 0, y: 0, z: 0}
+    _portrait: {fileID: 0}
+    _attackInterval: 20
+    _patterns:
+    - _patternName: Attaque simple
+      _damage: 3
+      _schematic: {fileID: 0}
+      _description: 
+  _exitTransitionMode: 0
+  _overrideDefeatBehavior: 0
+  _returnToTitleOnDefeat: 1

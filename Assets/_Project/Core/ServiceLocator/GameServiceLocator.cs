@@ -14,7 +14,6 @@ namespace Core.ServiceLocator
         public static event Action<Type, object> OnServiceRegistered;
         public static event Action<Type> OnServiceUnregistered;
 
-
         [Serializable]
         private class ServiceEntry
         {
@@ -33,28 +32,28 @@ namespace Core.ServiceLocator
             }
         }
 
-
         public enum ServiceLifecycle
         {
-            Persistent,     // Survit aux changements de sc�ne
-            SceneScoped,    // D�truit au changement de sc�ne
-            Temporary       // Peut �tre remplac� � tout moment
+            Persistent,     // Survit aux changements de scène
+            SceneScoped,    // Détruit au changement de scène
+            Temporary       // Peut être remplacé à tout moment
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
-            SceneManager.sceneLoaded += OnSceneLoaded;
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
         }
 
-        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        private static void OnSceneUnloaded(Scene scene)
         {
-            // Nettoie automatiquement les services liés à la scène précédente
+            // Nettoie les services de la scène qui vient d'être déchargée, sans toucher à la nouvelle
             CleanupSceneScopedServices();
         }
 
         /// <summary>
-        /// Enregistre un service avec options avanc�es
+        /// Enregistre un service avec options avancées
         /// </summary>
         public static void Register<T>(T service, ServiceLifecycle lifecycle = ServiceLifecycle.Persistent,
                                           bool isOptional = false, string debugName = null) where T : class
@@ -86,13 +85,11 @@ namespace Core.ServiceLocator
         }
 
         /// <summary>
-        /// R�cup�re un service avec gestion d'erreur robuste
+        /// Récupère un service avec gestion d'erreur robuste
         /// </summary>
         public static T Get<T>() where T : class
         {
-
             if (!Application.isPlaying) return null;
-
 
             var serviceType = typeof(T);
 
@@ -116,14 +113,11 @@ namespace Core.ServiceLocator
                           $"Available services: {string.Join(", ", GetRegisteredServiceNames())}";
 
             Debug.LogError(errorMsg);
-
-            // Correction ici : On jette l'exception dans TOUS les cas pour arrêter le code
-            // ou on retourne null si on veut éviter le crash (mais l'exception est mieux pour le debug).
-            throw new System.InvalidOperationException(errorMsg);
+            throw new InvalidOperationException(errorMsg);
         }
 
         /// <summary>
-        /// V�rifie si un service est disponible
+        /// Vérifie si un service est disponible
         /// </summary>
         public static bool IsAvailable<T>() where T : class
         {
@@ -182,7 +176,7 @@ namespace Core.ServiceLocator
             }
         }
 
-        // === M�thodes priv�es d'aide ===
+        // === Méthodes privées d'aide ===
 
         private static void RegisterInterfaces(object service, Type serviceType)
         {
@@ -243,5 +237,4 @@ namespace Core.ServiceLocator
             }
         }
     }
-
 }

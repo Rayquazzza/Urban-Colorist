@@ -1,0 +1,54 @@
+﻿title: Start
+position: 3,-45
+---
+Agence: ... Allô, vous me recevez ?
+Agence: Ici la Division Chromatique. D'après votre balise, vous êtes déjà sur place, à Akiba Trash.
+Agence: ...
+Agence: Toujours aussi bavard à ce que je vois... Bref.
+Agence: Voilà le topo : un voyou surnommé le Vernisseur altère les émotions des habitants. On ne sait pas encore ce qu'il cherche.
+Agence: Une victime vient d'être signalée tout près de votre position.
+Agence: Trouvez-la, nettoyez l'altération et récupérez le moindre indice sur lui.
+===
+
+title: CMB_FIRST_BATTLE
+position: 6,120
+---
+Agence: Vous voilà face à la victime. Regardez cette altération…
+Agence: Ici, les couleurs dictent les émotions. Sortez vos bombes : matérialisez votre art pour recouvrir sa crasse et lui rendre ses esprits.
+Agence: Vous semblez un peu rouillé, alors permettez-moi de remettre les engrenages en place.
+// Exemple de commande :
+// <<show_tutorial>>
+===
+
+title: CMB_FIRST_BATTLE_WON
+position: 8,294
+---
+Agence: Bien joué. La victime ne semble pas avoir subi de dégâts trop sévères, continuez sur cette lancée.
+===
+
+title: AFTER_FIRST_BATTLE
+position: 12,479
+---
+Agence: On a pu récupérer quelques infos auprès de la victime.
+Agence: Elle n'est pas la seule à avoir été touchée : on nous signale du grabuge un peu plus loin dans le quartier.
+Agence: Rendez-vous au point suivant, on a besoin de plus d'informations.
+===
+
+title: AFTER_THIRD_BATTLE
+position: 9,664
+---
+Agence: D'après toutes les informations rassemblées, le Vernisseur n'est plus très loin. C'est la dernière ligne droite.
+===
+
+title: CMB_BOSS_BATTLE
+position: 8,862
+---
+Agence: Le voilà. Faites attention, il est bien plus coriace que les autres.
+Le Vernisseur: Hein ? Un autre Coloriste ?
+Le Vernisseur: Ah, je vois... Tu travailles pour cette agence de pacotille.
+Le Vernisseur: Le quartier était bien trop calme à mon goût, j'imagine que tu y es pour quelque chose...
+Le Vernisseur: Tu devrais faire demi-tour, je n'ai pas de temps à perdre avec toi.
+Le Vernisseur: Personne ne comprend la beauté de mon art ! Mes œuvres que tu as abattues n'étaient-elles pas magnifiques ?
+Agence: Oh, je comprends mieux le problème : vouloir autant d'attention à son âge...
+Agence: Dépêchez-vous de vous en occuper avant que la situation ne dégénère.
+===

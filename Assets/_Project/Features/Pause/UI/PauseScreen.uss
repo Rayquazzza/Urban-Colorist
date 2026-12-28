@@ -1,0 +1,204 @@
+.hidden {
+    display: none;
+}
+
+/* ===================== BOUTON PAUSE HUD ===================== */
+
+.hud-pause-container {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hud-pause-button {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(18, 18, 22, 0.78);
+    color: rgb(255, 255, 255);
+    padding: 0;
+    margin: 0;
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.hud-pause-button:hover {
+    scale: 1.06 1.06;
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.hud-pause-button:active {
+    scale: 0.96 0.96;
+}
+
+/* ===================== OVERLAY PAUSE ===================== */
+
+.pause-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(18, 18, 22, 0.88);
+    padding: 48px 64px;
+}
+
+.pause-title {
+    position: absolute;
+    top: 42px;
+    left: 64px;
+    font-size: 72px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    letter-spacing: 6px;
+}
+
+/* ===================== BLOC CENTRAL (BOUTONS + DESCRIPTION) ===================== */
+
+.pause-center {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 48px;
+}
+
+.menu-container {
+    width: 380px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    border-width: 2px;
+    border-bottom-width: 0;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(18, 18, 22);
+}
+
+.menu-button {
+    height: 60px;
+    margin-bottom: 12px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgb(255, 255, 255);
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.menu-button--last {
+    margin-bottom: 0;
+}
+
+.menu-button:hover,
+.menu-button--selected {
+    scale: 1.04 1.04;
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.menu-button:active {
+    scale: 0.98 0.98;
+}
+
+/* ===================== BANDEAU DESCRIPTION ===================== */
+
+.description-box {
+    width: 600px;
+    min-height: 112px;
+    padding: 22px 32px;
+    justify-content: center;
+    align-items: center;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(18, 18, 22);
+}
+
+.description-label {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* ===================== ENCADRÉ DE CONFIRMATION ===================== */
+
+.confirm-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.confirm-box {
+    width: 560px;
+    padding: 32px 36px;
+    flex-direction: column;
+    align-items: center;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(18, 18, 22);
+}
+
+.confirm-title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(230, 46, 77);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.confirm-message {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 28px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.confirm-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-button {
+    flex-grow: 1;
+    height: 56px;
+    margin-bottom: 0;
+    font-size: 22px;
+}
+
+.confirm-button--cancel {
+    margin-right: 12px;
+}
+
+.confirm-button--danger {
+    margin-left: 12px;
+    border-color: rgb(230, 46, 77);
+    background-color: rgba(230, 46, 77, 0.2);
+}

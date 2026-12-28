@@ -1,0 +1,22 @@
+{
+    "name": "Battle",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2fbe3ff0e5a0bf94dbf42330f670a2a2",
+        "GUID:bd402d0bdfedbc64698348d7dda229c3",
+        "GUID:cc147531a024eb047b2c421e4be15b89",
+        "GUID:7cdd56696dfaba14a8ddd48671cc318c",
+        "GUID:e3abf16d7e1784b43b2fbca077108708",
+        "GUID:0c752da273b17c547ae705acf0f2adf2",
+        "GUID:d1a5ecdc11a28dc4e82cb824eaf6e946"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

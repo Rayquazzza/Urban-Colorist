@@ -1,0 +1,11 @@
+﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="BattleResultOverlay.uss" />
+    <ui:VisualElement name="result-root" class="result-root hidden">
+        <ui:Label name="result-title" text="VICTOIRE" class="result-title" />
+        <ui:VisualElement name="menu-container" class="menu-container">
+            <ui:Button name="retry-button" text="REJOUER" class="menu-button" />
+            <ui:Button name="continue-button" text="CONTINUER" class="menu-button" />
+            <ui:Button name="map-button" text="RETOUR À LA MAP" class="menu-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

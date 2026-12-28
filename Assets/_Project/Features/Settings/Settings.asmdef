@@ -1,0 +1,19 @@
+{
+    "name": "Settings",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2fbe3ff0e5a0bf94dbf42330f670a2a2",
+        "GUID:e3abf16d7e1784b43b2fbca077108708",
+        "GUID:df380645f10b7bc4b97d4f5eb6303d95",
+        "GUID:15fc0a57446b3144c949da3e2b9737a9"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

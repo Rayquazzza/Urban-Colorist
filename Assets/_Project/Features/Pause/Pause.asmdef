@@ -1,0 +1,19 @@
+{
+    "name": "Pause",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2fbe3ff0e5a0bf94dbf42330f670a2a2",
+        "GUID:e3abf16d7e1784b43b2fbca077108708",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:ba8e9ec43c3fcf9499b15abf8e13979e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

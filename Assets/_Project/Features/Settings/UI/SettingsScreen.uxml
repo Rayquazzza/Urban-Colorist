@@ -1,0 +1,204 @@
+﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="SettingsScreen.uss" />
+    <ui:VisualElement name="settings-root" class="settings-root hidden">
+
+        <!-- HEADER : ONGLETS + TITRE -->
+        <ui:VisualElement class="settings-header">
+            <ui:VisualElement class="tabs-container">
+                <ui:Button name="tab-graphics" text="GRAPHISMES" class="tab-button tab-button--active" />
+                <ui:Button name="tab-audio" text="AUDIO" class="tab-button" />
+                <ui:Button name="tab-controls" text="CONTRÔLES" class="tab-button" />
+            </ui:VisualElement>
+            <ui:Label name="settings-title" text="OPTIONS" class="settings-title" />
+        </ui:VisualElement>
+
+        <!-- CORPS PRINCIPAL -->
+        <ui:VisualElement class="settings-panel">
+
+            <!-- COLONNE GAUCHE : PARAMÈTRES -->
+            <ui:VisualElement class="settings-left">
+                <ui:Label name="section-title" text="GRAPHISMES" class="settings-section-title" />
+
+                <ui:ScrollView name="settings-scroll" class="settings-scroll">
+
+                    <!-- ONGLET GRAPHISMES -->
+                    <ui:VisualElement name="panel-graphics" class="tab-content">
+
+                        <ui:VisualElement name="row-screen-mode" class="setting-row" focusable="true">
+                            <ui:Label text="Mode d'écran" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="screen-mode-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="screen-mode-value" text="Sans bordure" class="setting-value" />
+                                <ui:Button name="screen-mode-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-resolution" class="setting-row" focusable="true">
+                            <ui:Label text="Résolution" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="resolution-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="resolution-value" text="1920 x 1080" class="setting-value" />
+                                <ui:Button name="resolution-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-vsync" class="setting-row" focusable="true">
+                            <ui:Label text="V-Sync" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="vsync-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="vsync-value" text="Activé" class="setting-value" />
+                                <ui:Button name="vsync-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-fps-limit" class="setting-row" focusable="true">
+                            <ui:Label text="Limite de FPS" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="fps-limit-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="fps-limit-value" text="Illimité" class="setting-value" />
+                                <ui:Button name="fps-limit-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-quality" class="setting-row" focusable="true">
+                            <ui:Label text="Qualité" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="quality-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="quality-value" text="PC" class="setting-value" />
+                                <ui:Button name="quality-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-brightness" class="setting-row" focusable="true">
+                            <ui:Label text="Luminosité" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="brightness-prev" text="&lt;" class="arrow-button" />
+                                <ui:VisualElement class="slider-container">
+                                    <ui:Slider name="brightness-slider" low-value="0" high-value="1" value="0.5" class="setting-slider" />
+                                </ui:VisualElement>
+                                <ui:Button name="brightness-next" text="&gt;" class="arrow-button" />
+                                <ui:Label name="brightness-percent" text="50%" class="slider-percent" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+
+                    <!-- ONGLET AUDIO -->
+                    <ui:VisualElement name="panel-audio" class="tab-content hidden">
+
+                        <ui:VisualElement name="row-master-volume" class="setting-row" focusable="true">
+                            <ui:Label text="Volume général" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="master-volume-prev" text="&lt;" class="arrow-button" />
+                                <ui:VisualElement class="slider-container">
+                                    <ui:Slider name="master-volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" />
+                                </ui:VisualElement>
+                                <ui:Button name="master-volume-next" text="&gt;" class="arrow-button" />
+                                <ui:Label name="master-volume-percent" text="100%" class="slider-percent" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-music-volume" class="setting-row" focusable="true">
+                            <ui:Label text="Musique" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="music-volume-prev" text="&lt;" class="arrow-button" />
+                                <ui:VisualElement class="slider-container">
+                                    <ui:Slider name="music-volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" />
+                                </ui:VisualElement>
+                                <ui:Button name="music-volume-next" text="&gt;" class="arrow-button" />
+                                <ui:Label name="music-volume-percent" text="100%" class="slider-percent" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-sfx-volume" class="setting-row" focusable="true">
+                            <ui:Label text="Effets sonores" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="sfx-volume-prev" text="&lt;" class="arrow-button" />
+                                <ui:VisualElement class="slider-container">
+                                    <ui:Slider name="sfx-volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" />
+                                </ui:VisualElement>
+                                <ui:Button name="sfx-volume-next" text="&gt;" class="arrow-button" />
+                                <ui:Label name="sfx-volume-percent" text="100%" class="slider-percent" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-ui-volume" class="setting-row" focusable="true">
+                            <ui:Label text="Interface" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="ui-volume-prev" text="&lt;" class="arrow-button" />
+                                <ui:VisualElement class="slider-container">
+                                    <ui:Slider name="ui-volume-slider" low-value="0" high-value="1" value="1" class="setting-slider" />
+                                </ui:VisualElement>
+                                <ui:Button name="ui-volume-next" text="&gt;" class="arrow-button" />
+                                <ui:Label name="ui-volume-percent" text="100%" class="slider-percent" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-mute" class="setting-row" focusable="true">
+                            <ui:Label text="Muet" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Button name="mute-prev" text="&lt;" class="arrow-button" />
+                                <ui:Label name="mute-value" text="Désactivé" class="setting-value" />
+                                <ui:Button name="mute-next" text="&gt;" class="arrow-button" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+
+                    <!-- ONGLET CONTRÔLES (PLACEHOLDER) -->
+                    <ui:VisualElement name="panel-controls" class="tab-content hidden">
+
+                        <ui:VisualElement name="row-ctrl-select" class="setting-row" focusable="true">
+                            <ui:Label text="Sélectionner une carte" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Label text="Clic gauche" class="binding-badge" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-ctrl-play" class="setting-row" focusable="true">
+                            <ui:Label text="Jouer la main" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Label text="Glisser vers le haut" class="binding-badge" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-ctrl-cancel" class="setting-row" focusable="true">
+                            <ui:Label text="Annuler / Retour" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Label text="Échap / Clic droit" class="binding-badge" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="row-ctrl-pause" class="setting-row" focusable="true">
+                            <ui:Label text="Pause" class="setting-label" />
+                            <ui:VisualElement class="setting-control">
+                                <ui:Label text="Échap" class="binding-badge" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:Label text="Placeholder : la remapping dynamique sera branchée sur Unity Input System quand les actions finales seront arrêtées." class="controls-hint" />
+
+                    </ui:VisualElement>
+
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+            <!-- SÉPARATEUR VERTICAL -->
+            <ui:VisualElement class="settings-divider" />
+
+            <!-- COLONNE DROITE : TITRE + DESCRIPTION -->
+            <ui:VisualElement class="settings-right">
+                <ui:Label name="info-title" text="Graphismes" class="info-title" />
+                <ui:Label name="info-description" text="Survole ou sélectionne un paramètre pour afficher son détail." class="info-description" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- FOOTER -->
+        <ui:VisualElement class="settings-footer">
+            <ui:Button name="reset-button" text="RÉINITIALISER" class="menu-button" />
+            <ui:Button name="back-button" text="RETOUR" class="menu-button" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

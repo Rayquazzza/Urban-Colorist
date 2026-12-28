@@ -1,0 +1,155 @@
+﻿using System;
+using System.Collections.Generic;
+using Features.Battle;
+using UnityEngine;
+
+public enum BattleState
+{
+    Fighting,
+    Victory,
+    Defeat
+}
+
+public sealed class BattleManager
+{
+    public IBattler Player { get; }
+    public IBattler Ai { get; }
+    public BattleState State { get; private set; } = BattleState.Fighting;
+
+    public float AttackInterval => _attackInterval > 0f ? _attackInterval : 20f;
+    public float EnemyTimeRemaining => _enemyTimer;
+
+    private readonly DeckManager _deck;
+    private readonly PokerHandDatabase _handDatabase;
+    private readonly IReadOnlyList<EnemyPatternEntry> _enemyPatterns;
+    private readonly float _attackInterval;
+    private readonly PokerHandEvaluator _handEvaluator = new();
+    private readonly int _minHandSize;
+
+    private float _enemyTimer;
+    private int _currentPatternIndex;
+    private readonly float _timeReductionPerHand;
+
+    public event Action<BattleState> OnStateChanged;
+    public event Action<float, float> OnEnemyTimerChanged;
+    public event Action<CombatActionRequest> OnActionRequested;
+
+    public BattleManager(
+        IBattler player,
+        IBattler ai,
+        DeckManager deck,
+        PokerHandDatabase handDatabase,
+        float attackInterval,
+        IReadOnlyList<EnemyPatternEntry> enemyPatterns,
+        int minHandSize = 8,
+        float timeReductionPerHand = 5f)
+    {
+        Player = player;
+        Ai = ai;
+        _deck = deck;
+        _handDatabase = handDatabase;
+        _attackInterval = attackInterval;
+        _enemyPatterns = enemyPatterns ?? Array.Empty<EnemyPatternEntry>();
+        _minHandSize = minHandSize;
+        _timeReductionPerHand = timeReductionPerHand;
+
+        _enemyTimer = AttackInterval;
+    }
+
+    public void Tick(float deltaTime)
+    {
+        AdvanceEnemyTimer(deltaTime);
+    }
+
+    public bool PlayCards(IReadOnlyList<Card> cards, out List<Card> drawnCards)
+    {
+        drawnCards = new List<Card>();
+
+        if (State != BattleState.Fighting || cards == null || cards.Count == 0)
+            return false;
+
+        var cardList = new List<Card>(cards);
+        PokerComboType combo = _handEvaluator.Evaluate(cardList);
+        if (combo == PokerComboType.Invalid)
+            return false;
+
+        PokerHandDatabase.PokerHandEntry entry = _handDatabase.GetEntry(combo);
+        int damage = entry != null ? entry.baseDamage : 0;
+        Schematic schematic = entry != null ? entry.schematic : null;
+
+        _deck.DiscardPlayedCards(cardList);
+
+        OnActionRequested?.Invoke(new CombatActionRequest(
+            this, Player, Ai, damage, schematic, isPlayerAction: true));
+
+        if (State == BattleState.Fighting)
+            AdvanceEnemyTimer(_timeReductionPerHand);
+
+        if (State == BattleState.Fighting)
+            drawnCards = _deck.DrawUpTo(_minHandSize);
+
+        return true;
+    }
+
+    private void AdvanceEnemyTimer(float amount)
+    {
+        if (State != BattleState.Fighting || amount <= 0f)
+            return;
+
+        _enemyTimer -= amount;
+
+        while (_enemyTimer <= 0f)
+        {
+            ExecuteNextEnemyPattern();
+
+            if (State != BattleState.Fighting)
+            {
+                OnEnemyTimerChanged?.Invoke(0f, AttackInterval);
+                return;
+            }
+
+            _enemyTimer += AttackInterval;
+        }
+
+        OnEnemyTimerChanged?.Invoke(_enemyTimer, AttackInterval);
+    }
+
+    private void ExecuteNextEnemyPattern()
+    {
+        if (_enemyPatterns == null || _enemyPatterns.Count == 0)
+        {
+            Debug.LogWarning("[BattleManager] Aucun pattern configuré dans LevelData.Enemy.Patterns.");
+            return;
+        }
+
+        int safeIndex = ((_currentPatternIndex % _enemyPatterns.Count) + _enemyPatterns.Count) % _enemyPatterns.Count;
+        EnemyPatternEntry pattern = _enemyPatterns[safeIndex];
+        _currentPatternIndex = (safeIndex + 1) % _enemyPatterns.Count;
+
+        if (pattern == null)
+            return;
+
+        OnActionRequested?.Invoke(new CombatActionRequest(
+            this, Ai, Player, pattern.Damage, pattern.Schematic, isPlayerAction: false));
+    }
+
+    public void ApplyDamage(IBattler target, int damage)
+    {
+        if (State != BattleState.Fighting || target == null || damage <= 0)
+            return;
+
+        bool died = target.TakeDamage(damage);
+        if (!died) return;
+
+        if (target == Ai)
+            SetState(BattleState.Victory);
+        else if (target == Player)
+            SetState(BattleState.Defeat);
+    }
+
+    private void SetState(BattleState newState)
+    {
+        State = newState;
+        OnStateChanged?.Invoke(newState);
+    }
+}

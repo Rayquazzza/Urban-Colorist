@@ -67,7 +67,7 @@ namespace Core.Events
         {
             Type eventType = typeof(Event);
 
-            List<IEventListenerBase> subscriberList = _subscribersList[eventType];
+            if (!_subscribersList.TryGetValue(eventType, out var subscriberList)) return;
 
 
             for (int i = subscriberList.Count - 1; i >= 0; i--)

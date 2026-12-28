@@ -1,0 +1,329 @@
+.settings-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-grow: 1;
+    flex-direction: column;
+    background-color: rgb(18, 18, 22);
+    padding: 36px 56px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===================== HEADER (TABS + TITRE) ===================== */
+
+.settings-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.tabs-container {
+    flex-direction: row;
+    align-items: center;
+}
+
+.tab-button {
+    height: 54px;
+    min-width: 180px;
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-right: 16px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgb(255, 255, 255);
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.tab-button:hover {
+    scale: 1.04 1.04;
+    background-color: rgba(230, 46, 77, 0.45);
+    border-color: rgb(230, 46, 77);
+}
+
+.tab-button--active {
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.tab-button--active:hover {
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.settings-title {
+    font-size: 56px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    letter-spacing: 6px;
+    -unity-text-align: middle-right;
+}
+
+/* ===================== CORPS EN 2 COLONNES ===================== */
+
+.settings-panel {
+    flex-grow: 1;
+    flex-direction: row;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+.settings-left {
+    width: 66%;
+    flex-direction: column;
+    padding: 28px 32px;
+}
+
+.settings-section-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    letter-spacing: 3px;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    background-color: rgb(230, 46, 77);
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.settings-scroll {
+    flex-grow: 1;
+}
+
+.tab-content {
+    flex-direction: column;
+    padding-right: 8px;
+}
+
+/* ===================== LIGNES D'OPTIONS ===================== */
+
+.setting-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 60px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.04);
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.setting-row:hover,
+.setting-row--focused {
+    background-color: rgba(230, 46, 77, 0.18);
+    border-color: rgb(230, 46, 77);
+}
+
+.setting-label {
+    width: 42%;
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+}
+
+.setting-control {
+    width: 56%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-value {
+    flex-grow: 1;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
+
+.arrow-button {
+    width: 42px;
+    height: 40px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgb(255, 255, 255);
+    padding: 0;
+    margin: 0;
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.12s;
+    flex-shrink: 0;
+}
+
+.arrow-button:hover {
+    scale: 1.08 1.08;
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.arrow-button:active {
+    scale: 0.95 0.95;
+}
+
+/* ===================== SLIDER ===================== */
+
+.slider-container {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.setting-slider {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.setting-slider .unity-base-slider__tracker {
+    height: 10px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-width: 0;
+    margin-top: -5px;
+    overflow: hidden;
+}
+
+.slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 4px;
+}
+
+.setting-slider .unity-base-slider__dragger {
+    width: 18px;
+    height: 28px;
+    border-radius: 4px;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(230, 46, 77);
+    margin-top: -14px;
+}
+
+.setting-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.slider-percent {
+    width: 56px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-right;
+    flex-shrink: 0;
+}
+
+/* ===================== CONTRÔLES (PLACEHOLDER) ===================== */
+
+.binding-badge {
+    padding: 6px 18px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    flex-grow: 1;
+}
+
+.controls-hint {
+    margin-top: 12px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: normal;
+}
+
+/* ===================== COLONNE DROITE (DESCRIPTION) ===================== */
+
+.settings-divider {
+    width: 3px;
+    background-color: rgb(230, 46, 77);
+    margin-top: 24px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.settings-right {
+    width: 34%;
+    flex-direction: column;
+    padding: 28px 32px;
+}
+
+.info-title {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(230, 46, 77);
+    margin-bottom: 18px;
+    white-space: normal;
+}
+
+.info-description {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: normal;
+}
+
+/* ===================== FOOTER ===================== */
+
+.settings-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    flex-shrink: 0;
+}
+
+.menu-button {
+    height: 60px;
+    min-width: 240px;
+    padding-left: 28px;
+    padding-right: 28px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgb(255, 255, 255);
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.menu-button:hover {
+    scale: 1.05 1.05;
+    background-color: rgb(230, 46, 77);
+    border-color: rgb(230, 46, 77);
+}
+
+.menu-button:active {
+    scale: 0.98 0.98;
+}
