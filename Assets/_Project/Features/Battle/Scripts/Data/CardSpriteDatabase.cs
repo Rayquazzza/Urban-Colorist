@@ -1,17 +1,17 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 
     /// <summary>
-    /// Table de correspondance entre une Card (donnée pure) et le Sprite Kenney
-    /// à afficher. Un seul asset, réutilisé par toutes les CardView - aucune
+    /// Table de correspondance entre une Card (donnÃ©e pure) et le Sprite Kenney
+    /// Ã  afficher. Un seul asset, rÃ©utilisÃ© par toutes les CardView - aucune
     /// logique de "quel sprite pour quelle carte" ne vit dans le code, tout est
-    /// configuré ici, glissé dans l'inspecteur.
+    /// configurÃ© ici, glissÃ© dans l'inspecteur.
     ///
-    /// Organisé par suit avec un tableau de 13 sprites (Deux à As, dans l'ordre)
-    /// plutôt qu'une liste plate de 52 entrées - correspond à la façon dont
-    /// Kenney exporte généralement ses feuilles de cartes (rangée par enseigne).
+    /// OrganisÃ© par suit avec un tableau de 13 sprites (Deux Ã  As, dans l'ordre)
+    /// plutÃ´t qu'une liste plate de 52 entrÃ©es - correspond Ã  la faÃ§on dont
+    /// Kenney exporte gÃ©nÃ©ralement ses feuilles de cartes (rangÃ©e par enseigne).
     /// </summary>
     [CreateAssetMenu(menuName = "CardBattle/CardSpriteDatabase", fileName = "CardSpriteDatabase")]
     public class CardSpriteDatabase : ScriptableObject
@@ -28,14 +28,14 @@ using UnityEngine;
         public List<SuitSpriteSet> suits = new List<SuitSpriteSet>();
 
 
-        public Sprite cardBackSprite; // pour une carte face cachée, si besoin plus tard
+        public Sprite cardBackSprite; // pour une carte face cachÃ©e, si besoin plus tard
 
         public Sprite GetSprite(Card card)
         {
             var set = suits.Find(s => s.suit == card.Suit);
             if (set == null)
             {
-                Debug.LogWarning($"CardSpriteDatabase: aucune entrée pour l'enseigne {card.Suit}");
+                Debug.LogWarning($"CardSpriteDatabase: aucune entrÃ©e pour l'enseigne {card.Suit}");
                 return null;
             }
 

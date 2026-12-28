@@ -19,24 +19,28 @@ MonoBehaviour:
   _description: 
   _arenaPrefab: {fileID: 0}
   _musicCue: {fileID: 0}
+  _introDialogueNode: CMB_FIRST_BATTLE
+  _victoryDialogueNode: CMB_FIRST_BATTLE_WON
   _player:
-    _prefab: {fileID: 0}
-    _maxHp: 100
-    _startingHandOverride: 0
+    _prefab: {fileID: 3844802355148694632, guid: e0def4a06b543ac4ea4c010fd879c1fd, type: 3}
+    _maxHp: 30
+    _startingHandOverride: 8
     _spawnOffset: {x: 0, y: 0, z: 0}
     _spawnEulerAngles: {x: 0, y: 0, z: 0}
-  _enemies:
-  - _prefab: {fileID: 0}
-    _enemyId: enemy_default
+  _enemy:
+    _prefab: {fileID: 4350591860403140334, guid: 9c1f5569c9dc27243b409db43a48ad3e, type: 3}
+    _enemyId: enemy_1
     _displayName: Ennemi
     _isBoss: 0
-    _maxHp: 80
-    _baseDamage: 10
-    _spawnSlotIndex: 0
+    _maxHp: 15
     _spawnOffset: {x: 0, y: 0, z: 0}
     _portrait: {fileID: 0}
+    _attackInterval: 20
+    _patterns:
+    - _patternName: Attaque simple
+      _damage: 2
+      _schematic: {fileID: 0}
+      _description: 
   _exitTransitionMode: 0
   _overrideDefeatBehavior: 0
   _returnToTitleOnDefeat: 1
-  _currencyReward: 0
-  _unlockTag: 

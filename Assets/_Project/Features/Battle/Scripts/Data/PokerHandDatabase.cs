@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -25,8 +25,8 @@ public class PokerHandDatabase : SerializedScriptableObject
         public Schematic schematic;
     }
 
-    [InfoBox("Chaque PokerComboType doit être unique.", InfoMessageType.Error, nameof(HasDuplicateCombos))]
-    [InfoBox("Il manque une ou plusieurs mains par rapport à l'enum PokerComboType.", InfoMessageType.Warning, nameof(HasMissingCombos))]
+    [InfoBox("Chaque PokerComboType doit Ãªtre unique.", InfoMessageType.Error, nameof(HasDuplicateCombos))]
+    [InfoBox("Il manque une ou plusieurs mains par rapport Ã  l'enum PokerComboType.", InfoMessageType.Warning, nameof(HasMissingCombos))]
     [ListDrawerSettings(
         ShowIndexLabels = true,
         DraggableItems = true,
@@ -60,7 +60,7 @@ public class PokerHandDatabase : SerializedScriptableObject
         if (_cache.TryGetValue(combo, out var entry))
             return entry;
 
-        Debug.LogWarning($"PokerHandDatabase : aucune entrée pour {combo}", this);
+        Debug.LogWarning($"PokerHandDatabase : aucune entrÃ©e pour {combo}", this);
         return null;
     }
 
@@ -80,7 +80,7 @@ public class PokerHandDatabase : SerializedScriptableObject
             new() { comboType = PokerComboType.Straight,      displayName = "Suite",        baseDamage = 16 },
             new() { comboType = PokerComboType.Flush,         displayName = "Couleur",      baseDamage = 20 },
             new() { comboType = PokerComboType.FullHouse,     displayName = "Full",         baseDamage = 25 },
-            new() { comboType = PokerComboType.FourOfAKind,   displayName = "Carré",        baseDamage = 35 },
+            new() { comboType = PokerComboType.FourOfAKind,   displayName = "CarrÃ©",        baseDamage = 35 },
             new() { comboType = PokerComboType.StraightFlush, displayName = "Quinte flush", baseDamage = 50 },
         };
 

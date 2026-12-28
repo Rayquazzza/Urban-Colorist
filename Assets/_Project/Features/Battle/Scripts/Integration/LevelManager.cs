@@ -1,3 +1,9 @@
+﻿using Core.Dialogue;
+using Core.Events;
+using Core.GameFlow;
+using Core.ServiceLocator;
+using Features.Battle;
+using Features.Pause;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -5,11 +11,19 @@ using UnityEngine.UIElements;
 
 public sealed class LevelManager : MonoBehaviour
 {
+    [TitleGroup("Level Data")]
+    [Required, SerializeField, SceneObjectsOnly] private BattleLevelResolver _levelResolver;
+
+    [TitleGroup("Level Data")]
+    [Tooltip("Parent optionnel pour l'arène instanciée depuis LevelData.ArenaPrefab.")]
+    [SerializeField, SceneObjectsOnly] private Transform _arenaParent;
+
     [TitleGroup("UI & Databases")]
     [SerializeField] private UIDocument _uiDocument;
+    [SerializeField, SceneObjectsOnly] private BattleResultController _resultScreen;
+    [SerializeField, SceneObjectsOnly] private PauseScreenController _pauseScreen;
     [Required, SerializeField, AssetsOnly] private CardSpriteDatabase _spriteDatabase;
     [Required, SerializeField, AssetsOnly] private PokerHandDatabase _handDatabase;
-    [Required, SerializeField, AssetsOnly] private EnemyPatternDatabase _enemyPatternDatabase;
 
     [BoxGroup("Combat Rules")]
     [HorizontalGroup("Combat Rules/Row", LabelWidth = 130)]
@@ -32,7 +46,7 @@ public sealed class LevelManager : MonoBehaviour
     [FoldoutGroup("Scene & Timeline/Battlers")]
     [Required, SerializeField, SceneObjectsOnly] private GameObject _enemyObject;
 
-    [TitleGroup("Battler Stats")]
+    [TitleGroup("Battler Stats (Fallback)")]
     [MinValue(1), SerializeField] private int _playerMaxHp = 30;
     [MinValue(1), SerializeField] private int _enemyMaxHp = 120;
 
@@ -40,6 +54,8 @@ public sealed class LevelManager : MonoBehaviour
     private CardSelection _cardSelection;
     private BattleManager _battleManager;
     private CombatSequenceRunner _sequenceRunner;
+    private LevelData _currentLevel;
+    private BattleState? _pendingResultState;
 
     private HandPresenter _handPresenter;
     private BattlerHud _playerHud;
@@ -49,12 +65,64 @@ public sealed class LevelManager : MonoBehaviour
     private BattlerAnimationPresenter _enemyAnim;
     private BattlePresenter _battlePresenter;
 
+    private GameObject _spawnedArenaInstance;
+    private bool _isDialogueBlocking;
+
     private void Start() => Build();
 
     private void Update()
     {
+        if (_pauseScreen != null && _pauseScreen.IsPaused)
+            return;
+
+        if (_isDialogueBlocking)
+            return;
+
         _battleManager?.Tick(Time.deltaTime);
         _sequenceRunner?.Tick();
+
+        if (_pendingResultState.HasValue && (_sequenceRunner == null || !_sequenceRunner.IsBusy))
+        {
+            BattleState finalState = _pendingResultState.Value;
+            _pendingResultState = null;
+            _pauseScreen?.SetCanPause(false);
+
+            if (finalState == BattleState.Victory)
+            {
+                string victoryNode = _currentLevel != null ? _currentLevel.VictoryDialogueNode : null;
+                TryPlayBattleDialogue(victoryNode, () => _resultScreen?.Show(true));
+            }
+            else
+            {
+                _resultScreen?.Show(false);
+            }
+        }
+    }
+
+    private void TryPlayBattleDialogue(string nodeName, System.Action onComplete)
+    {
+        if (string.IsNullOrWhiteSpace(nodeName) || !GameServiceLocator.IsAvailable<IDialogueService>())
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        IGameManager gameManager = GameServiceLocator.IsAvailable<IGameManager>() ? GameServiceLocator.Get<IGameManager>() : null;
+
+        if (gameManager != null && gameManager.RunState.HasSeenDialogue(nodeName))
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        gameManager?.MarkDialogueSeen(nodeName);
+        _isDialogueBlocking = true;
+
+        GameServiceLocator.Get<IDialogueService>().PlayNode(nodeName, () =>
+        {
+            _isDialogueBlocking = false;
+            onComplete?.Invoke();
+        });
     }
 
     private void OnDestroy()
@@ -66,28 +134,95 @@ public sealed class LevelManager : MonoBehaviour
         _enemyHud?.Dispose();
         _playerAnim?.Dispose();
         _enemyAnim?.Dispose();
+
+        if (_battleManager != null)
+            _battleManager.OnStateChanged -= HandleBattleStateChanged;
+
+        if (_resultScreen != null)
+        {
+            _resultScreen.OnRetryClicked -= HandleRetryClicked;
+            _resultScreen.OnContinueClicked -= HandleContinueClicked;
+            _resultScreen.OnReturnToMapClicked -= HandleReturnToMapClicked;
+        }
+
+        if (_spawnedArenaInstance != null)
+            Destroy(_spawnedArenaInstance);
     }
 
     private void Build()
     {
+        LevelData level = _levelResolver != null
+            ? (_levelResolver.CurrentLevel ?? _levelResolver.ResolveCurrentLevel())
+            : null;
+
+        if (level == null)
+            Debug.LogError("[LevelManager] Aucun LevelData résolu — vérifie _levelResolver et son _debugFallbackLevel.");
+
+        _currentLevel = level;
+        _pendingResultState = null;
+        _resultScreen?.Hide();
+
+        if (_resultScreen != null)
+        {
+            _resultScreen.OnRetryClicked += HandleRetryClicked;
+            _resultScreen.OnContinueClicked += HandleContinueClicked;
+            _resultScreen.OnReturnToMapClicked += HandleReturnToMapClicked;
+        }
+
+        PlayerLevelConfig playerConfig = level != null ? level.Player : null;
+        EnemySpawnConfig enemyConfig = level != null ? level.Enemy : null;
+
+        // 0. Arène optionnelle
+        if (level != null && level.ArenaPrefab != null)
+            _spawnedArenaInstance = Instantiate(level.ArenaPrefab, _arenaParent);
+
+        // 1. Résolution des stats et remplacement des enfants si un prefab est défini
+        int playerMaxHp = playerConfig != null && playerConfig.MaxHp > 0
+            ? playerConfig.MaxHp
+            : _playerMaxHp;
+
+        int enemyMaxHp = enemyConfig != null && enemyConfig.MaxHp > 0
+            ? enemyConfig.MaxHp
+            : _enemyMaxHp;
+
+        int resolvedHandSize = playerConfig != null && playerConfig.StartingHandOverride > 0
+            ? playerConfig.StartingHandOverride
+            : _minHandSize;
+
+        GameObject playerVisual = ResolveBattlerVisual(
+            _playerObject,
+            playerConfig != null ? playerConfig.Prefab : null,
+            playerConfig != null ? playerConfig.SpawnOffset : Vector3.zero,
+            playerConfig != null ? Quaternion.Euler(playerConfig.SpawnEulerAngles) : Quaternion.identity);
+
+        GameObject enemyVisual = ResolveBattlerVisual(
+            _enemyObject,
+            enemyConfig != null ? enemyConfig.Prefab : null,
+            enemyConfig != null ? enemyConfig.SpawnOffset : Vector3.zero,
+            Quaternion.identity);
+
+        // 2. Logique
         VisualElement root = _uiDocument.rootVisualElement;
 
-        // 1. Logique
         _deck = DeckManager.CreateStandard52Deck();
         _cardSelection = new CardSelection(_deck);
-        PlayerBattler player = new PlayerBattler(_playerMaxHp);
-        AiBattler enemy = new AiBattler(_enemyMaxHp);
+        PlayerBattler player = new PlayerBattler(playerMaxHp);
+        AiBattler enemy = new AiBattler(enemyMaxHp);
 
         _battleManager = new BattleManager(
             player,
             enemy,
             _deck,
             _handDatabase,
-            _enemyPatternDatabase,
-            _minHandSize,
+            enemyConfig != null ? enemyConfig.AttackInterval : 20f,
+            enemyConfig?.Patterns,
+            resolvedHandSize,
             _timeReductionPerHand
         );
 
+        _battleManager.OnStateChanged += HandleBattleStateChanged;
+
+        // Les ancres _playerObject / _enemyObject restent les racines côté CombatSequenceRunner
         _sequenceRunner = new CombatSequenceRunner(
             _battleManager,
             _playSkillDirector,
@@ -96,7 +231,7 @@ public sealed class LevelManager : MonoBehaviour
             _enemyObject
         );
 
-        // 2. Vues / Presenters
+        // 3. Vues / Presenters
         ComboBar comboBar = root.Q<ComboBar>("combo-bar");
         comboBar?.Setup(_handDatabase);
 
@@ -104,26 +239,98 @@ public sealed class LevelManager : MonoBehaviour
         _playerHud = new BattlerHud(player, root.Q<HealthBar>("player-hp-bar"));
         _enemyHud = new BattlerHud(enemy, root.Q<HealthBar>("ai-hp-bar"));
         _enemyTimerHud = new EnemyTimerHud(_battleManager, root.Q<TimerBar>("ai-timer-bar"));
-        _playerAnim = new BattlerAnimationPresenter(player, _playerObject.GetComponentInChildren<Animator>());
-        _enemyAnim = new BattlerAnimationPresenter(enemy, _enemyObject.GetComponentInChildren<Animator>());
 
-        // 3. Branchement
+        Animator playerAnimator = playerVisual != null ? playerVisual.GetComponentInChildren<Animator>() : null;
+        Animator enemyAnimator = enemyVisual != null ? enemyVisual.GetComponentInChildren<Animator>() : null;
+
+        _playerAnim = new BattlerAnimationPresenter(player, playerAnimator);
+        _enemyAnim = new BattlerAnimationPresenter(enemy, enemyAnimator);
+
+        // 4. Branchement
         _battlePresenter = new BattlePresenter(_battleManager, _handPresenter, _cardSelection, comboBar);
-        _handPresenter.Refresh(_deck.DrawUpTo(_minHandSize));
+        _handPresenter.Refresh(_deck.DrawUpTo(resolvedHandSize));
+
+        TryPlayBattleDialogue(_currentLevel != null ? _currentLevel.IntroDialogueNode : null, onComplete: null);
     }
+
+    private static GameObject ResolveBattlerVisual(
+        GameObject anchor,
+        GameObject prefabOverride,
+        Vector3 localOffset,
+        Quaternion localRotationOffset)
+    {
+        if (anchor == null)
+            return null;
+
+        if (prefabOverride == null)
+        {
+            anchor.transform.localPosition += localOffset;
+            anchor.transform.localRotation *= localRotationOffset;
+            return anchor;
+        }
+
+        Transform anchorTransform = anchor.transform;
+        for (int i = anchorTransform.childCount - 1; i >= 0; i--)
+        {
+            GameObject oldChild = anchorTransform.GetChild(i).gameObject;
+            oldChild.SetActive(false);
+            oldChild.transform.SetParent(null); // évite que GetComponentInChildren récupère l'ancien Animator cette frame
+            Destroy(oldChild);
+        }
+
+        GameObject instance = Instantiate(prefabOverride, anchorTransform, worldPositionStays: false);
+        instance.transform.localPosition = localOffset;
+        instance.transform.localRotation = localRotationOffset;
+        return instance;
+    }
+
+    private void HandleBattleStateChanged(BattleState state)
+    {
+        if (state == BattleState.Fighting)
+            return;
+
+        _pendingResultState = state;
+    }
+
+    private void HandleRetryClicked()
+    {
+#if UNITY_EDITOR
+        bool hasActiveEncounter = GameServiceLocator.IsAvailable<IGameManager>()
+            && !string.IsNullOrEmpty(GameServiceLocator.Get<IGameManager>().RunState.ActiveEncounterId);
+
+        if (!hasActiveEncounter && _currentLevel != null)
+        {
+            string assetPath = UnityEditor.AssetDatabase.GetAssetPath(_currentLevel);
+            if (!string.IsNullOrEmpty(assetPath))
+                UnityEditor.EditorPrefs.SetString(LevelData.DebugLevelAssetPathPrefKey, assetPath);
+        }
+#endif
+
+        EventBus.Publish(new SceneTransitionRequestedEvent
+        {
+            SceneName = GameScenes.Battle,
+            TransitionMode = SceneTransitionMode.Single
+        });
+    }
+
+    private void HandleContinueClicked()
+    {
+        EventBus.Publish(new BattleFinishedEvent
+        {
+            PlayerWon = true,
+            TransitionMode = _currentLevel != null ? _currentLevel.ExitTransitionMode : SceneTransitionMode.Default
+        });
+    }
+
+    private void HandleReturnToMapClicked()
+    {
+        EventBus.Publish(new BattleFinishedEvent
+        {
+            PlayerWon = false,
+            TransitionMode = _currentLevel != null ? _currentLevel.ExitTransitionMode : SceneTransitionMode.Default,
+            OverrideDefeatBehavior = true,
+            ReturnToTitleOnDefeat = false
+        });
+    }
+
 }
-
-//#if UNITY_EDITOR
-//    [TitleGroup("Debug")]
-//    [Button(ButtonSizes.Medium), GUIColor(0.4f, 0.85f, 1f)]
-//    [ShowIf("@UnityEngine.Application.isPlaying")]
-//    private void ForceDrawHand()
-//    {
-//        if (_deck == null || _handPresenter == null) return;
-//        _handPresenter.Refresh(_deck.DrawUpTo(_minHandSize));
-//    }
-
-//    [Button, EnableIf("@UnityEngine.Application.isPlaying && _battleManager != null")]
-//    private void ResetBattleTimer() => _battleManager.Tick(0f); // � remplacer par ta vraie m�thode de reset si elle existe
-//#endif
-//}

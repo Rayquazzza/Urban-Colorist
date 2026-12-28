@@ -1,5 +1,6 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
+using Features.Battle;
 using UnityEngine;
 
 public enum BattleState
@@ -15,16 +16,13 @@ public sealed class BattleManager
     public IBattler Ai { get; }
     public BattleState State { get; private set; } = BattleState.Fighting;
 
-    public float AttackInterval =>
-        _enemyPatternDatabase != null && _enemyPatternDatabase.attackInterval > 0f
-            ? _enemyPatternDatabase.attackInterval
-            : 20f;
-
+    public float AttackInterval => _attackInterval > 0f ? _attackInterval : 20f;
     public float EnemyTimeRemaining => _enemyTimer;
 
     private readonly DeckManager _deck;
     private readonly PokerHandDatabase _handDatabase;
-    private readonly EnemyPatternDatabase _enemyPatternDatabase;
+    private readonly IReadOnlyList<EnemyPatternEntry> _enemyPatterns;
+    private readonly float _attackInterval;
     private readonly PokerHandEvaluator _handEvaluator = new();
     private readonly int _minHandSize;
 
@@ -33,23 +31,25 @@ public sealed class BattleManager
     private readonly float _timeReductionPerHand;
 
     public event Action<BattleState> OnStateChanged;
-    public event Action<float, float> OnEnemyTimerChanged; // (remaining, max)
+    public event Action<float, float> OnEnemyTimerChanged;
     public event Action<CombatActionRequest> OnActionRequested;
 
     public BattleManager(
-    IBattler player,
-    IBattler ai,
-    DeckManager deck,
-    PokerHandDatabase handDatabase,
-    EnemyPatternDatabase enemyPatternDatabase,
-    int minHandSize = 8,
-    float timeReductionPerHand = 5f)
+        IBattler player,
+        IBattler ai,
+        DeckManager deck,
+        PokerHandDatabase handDatabase,
+        float attackInterval,
+        IReadOnlyList<EnemyPatternEntry> enemyPatterns,
+        int minHandSize = 8,
+        float timeReductionPerHand = 5f)
     {
         Player = player;
         Ai = ai;
         _deck = deck;
         _handDatabase = handDatabase;
-        _enemyPatternDatabase = enemyPatternDatabase;
+        _attackInterval = attackInterval;
+        _enemyPatterns = enemyPatterns ?? Array.Empty<EnemyPatternEntry>();
         _minHandSize = minHandSize;
         _timeReductionPerHand = timeReductionPerHand;
 
@@ -98,7 +98,6 @@ public sealed class BattleManager
 
         _enemyTimer -= amount;
 
-        // Le while gère aussi le cas où la réduction dépasserait tout un cycle
         while (_enemyTimer <= 0f)
         {
             ExecuteNextEnemyPattern();
@@ -115,20 +114,23 @@ public sealed class BattleManager
         OnEnemyTimerChanged?.Invoke(_enemyTimer, AttackInterval);
     }
 
-
     private void ExecuteNextEnemyPattern()
     {
-        if (_enemyPatternDatabase == null || _enemyPatternDatabase.patterns.Count == 0)
+        if (_enemyPatterns == null || _enemyPatterns.Count == 0)
         {
-            Debug.LogWarning("BattleManager : aucun pattern configuré dans EnemyPatternDatabase.");
+            Debug.LogWarning("[BattleManager] Aucun pattern configurÃ© dans LevelData.Enemy.Patterns.");
             return;
         }
 
-        EnemyPatternDatabase.EnemyPatternEntry pattern = _enemyPatternDatabase.GetPattern(_currentPatternIndex);
-        _currentPatternIndex = (_currentPatternIndex + 1) % _enemyPatternDatabase.patterns.Count;
+        int safeIndex = ((_currentPatternIndex % _enemyPatterns.Count) + _enemyPatterns.Count) % _enemyPatterns.Count;
+        EnemyPatternEntry pattern = _enemyPatterns[safeIndex];
+        _currentPatternIndex = (safeIndex + 1) % _enemyPatterns.Count;
+
+        if (pattern == null)
+            return;
 
         OnActionRequested?.Invoke(new CombatActionRequest(
-            this, Ai, Player, pattern.damage, pattern.schematic, isPlayerAction: false));
+            this, Ai, Player, pattern.Damage, pattern.Schematic, isPlayerAction: false));
     }
 
     public void ApplyDamage(IBattler target, int damage)

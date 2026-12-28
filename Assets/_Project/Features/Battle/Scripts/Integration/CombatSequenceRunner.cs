@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -62,7 +62,7 @@ public sealed class CombatSequenceRunner : IDisposable
             if (!CanExecute(next))
                 continue;
 
-            // Fallback instantané si aucun Schematic n'est encore assigné
+            // Fallback instantanÃ© si aucun Schematic n'est encore assignÃ©
             if (next.Schematic == null)
             {
                 next.BattleManager.ApplyDamage(next.Target, next.Damage);

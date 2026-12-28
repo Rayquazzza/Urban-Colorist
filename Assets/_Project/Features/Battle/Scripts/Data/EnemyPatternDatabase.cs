@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -25,7 +25,7 @@ public class EnemyPatternDatabase : SerializedScriptableObject
         [LabelWidth(90)]
         public Schematic schematic;
 
-        [FoldoutGroup("Détails", Expanded = false)]
+        [FoldoutGroup("DÃ©tails", Expanded = false)]
         [TextArea(2, 4)]
         [HideLabel]
         public string description;
@@ -47,7 +47,7 @@ public class EnemyPatternDatabase : SerializedScriptableObject
     public List<EnemyPatternEntry> patterns = new();
 
     [PropertySpace(10)]
-    [Button("Remplir le pattern par défaut", ButtonSizes.Medium)]
+    [Button("Remplir le pattern par dÃ©faut", ButtonSizes.Medium)]
     [GUIColor(0.4f, 0.8f, 1f)]
     private void PopulateDefaults()
     {
@@ -62,7 +62,7 @@ public class EnemyPatternDatabase : SerializedScriptableObject
 #endif
     }
 
-    [Button("Trier par dégâts", ButtonSizes.Small)]
+    [Button("Trier par dÃ©gÃ¢ts", ButtonSizes.Small)]
     [EnableIf(nameof(HasMultiplePatterns))]
     private void SortByDamage()
     {
@@ -85,7 +85,7 @@ public class EnemyPatternDatabase : SerializedScriptableObject
     private bool HasMultiplePatterns() => patterns != null && patterns.Count > 1;
 
 #if UNITY_EDITOR
-    [Title("Aperçu rapide")]
+    [Title("AperÃ§u rapide")]
     [ShowInInspector, ReadOnly]
     private int PatternCount => patterns?.Count ?? 0;
 

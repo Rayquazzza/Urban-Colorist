@@ -277,7 +277,14 @@ namespace Features.Battle.Editor
 
                     string status;
                     if (string.IsNullOrWhiteSpace(node.EncounterId))
-                        status = node.NodeType == MapNodeType.Event ? "Optionnel (Event)" : "ERREUR : vide";
+                    {
+                        status = node.NodeType switch
+                        {
+                            MapNodeType.Start => "OK (Point d'entrée)",
+                            MapNodeType.Event => "Optionnel (Event)",
+                            _ => "ERREUR : vide"
+                        };
+                    }
                     else if (db != null && db.TryGetLevel(node.EncounterId, out _))
                         status = "OK";
                     else
