@@ -1,0 +1,46 @@
+﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="PauseScreen.uss" />
+
+    <!-- BOUTON PAUSE HUD (visible hors pause) -->
+    <ui:VisualElement name="hud-pause-container" picking-mode="Ignore" class="hud-pause-container">
+        <ui:Button name="hud-pause-button" text="II" focusable="false" class="hud-pause-button" />
+    </ui:VisualElement>
+
+    <!-- OVERLAY PAUSE -->
+    <ui:VisualElement name="pause-root" class="pause-root hidden">
+
+        <!-- TITRE -->
+        <ui:Label name="pause-title" text="PAUSE" class="pause-title" />
+
+        <!-- CONTENU CENTRAL -->
+        <ui:VisualElement class="pause-center">
+
+            <!-- COLONNE DES 4 BOUTONS -->
+            <ui:VisualElement name="menu-container" class="menu-container">
+                <ui:Button name="resume-button" text="REPRENDRE" class="menu-button menu-button--selected" />
+                <ui:Button name="options-button" text="OPTIONS" class="menu-button" />
+                <ui:Button name="map-button" text="RETOUR À LA MAP" class="menu-button" />
+                <ui:Button name="title-button" text="ÉCRAN TITRE" class="menu-button menu-button--last" />
+            </ui:VisualElement>
+
+            <!-- DESCRIPTION DU BOUTON SÉLECTIONNÉ -->
+            <ui:VisualElement name="description-box" class="description-box">
+                <ui:Label name="description-label" text="Reprendre le combat en cours." class="description-label" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- ENCADRÉ DE CONFIRMATION -->
+        <ui:VisualElement name="confirm-overlay" class="confirm-overlay hidden">
+            <ui:VisualElement name="confirm-box" class="confirm-box">
+                <ui:Label name="confirm-title" text="CONFIRMER" class="confirm-title" />
+                <ui:Label name="confirm-message" text="Es-tu sûr ?" class="confirm-message" />
+                <ui:VisualElement class="confirm-actions">
+                    <ui:Button name="confirm-cancel-button" text="ANNULER" class="menu-button confirm-button confirm-button--cancel" />
+                    <ui:Button name="confirm-accept-button" text="CONFIRMER" class="menu-button confirm-button confirm-button--danger" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
