@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Map::Features.Map.MapNodeData
   _nodeId: start
   _displayName: 
-  _nodeType: 3
+  _nodeType: 4
   _encounterId: 
   _icon: {fileID: 0}

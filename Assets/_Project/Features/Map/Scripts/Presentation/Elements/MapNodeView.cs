@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,8 @@ namespace Features.Map
 
         private Button _button;
         private RectTransform _rectTransform;
+        private MapNodeType _nodeType = MapNodeType.Battle;
+        private Tween _revealTween;
 
         public int NodeIndex => _nodeIndex;
         public MapNodeState CurrentState { get; private set; } = MapNodeState.Locked;
@@ -38,6 +41,7 @@ namespace Features.Map
 
         private void OnDestroy()
         {
+            _revealTween?.Kill();
             if (_button != null)
                 _button.onClick.RemoveListener(HandleClick);
         }
@@ -46,6 +50,7 @@ namespace Features.Map
         {
             if (data == null)
             {
+                _nodeType = MapNodeType.Battle;
                 if (_label != null) _label.text = string.Empty;
                 if (_iconImage != null)
                 {
@@ -54,6 +59,8 @@ namespace Features.Map
                 }
                 return;
             }
+
+            _nodeType = data.NodeType;
 
             if (_label != null)
                 _label.text = data.DisplayName;
@@ -67,10 +74,20 @@ namespace Features.Map
 
         public void SetState(MapNodeState state)
         {
+            _revealTween?.Kill();
             CurrentState = state;
 
             if (_button == null)
                 _button = GetComponent<Button>();
+
+            if (_nodeType == MapNodeType.Start)
+            {
+                _button.interactable = false;
+                if (_backgroundImage != null)
+                    _backgroundImage.color = _availableColor;
+                transform.localScale = Vector3.one;
+                return;
+            }
 
             _button.interactable = state == MapNodeState.Available;
 
@@ -86,6 +103,37 @@ namespace Features.Map
 
             float scale = state == MapNodeState.Available ? _availableScale : 1f;
             transform.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        public void PrepareHiddenForReveal()
+        {
+            _revealTween?.Kill();
+            CurrentState = MapNodeState.Locked;
+
+            if (_button == null)
+                _button = GetComponent<Button>();
+
+            _button.interactable = false;
+            transform.localScale = Vector3.zero;
+        }
+
+        public void PlayRevealAsAvailable(float duration = 0.35f)
+        {
+            _revealTween?.Kill();
+            CurrentState = MapNodeState.Available;
+
+            if (_button == null)
+                _button = GetComponent<Button>();
+
+            _button.interactable = true;
+
+            if (_backgroundImage != null)
+                _backgroundImage.color = _availableColor;
+
+            transform.localScale = Vector3.zero;
+            _revealTween = transform
+                .DOScale(new Vector3(_availableScale, _availableScale, 1f), duration)
+                .SetEase(Ease.OutBack);
         }
 
         private void HandleClick()

@@ -9,7 +9,24 @@ namespace Features.Map
 
         public MapRouteData Route { get; }
         public int NodeCount => Route.Nodes?.Count ?? 0;
-        public int CurrentIndex => Math.Clamp(_runState.CurrentNodeIndex, 0, NodeCount);
+
+        public bool HasStartNode =>
+            NodeCount > 0 && TryGetNode(0, out var first) && first.NodeType == MapNodeType.Start;
+
+        public bool IsEnteringFromStart =>
+            HasStartNode && NodeCount > 1 && _runState.CurrentNodeIndex == 0;
+
+        public int CurrentIndex
+        {
+            get
+            {
+                if (IsEnteringFromStart)
+                    return 1;
+
+                return Math.Clamp(_runState.CurrentNodeIndex, 0, NodeCount);
+            }
+        }
+
         public bool IsRouteCompleted => NodeCount > 0 && _runState.CurrentNodeIndex >= NodeCount;
 
         public MapProgress(MapRouteData route, IRunStateReader runState)
@@ -23,10 +40,13 @@ namespace Features.Map
             if (!TryGetNode(index, out var node))
                 return MapNodeState.Locked;
 
-            if (_runState.IsNodeCleared(node.NodeId) || index < _runState.CurrentNodeIndex)
+            if (HasStartNode && index == 0)
                 return MapNodeState.Cleared;
 
-            if (index == _runState.CurrentNodeIndex)
+            if (_runState.IsNodeCleared(node.NodeId) || index < CurrentIndex)
+                return MapNodeState.Cleared;
+
+            if (index == CurrentIndex)
                 return MapNodeState.Available;
 
             return MapNodeState.Locked;

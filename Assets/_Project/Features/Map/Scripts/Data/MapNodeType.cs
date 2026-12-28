@@ -5,7 +5,8 @@ namespace Features.Map
         Battle,
         Elite,
         Boss,
-        Event
+        Event,
+        Start
     }
 
     public enum MapNodeState

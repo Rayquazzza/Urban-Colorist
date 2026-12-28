@@ -1,7 +1,19 @@
-using System.Collections.Generic;
+using Core.Dialogue;
 using Core.GameFlow;
 using Core.ServiceLocator;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+[Serializable]
+public struct MapDialogueRule
+{
+    public int NodeIndex;
+    public string YarnNodeName;
+    public bool RequireLastBattleWon;
+}
+
 
 namespace Features.Map
 {
@@ -18,6 +30,10 @@ namespace Features.Map
 
         [Header("Animation")]
         [SerializeField] private float _markerMoveDuration = 0.6f;
+        [SerializeField] private bool _moveMarkerToFirstNodeAfterIntro = true;
+
+        [Header("Dialogue")]
+        [SerializeField] private List<MapDialogueRule> _dialogueRules = new List<MapDialogueRule>();
 
         private MapPresenter _presenter;
 
@@ -52,7 +68,9 @@ namespace Features.Map
                 _pathSegments,
                 _sprayMarker,
                 animateFromPrevious,
-                _markerMoveDuration);
+                _markerMoveDuration,
+                _moveMarkerToFirstNodeAfterIntro);
+            TryPlayMapDialogue(runState, animateFromPrevious);
         }
 
         private void OnDestroy()
@@ -72,6 +90,38 @@ namespace Features.Map
             }
 
             return _defaultRoute;
+        }
+
+        private void TryPlayMapDialogue(IRunStateReader runState, bool animateFromPrevious)
+        {
+            if (!GameServiceLocator.IsAvailable<IDialogueService>())
+                return;
+
+            for (int i = 0; i < _dialogueRules.Count; i++)
+            {
+                MapDialogueRule rule = _dialogueRules[i];
+                if (rule.NodeIndex != runState.CurrentNodeIndex)
+                    continue;
+                if (rule.RequireLastBattleWon && !runState.LastBattleWon)
+                    continue;
+                if (string.IsNullOrWhiteSpace(rule.YarnNodeName) || runState.HasSeenDialogue(rule.YarnNodeName))
+                    continue;
+
+                StartCoroutine(PlayDialogueDelayed(rule.YarnNodeName, animateFromPrevious ? _markerMoveDuration : 0f));
+                return;
+            }
+        }
+
+        private IEnumerator PlayDialogueDelayed(string nodeName, float delay)
+        {
+            if (delay > 0f)
+                yield return new WaitForSeconds(delay);
+
+            if (GameServiceLocator.IsAvailable<IGameManager>())
+                GameServiceLocator.Get<IGameManager>().MarkDialogueSeen(nodeName);
+
+            if (GameServiceLocator.IsAvailable<IDialogueService>())
+                GameServiceLocator.Get<IDialogueService>().PlayNode(nodeName);
         }
     }
 }

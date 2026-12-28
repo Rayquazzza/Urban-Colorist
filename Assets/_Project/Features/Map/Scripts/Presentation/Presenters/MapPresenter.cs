@@ -14,6 +14,7 @@ namespace Features.Map
         private readonly PlayerSprayMarker _sprayMarker;
         private readonly bool _animateFromPrevious;
         private readonly float _markerMoveDuration;
+        private readonly bool _moveMarkerToFirstNodeAfterIntro;
 
         private readonly Dictionary<int, MapNodeView> _nodesByIndex = new Dictionary<int, MapNodeView>();
         private bool _selectionSent;
@@ -24,7 +25,8 @@ namespace Features.Map
             IReadOnlyList<MapPathSegment> pathSegments,
             PlayerSprayMarker sprayMarker,
             bool animateFromPrevious,
-            float markerMoveDuration = 0.6f)
+            float markerMoveDuration = 0.6f,
+            bool moveMarkerToFirstNodeAfterIntro = true)
         {
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _nodeViews = nodeViews ?? Array.Empty<MapNodeView>();
@@ -32,10 +34,14 @@ namespace Features.Map
             _sprayMarker = sprayMarker;
             _animateFromPrevious = animateFromPrevious;
             _markerMoveDuration = markerMoveDuration;
+            _moveMarkerToFirstNodeAfterIntro = moveMarkerToFirstNodeAfterIntro;
 
             BindNodes();
-            SetupPathSegments();
-            UpdateMarker();
+
+            if (_progress.IsEnteringFromStart)
+                SetupIntroFromStart();
+            else
+                SetupProgression();
         }
 
         private void BindNodes()
@@ -65,50 +71,99 @@ namespace Features.Map
             }
         }
 
-        private void SetupPathSegments()
+        private void SetupIntroFromStart()
+        {
+            MapPathSegment firstSegment = null;
+            for (int i = 0; i < _pathSegments.Count; i++)
+            {
+                MapPathSegment segment = _pathSegments[i];
+                if (segment == null) continue;
+
+                segment.SetInstant(false);
+                if (segment.FromNodeIndex == 0)
+                    firstSegment = segment;
+            }
+
+            bool hasStart = _nodesByIndex.TryGetValue(0, out var startNode);
+            bool hasFirst = _nodesByIndex.TryGetValue(1, out var firstNode);
+
+            if (hasStart)
+                _sprayMarker?.SnapTo(GetNodeWorldCenter(startNode));
+
+            if (!hasFirst)
+                return;
+
+            // Capturé avant de passer localScale à 0 (utile si le pivot n'est pas centré)
+            Vector3 firstWorldPos = GetNodeWorldCenter(firstNode);
+            firstNode.PrepareHiddenForReveal();
+
+            // TODO Yarn Spinner : lancer le dialogue d'intro avant d'appeler RevealFirstNode()
+            void RevealFirstNode()
+            {
+                firstNode.PlayRevealAsAvailable();
+                if (_moveMarkerToFirstNodeAfterIntro)
+                    _sprayMarker?.MoveTo(firstWorldPos, _markerMoveDuration);
+            }
+
+            if (firstSegment != null)
+                firstSegment.PlayReveal(RevealFirstNode);
+            else
+                RevealFirstNode();
+        }
+
+        private void SetupProgression()
         {
             int targetIndex = _progress.GetMarkerAnchorIndex();
+            bool shouldAnimate = _animateFromPrevious && !_progress.IsRouteCompleted && targetIndex > 0;
+
+            MapPathSegment segmentToReveal = null;
 
             for (int i = 0; i < _pathSegments.Count; i++)
             {
                 MapPathSegment segment = _pathSegments[i];
                 if (segment == null) continue;
 
-                if (segment.FromNodeIndex < targetIndex - 1)
+                if (shouldAnimate)
                 {
-                    segment.SetInstant(true);
-                }
-                else if (segment.FromNodeIndex == targetIndex - 1)
-                {
-                    if (_animateFromPrevious)
-                        segment.PlayReveal();
-                    else
+                    if (segment.FromNodeIndex < targetIndex - 1)
                         segment.SetInstant(true);
+                    else if (segment.FromNodeIndex == targetIndex - 1)
+                        segmentToReveal = segment;
+                    else
+                        segment.SetInstant(false);
                 }
                 else
                 {
-                    segment.SetInstant(false);
+                    segment.SetInstant(segment.FromNodeIndex < targetIndex);
                 }
             }
-        }
 
-        private void UpdateMarker()
-        {
-            if (_sprayMarker == null) return;
-
-            int targetIndex = _progress.GetMarkerAnchorIndex();
-            if (!_nodesByIndex.TryGetValue(targetIndex, out var targetNode)) return;
+            if (!_nodesByIndex.TryGetValue(targetIndex, out var targetNode))
+                return;
 
             Vector3 targetWorldPos = GetNodeWorldCenter(targetNode);
 
-            if (_animateFromPrevious && _nodesByIndex.TryGetValue(targetIndex - 1, out var previousNode))
+            if (!shouldAnimate)
             {
-                _sprayMarker.SnapTo(GetNodeWorldCenter(previousNode));
-                _sprayMarker.MoveTo(targetWorldPos, _markerMoveDuration);
+                _sprayMarker?.SnapTo(targetWorldPos);
                 return;
             }
 
-            _sprayMarker.SnapTo(targetWorldPos);
+            if (_nodesByIndex.TryGetValue(targetIndex - 1, out var previousNode))
+                _sprayMarker?.SnapTo(GetNodeWorldCenter(previousNode));
+
+            targetNode.PrepareHiddenForReveal();
+
+            void RevealTargetNode()
+            {
+                targetNode.PlayRevealAsAvailable();
+                _sprayMarker?.MoveTo(targetWorldPos, _markerMoveDuration);
+            }
+
+            if (segmentToReveal != null)
+                segmentToReveal.PlayReveal(RevealTargetNode);
+            else
+                RevealTargetNode();
         }
 
         private static Vector3 GetNodeWorldCenter(MapNodeView nodeView)
