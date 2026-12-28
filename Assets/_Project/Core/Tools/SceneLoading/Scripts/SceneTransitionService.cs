@@ -63,7 +63,7 @@ namespace Core.Tools
             DontDestroyOnLoad(gameObject);
 
             if (_defaultMode == SceneTransitionMode.Default)
-                _defaultMode = SceneTransitionMode.Additive;
+                _defaultMode = SceneTransitionMode.Single;
 
             GameServiceLocator.Register<ISceneTransitionService>(
                 this,
