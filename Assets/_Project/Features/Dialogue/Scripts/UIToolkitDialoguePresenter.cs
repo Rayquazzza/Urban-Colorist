@@ -37,6 +37,11 @@ namespace Features.Dialogue
 
         public static UIToolkitDialoguePresenter ActiveInstance { get; private set; }
 
+        public event Action OnDialogueBoxOpened;
+        public event Action OnDialogueBoxClosed;
+        public event Action<string> OnLineStarted;
+        public event Action<string, char> OnCharacterRevealed;
+
 
         private void Awake()
         {
@@ -84,6 +89,7 @@ namespace Features.Dialogue
             _optionsContainer?.AddToClassList(HiddenClass);
             _continueIndicator?.AddToClassList(HiddenClass);
             _root?.RemoveFromClassList(HiddenClass);
+            OnDialogueBoxOpened?.Invoke();
 
             return YarnTask.CompletedTask;
         }
@@ -91,6 +97,7 @@ namespace Features.Dialogue
         public override YarnTask OnDialogueCompleteAsync(CancellationToken token)
         {
             HideAll();
+            OnDialogueBoxClosed?.Invoke();
             return YarnTask.CompletedTask;
         }
 
@@ -109,6 +116,7 @@ namespace Features.Dialogue
             _activeSpeaker = speaker;
             UpdateSpeakerHeader(speaker);
             RefreshPortrait(_forcedPortraitCharacter ?? speaker);
+            OnLineStarted?.Invoke(speaker);
 
             if (_dialogueText != null)
                 _dialogueText.text = string.Empty;
@@ -124,6 +132,7 @@ namespace Features.Dialogue
             if (_charactersPerSecond > 0f && fullText.Length > 0)
             {
                 float shownCount = 0f;
+                int lastLength = 0;
                 while (shownCount < fullText.Length)
                 {
                     if (token.NextContentToken.IsCancellationRequested || this == null || !isActiveAndEnabled)
@@ -137,8 +146,14 @@ namespace Features.Dialogue
 
                         shownCount += _charactersPerSecond * Time.deltaTime;
                         int length = Mathf.Clamp(Mathf.FloorToInt(shownCount), 0, fullText.Length);
-                        if (_dialogueText != null)
-                            _dialogueText.text = fullText.Substring(0, length);
+                        if (length > lastLength)
+                        {
+                            lastLength = length;
+                            if (_dialogueText != null)
+                                _dialogueText.text = fullText.Substring(0, length);
+
+                            OnCharacterRevealed?.Invoke(speaker, fullText[length - 1]);
+                        }
                     }
 
                     await YarnTask.Yield();

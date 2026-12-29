@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 2951295158843627610}
   - component: {fileID: 8563684149456608797}
   - component: {fileID: 1237997390423141606}
+  - component: {fileID: 5847740761748372535}
+  - component: {fileID: 9038428062726701487}
   m_Layer: 0
   m_Name: "\U0001FAB6---DialogueOverlay---"
   m_TagString: Untagged
@@ -107,3 +109,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 499ecaa1df65e2d4fb15e142943f78c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Dialogue::DialogueService
+--- !u!114 &5847740761748372535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5635953026690802692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e19b022f59908e42a83e0d8fa2ca9fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Dialogue::DialogueAudioPresenter
+  _boxOpenCue: {fileID: 11400000, guid: d4518818b3c417a4ca76d13fe80c60eb, type: 2}
+  _boxCloseCue: {fileID: 11400000, guid: a1317006d4e355647a7dd41c45f2c60c, type: 2}
+  _defaultBlipCue: {fileID: 11400000, guid: 1076f70dbd00a714abd9181595475fce, type: 2}
+  _defaultMinBlipInterval: 0.06
+  _speakerVoices: []
+  _radioSpeakerName: Agence
+  _radioStaticCue: {fileID: 0}
+  _loopRadioStatic: 0
+  _radioDuckSnapshotCue: {fileID: 0}
+--- !u!114 &9038428062726701487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5635953026690802692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd13bc7ccb20c804392e19a467536630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.UIAudioBinder
+  _hoverCue: {fileID: 0}
+  _clickCue: {fileID: 0}
+  _backClickCue: {fileID: 0}
+  _confirmClickCue: {fileID: 0}
+  _minHoverInterval: 0.04
+  _minClickInterval: 0.03
