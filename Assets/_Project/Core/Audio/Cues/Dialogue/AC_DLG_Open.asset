@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core.Audio::Core.Audio.AudioCue
   Event:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 34946641
+      Data2: 1132862395
+      Data3: 1919849139
+      Data4: 1069651863
+    Path: event:/UI/Dialogue Open
   Persistent: 0

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f959b0b1c392e4cab5e417f016f201, type: 3}
+  m_Name: AC_MUS_Title
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.AudioCue
+  Event:
+    Guid:
+      Data1: -1396813869
+      Data2: 1246066569
+      Data3: -1445470289
+      Data4: -241996622
+    Path: event:/Music/Title Music(PH)
+  Persistent: 0
