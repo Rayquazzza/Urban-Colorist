@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[NodeCategory("Présentation/Timeline")]
+[NodeCategory("PrÃ©sentation/Timeline")]
 public class PrepareBindingsNode : ActionNode
 {
     public override string DisplayName => "Setup Bindings";

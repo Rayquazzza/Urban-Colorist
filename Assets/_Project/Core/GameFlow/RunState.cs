@@ -37,11 +37,17 @@ namespace Core.GameFlow
 
         internal void CompleteActiveNode()
         {
+            bool wasReplay = (ActiveNodeIndex >= 0 && ActiveNodeIndex < CurrentNodeIndex)
+                || IsNodeCleared(ActiveNodeId);
+
             if (!string.IsNullOrEmpty(ActiveNodeId))
                 _clearedNodeIds.Add(ActiveNodeId);
 
-            if (ActiveNodeIndex >= CurrentNodeIndex)
+            if (ActiveNodeIndex >= 0 && ActiveNodeIndex >= CurrentNodeIndex)
                 CurrentNodeIndex = ActiveNodeIndex + 1;
+
+            if (wasReplay)
+                LastBattleWon = false;
 
             ActiveNodeIndex = -1;
             ActiveNodeId = null;

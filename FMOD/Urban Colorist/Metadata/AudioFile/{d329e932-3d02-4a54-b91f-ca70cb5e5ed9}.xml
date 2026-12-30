@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d329e932-3d02-4a54-b91f-ca70cb5e5ed9}">
+		<property name="assetPath">
+			<value>UI/Card Deselect.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.50174603174603172</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3defc9c3-6555-4feb-8db1-ff35e3ac73a6}</destination>
+		</relationship>
+	</object>
+</objects>

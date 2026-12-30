@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Features.Battle;
 using UnityEngine;
@@ -18,21 +18,24 @@ public sealed class BattleManager
 
     public float AttackInterval => _attackInterval > 0f ? _attackInterval : 20f;
     public float EnemyTimeRemaining => _enemyTimer;
+    public float TimeReductionPerHand => _timeReductionPerHand;
 
     private readonly DeckManager _deck;
     private readonly PokerHandDatabase _handDatabase;
     private readonly IReadOnlyList<EnemyPatternEntry> _enemyPatterns;
-    private readonly float _attackInterval;
+    private float _attackInterval;
     private readonly PokerHandEvaluator _handEvaluator = new();
     private readonly int _minHandSize;
 
     private float _enemyTimer;
     private int _currentPatternIndex;
-    private readonly float _timeReductionPerHand;
+    private float _timeReductionPerHand;
 
     public event Action<BattleState> OnStateChanged;
     public event Action<float, float> OnEnemyTimerChanged;
     public event Action<CombatActionRequest> OnActionRequested;
+    public event Action<PokerComboType, int> OnPlayerHandPlayed;
+    public event Action<int> OnCardsDrawn;
 
     public BattleManager(
         IBattler player,
@@ -79,6 +82,8 @@ public sealed class BattleManager
 
         _deck.DiscardPlayedCards(cardList);
 
+        OnPlayerHandPlayed?.Invoke(combo, damage);
+
         OnActionRequested?.Invoke(new CombatActionRequest(
             this, Player, Ai, damage, schematic, isPlayerAction: true));
 
@@ -86,7 +91,11 @@ public sealed class BattleManager
             AdvanceEnemyTimer(_timeReductionPerHand);
 
         if (State == BattleState.Fighting)
+        {
             drawnCards = _deck.DrawUpTo(_minHandSize);
+            if (drawnCards.Count > 0)
+                OnCardsDrawn?.Invoke(drawnCards.Count);
+        }
 
         return true;
     }
@@ -131,6 +140,29 @@ public sealed class BattleManager
 
         OnActionRequested?.Invoke(new CombatActionRequest(
             this, Ai, Player, pattern.Damage, pattern.Schematic, isPlayerAction: false));
+    }
+
+    public void AdjustEnemyHealth(int delta)
+    {
+        if (State != BattleState.Fighting || Ai == null || delta == 0)
+            return;
+
+        if (delta < 0)
+            ApplyDamage(Ai, -delta);
+        else if (Ai is BattlerBase battler)
+            battler.Heal(delta);
+    }
+
+    public void SetAttackInterval(float seconds)
+    {
+        _attackInterval = Mathf.Max(0.5f, seconds);
+        _enemyTimer = Mathf.Clamp(_enemyTimer, 0f, _attackInterval);
+        OnEnemyTimerChanged?.Invoke(_enemyTimer, AttackInterval);
+    }
+
+    public void SetTimeReductionPerHand(float seconds)
+    {
+        _timeReductionPerHand = Mathf.Max(0f, seconds);
     }
 
     public void ApplyDamage(IBattler target, int damage)

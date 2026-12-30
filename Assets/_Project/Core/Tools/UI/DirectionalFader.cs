@@ -5,21 +5,21 @@ using Core.Events;
 namespace Tools
 {
     /// <summary>
-    /// Fader directionnel : un panneau plein écran (RectTransform) qui GLISSE pour couvrir / découvrir l'écran.
-    /// Écoute les mêmes événements que Fader (FadeInEvent, FadeOutEvent, FadeEvent, FadeStopEvent), filtrés par ID.
+    /// Fader directionnel : un panneau plein Ã©cran (RectTransform) qui GLISSE pour couvrir / dÃ©couvrir l'Ã©cran.
+    /// Ã‰coute les mÃªmes Ã©vÃ©nements que Fader (FadeInEvent, FadeOutEvent, FadeEvent, FadeStopEvent), filtrÃ©s par ID.
     ///
-    /// - La position du panneau dans l'éditeur = sa position "couvert". Il doit faire la taille de l'écran
+    /// - La position du panneau dans l'Ã©diteur = sa position "couvert". Il doit faire la taille de l'Ã©cran
     ///   (anchors en stretch), car la distance parcourue vient de sa largeur / hauteur.
-    /// - FadeIn  : le panneau arrive depuis le côté opposé à FadeInDirection et vient couvrir l'écran.
-    /// - FadeOut : le panneau repart dans la direction FadeOutDirection, jusqu'à sortir de l'écran.
+    /// - FadeIn  : le panneau arrive depuis le cÃ´tÃ© opposÃ© Ã  FadeInDirection et vient couvrir l'Ã©cran.
+    /// - FadeOut : le panneau repart dans la direction FadeOutDirection, jusqu'Ã  sortir de l'Ã©cran.
     /// - Exemple "rideau qui descend puis remonte" : FadeIn = TopToBottom, FadeOut = BottomToTop.
     ///
-    /// Ne désactive jamais le GameObject lui-même : il masque le panneau avec alpha 0 + hors écran.
+    /// Ne dÃ©sactive jamais le GameObject lui-mÃªme : il masque le panneau avec alpha 0 + hors Ã©cran.
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
     public class DirectionalFader : MonoBehaviour, IEventListener<FadeStopEvent>, IEventListener<FadeInEvent>, IEventListener<FadeOutEvent>, IEventListener<FadeEvent>
     {
-        /// <summary>Direction dans laquelle le panneau SE DÉPLACE.</summary>
+        /// <summary>Direction dans laquelle le panneau SE DÃ‰PLACE.</summary>
         public enum Directions { TopToBottom, LeftToRight, RightToLeft, BottomToTop }
         public enum ForcedInitStates { None, Active, Inactive }
 
@@ -29,7 +29,7 @@ namespace Tools
         [InspectorGroup("Directional Fader", true, 123)]
         public Directions FadeInDirection = Directions.TopToBottom;
         public Directions FadeOutDirection = Directions.BottomToTop;
-        [Tooltip("Active = le panneau démarre couvrant l'écran (mode classique). Inactive = il démarre caché.")]
+        [Tooltip("Active = le panneau dÃ©marre couvrant l'Ã©cran (mode classique). Inactive = il dÃ©marre cachÃ©.")]
         public ForcedInitStates ForcedInitState = ForcedInitStates.Inactive;
 
         [InspectorGroup("Timing", true, 124)]
@@ -102,7 +102,7 @@ namespace Tools
             IgnoreTimescale = ignoreTimeScale;
             _tween?.Kill();
 
-            // si le panneau était caché, on le replace de l'autre côté de l'écran avant de le faire entrer
+            // si le panneau Ã©tait cachÃ©, on le replace de l'autre cÃ´tÃ© de l'Ã©cran avant de le faire entrer
             if (!_visible)
             {
                 _rect.anchoredPosition = BeforeEntryPosition();
@@ -114,7 +114,7 @@ namespace Tools
 
         public virtual void FadeOut(float duration, Ease ease, bool ignoreTimeScale = true)
         {
-            if (!_visible) return; // rien à découvrir
+            if (!_visible) return; // rien Ã  dÃ©couvrir
 
             IgnoreTimescale = ignoreTimeScale;
             _tween?.Kill();
@@ -156,7 +156,7 @@ namespace Tools
             _rect.anchoredPosition = BeforeEntryPosition();
         }
 
-        /// <summary>Position de départ avant de couvrir : à l'opposé de la direction d'entrée.</summary>
+        /// <summary>Position de dÃ©part avant de couvrir : Ã  l'opposÃ© de la direction d'entrÃ©e.</summary>
         protected virtual Vector2 BeforeEntryPosition()
         {
             switch (FadeInDirection)
@@ -168,7 +168,7 @@ namespace Tools
             }
         }
 
-        /// <summary>Position d'arrivée quand on découvre l'écran.</summary>
+        /// <summary>Position d'arrivÃ©e quand on dÃ©couvre l'Ã©cran.</summary>
         protected virtual Vector2 ExitPosition()
         {
             switch (FadeOutDirection)

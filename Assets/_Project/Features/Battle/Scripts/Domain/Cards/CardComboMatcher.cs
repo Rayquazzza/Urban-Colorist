@@ -105,7 +105,7 @@ public static class CardComboMatcher
 
             if (bySingleRank.Count < 5) continue;
 
-            // 1. On vérifie d'abord la quinte basse (A-2-3-4-5)
+            // 1. On vÃ©rifie d'abord la quinte basse (A-2-3-4-5)
             Rank[] wheelRanks = { Rank.Ace, Rank.Two, Rank.Three, Rank.Four, Rank.Five };
             if (wheelRanks.All(r => bySingleRank.ContainsKey(r)))
             {
@@ -113,7 +113,7 @@ public static class CardComboMatcher
                 return true;
             }
 
-            // 2. Suites classiques de 2-3-4-5-6 jusqu'à 10-J-Q-K-A
+            // 2. Suites classiques de 2-3-4-5-6 jusqu'Ã  10-J-Q-K-A
             for (int startValue = (int)Rank.Two; startValue <= (int)Rank.Ten; startValue++)
             {
                 bool allPresent = true;

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3360791674435302994}
   - component: {fileID: 7324208209272611777}
   - component: {fileID: 3445900235868721999}
+  - component: {fileID: 5899599802203523096}
   m_Layer: 0
   m_Name: "\u2699\uFE0F---SettingsOverlay---"
   m_TagString: Untagged
@@ -70,3 +71,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.Settings.SettingsScreenController
   _startOpen: 0
   _brightnessVolume: {fileID: 0}
+--- !u!114 &5899599802203523096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8517890761010829819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd13bc7ccb20c804392e19a467536630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.UIAudioBinder
+  _hoverCue: {fileID: 11400000, guid: 6ea48025ec99e0f4c96923947775508a, type: 2}
+  _clickCue: {fileID: 11400000, guid: c4799465de520b24cb9e25d1cb2b599c, type: 2}
+  _backClickCue: {fileID: 11400000, guid: 9843f401ce1196b48bb652e17741fa37, type: 2}
+  _confirmClickCue: {fileID: 11400000, guid: 678c43b736afa4748ab3309e54be19cd, type: 2}
+  _minHoverInterval: 0.04
+  _minClickInterval: 0.03

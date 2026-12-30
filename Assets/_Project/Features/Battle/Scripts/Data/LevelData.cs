@@ -1,4 +1,4 @@
-﻿using Core.Audio;
+using Core.Audio;
 using Core.GameFlow;
 using Core.ServiceLocator;
 using Sirenix.OdinInspector;

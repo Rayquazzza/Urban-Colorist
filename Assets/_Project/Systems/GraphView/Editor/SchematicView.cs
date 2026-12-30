@@ -69,7 +69,7 @@ public partial class SchematicView : GraphView
 
                 if (parentView == null || childView == null)
                 {
-                    Debug.LogWarning($"Schematic: lien orphelin ignoré ({n?.name} -> {c?.name})");
+                    Debug.LogWarning($"Schematic: lien orphelin ignorÃ© ({n?.name} -> {c?.name})");
                     return;
                 }
 
@@ -155,7 +155,7 @@ public partial class SchematicView : GraphView
         foreach (var type in types)
         {
             var categoryAttr = type.GetCustomAttribute<NodeCategoryAttribute>();
-            string category = categoryAttr != null ? categoryAttr.Category + "/" : "Non classé/";
+            string category = categoryAttr != null ? categoryAttr.Category + "/" : "Non classÃ©/";
             evt.menu.AppendAction($"{groupLabel}/{category}{type.Name}", (a) => CreateNode(type));
         }
     }

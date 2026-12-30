@@ -6,8 +6,8 @@ using Core.Events;
 namespace Tools
 {
     /// <summary>
-    /// Fader d'opacité (fondu). Se pose sur une Image plein écran.
-    /// FadeIn = le fader apparaît (couvre l'écran), FadeOut = il disparaît (découvre l'écran).
+    /// Fader d'opacitÃ© (fondu). Se pose sur une Image plein Ã©cran.
+    /// FadeIn = le fader apparaÃ®t (couvre l'Ã©cran), FadeOut = il disparaÃ®t (dÃ©couvre l'Ã©cran).
     /// Animation via DOTween.
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]

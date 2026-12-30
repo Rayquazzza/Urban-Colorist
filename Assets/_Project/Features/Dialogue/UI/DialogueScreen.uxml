@@ -3,6 +3,9 @@
 
     <ui:VisualElement name="dialogue-root" class="dialogue-root hidden">
 
+        <!-- FOND ASSOMBRI -->
+        <ui:VisualElement name="dialogue-backdrop" class="dialogue-backdrop" picking-mode="Ignore" />
+
         <!-- CHOIX (masqué tant qu'il n'y a pas d'options Yarn) -->
         <ui:VisualElement name="options-container" class="options-container hidden" />
 
@@ -16,7 +19,7 @@
             </ui:VisualElement>
 
             <!-- BULLE + CARTOUCHE -->
-            <ui:VisualElement class="bubble-wrapper" picking-mode="Ignore">
+            <ui:VisualElement name="bubble-wrapper" class="bubble-wrapper" picking-mode="Ignore">
                 <ui:VisualElement name="bubble-box" class="bubble-box" picking-mode="Ignore">
                     <ui:Label name="dialogue-text" text="" class="dialogue-text" picking-mode="Ignore" />
                     <ui:Label name="continue-indicator" text="CONTINUER" class="continue-indicator hidden" picking-mode="Ignore" />

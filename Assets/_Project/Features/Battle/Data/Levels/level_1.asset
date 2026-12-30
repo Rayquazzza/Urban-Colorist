@@ -18,7 +18,7 @@ MonoBehaviour:
   _difficulty: 1
   _description: 
   _arenaPrefab: {fileID: 0}
-  _musicCue: {fileID: 0}
+  _musicCue: {fileID: 11400000, guid: 33b4b361332492843b83306f2db6036d, type: 2}
   _introDialogueNode: CMB_FIRST_BATTLE
   _victoryDialogueNode: CMB_FIRST_BATTLE_WON
   _player:

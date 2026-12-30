@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{1b349f53-5a87-4f7a-92dc-abf12292ea66}">
 		<property name="assetPath">
-			<value>ba.wav</value>
+			<value>SFX/DialogueBlip/ba.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

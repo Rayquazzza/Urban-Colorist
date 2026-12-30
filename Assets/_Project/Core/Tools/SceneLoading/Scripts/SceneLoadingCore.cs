@@ -9,7 +9,7 @@ namespace Core.Tools
     [Serializable]
     public class ProgressEvent : UnityEvent<float> { }
 
-    /// <summary>Étapes de la séquence de chargement (utilisées par l'event statique et les UnityEvents).</summary>
+    /// <summary>Ã‰tapes de la sÃ©quence de chargement (utilisÃ©es par l'event statique et les UnityEvents).</summary>
     public enum LoadingStatus
     {
         LoadStarted,
@@ -31,14 +31,14 @@ namespace Core.Tools
     public enum UnloadMethods { None, ActiveScene, AllScenes }
 
     /// <summary>
-    /// Points où la séquence peut être mise en attente depuis l'extérieur (voir SceneLoadingHolds).
+    /// Points oÃ¹ la sÃ©quence peut Ãªtre mise en attente depuis l'extÃ©rieur (voir SceneLoadingHolds).
     /// </summary>
     public enum HoldPoint
     {
-        AfterEntryCover,        // après que l'écran soit couvert, avant de décharger l'ancienne scène
-        AfterUnloadOrigin,      // après le déchargement de l'ancienne scène, avant de charger la nouvelle
-        BeforeSceneActivation,  // nouvelle scène chargée mais pas encore activée
-        BeforeExitReveal        // nouvelle scène activée, écran encore couvert
+        AfterEntryCover,        // aprÃ¨s que l'Ã©cran soit couvert, avant de dÃ©charger l'ancienne scÃ¨ne
+        AfterUnloadOrigin,      // aprÃ¨s le dÃ©chargement de l'ancienne scÃ¨ne, avant de charger la nouvelle
+        BeforeSceneActivation,  // nouvelle scÃ¨ne chargÃ©e mais pas encore activÃ©e
+        BeforeExitReveal        // nouvelle scÃ¨ne activÃ©e, Ã©cran encore couvert
     }
 
     [Serializable]
@@ -50,7 +50,7 @@ namespace Core.Tools
         public bool Contains(float t) => t >= From && t <= To;
     }
 
-    /// <summary>Événement statique émis à chaque étape de la séquence (pour que d'autres scripts puissent réagir).</summary>
+    /// <summary>Ã‰vÃ©nement statique Ã©mis Ã  chaque Ã©tape de la sÃ©quence (pour que d'autres scripts puissent rÃ©agir).</summary>
     public static class SceneLoadingEvents
     {
         public static event Action<string, LoadingStatus> StatusChanged;
@@ -62,7 +62,7 @@ namespace Core.Tools
     }
 
     /// <summary>
-    /// Permet à n'importe quel script de bloquer la séquence à un point précis.
+    /// Permet Ã  n'importe quel script de bloquer la sÃ©quence Ã  un point prÃ©cis.
     /// Exemple : SceneLoadingHolds.Set(HoldPoint.BeforeSceneActivation, true); ... puis false quand ta sauvegarde est finie.
     /// </summary>
     public static class SceneLoadingHolds
@@ -77,14 +77,14 @@ namespace Core.Tools
         public static void ClearAll() => _holds.Clear();
     }
 
-    /// <summary>Réglages du chargement additif (délais, durées, courbes DOTween...).</summary>
+    /// <summary>RÃ©glages du chargement additif (dÃ©lais, durÃ©es, courbes DOTween...).</summary>
     [Serializable]
     public class SceneLoadingSettings
     {
         public string LoadingSceneName = "AdditiveLoadingScene";
         public ThreadPriority ThreadPriority = ThreadPriority.High;
         public UnloadMethods UnloadMethod = UnloadMethods.AllScenes;
-        [Tooltip("Vérifie que les scènes sont dans le Build Settings avant de lancer")]
+        [Tooltip("VÃ©rifie que les scÃ¨nes sont dans le Build Settings avant de lancer")]
         public bool SecureLoad = true;
 
         [Header("Progress")]
@@ -92,7 +92,7 @@ namespace Core.Tools
         public float ProgressBarSpeed = 5f;
         public List<SpeedInterval> SpeedIntervals = new List<SpeedInterval>();
 
-        [Header("Delays (secondes, temps non scalé)")]
+        [Header("Delays (secondes, temps non scalÃ©)")]
         public float BeforeEntryFadeDelay = 0f;
         public float AfterEntryFadeDelay = 0.1f;
         public float BeforeSceneActivationDelay = 0.25f;

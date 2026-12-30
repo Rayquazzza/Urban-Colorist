@@ -28,14 +28,14 @@ public sealed class PokerHandEvaluator
             if (isSequential) return PokerComboType.Straight;
         }
 
-        // Combinaisons possibles sur une sélection de 2 à 5 cartes
+        // Combinaisons possibles sur une sÃ©lection de 2 Ã  5 cartes
         if (rankGroupSizes[0] == 4) return PokerComboType.FourOfAKind;
         if (rankGroupSizes[0] == 3) return PokerComboType.ThreeOfAKind;
         if (rankGroupSizes.Count >= 2 && rankGroupSizes[0] == 2 && rankGroupSizes[1] == 2)
             return PokerComboType.TwoPair;
         if (rankGroupSizes[0] == 2) return PokerComboType.Pair;
 
-        // Aucune combinaison formée = Carte haute
+        // Aucune combinaison formÃ©e = Carte haute
         return PokerComboType.HighCard;
     }
 

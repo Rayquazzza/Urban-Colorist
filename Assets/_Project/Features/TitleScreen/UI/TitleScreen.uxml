@@ -3,10 +3,10 @@
     <ui:VisualElement name="title-root" class="title-root">
         <ui:Label name="game-title" text="URBAN COLORIST" class="game-title" />
         <ui:VisualElement name="menu-container" class="menu-container">
-            <ui:Button name="continue-button" text="CONTINUER" class="menu-button continue-button hidden" />
-            <ui:Button name="new-game-button" text="NOUVELLE PARTIE" class="menu-button new-game-button" />
+            <ui:Button name="continue-button" text="CONTINUER" class="menu-button continue-button hidden sfx-confirm" />
+            <ui:Button name="new-game-button" text="NOUVELLE PARTIE" class="menu-button new-game-button sfx-confirm" />
             <ui:Button name="options-button" text="OPTIONS" class="menu-button options-button" />
-            <ui:Button name="quit-button" text="QUITTER" class="menu-button quit-button" />
+            <ui:Button name="quit-button" text="QUITTER" class="menu-button quit-button sfx-back" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

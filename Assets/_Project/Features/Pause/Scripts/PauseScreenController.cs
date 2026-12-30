@@ -25,22 +25,22 @@ namespace Features.Pause
         private const string SelectedClass = "menu-button--selected";
 
         private const string ResumeDescription = "Reprendre le combat en cours.";
-        private const string OptionsDescription = "Ouvrir les réglages graphiques, audio et contrôles.";
-        private const string MapDescription = "Abandonner le combat actuel et revenir à la map nodale.";
-        private const string TitleDescription = "Quitter la partie en cours et revenir à l'écran titre.";
+        private const string OptionsDescription = "Ouvrir les rÃ©glages graphiques, audio et contrÃ´les.";
+        private const string MapDescription = "Abandonner le combat actuel et revenir Ã  la map nodale.";
+        private const string TitleDescription = "Quitter la partie en cours et revenir Ã  l'Ã©cran titre.";
 
         [Header("References")]
         [SerializeField] private SettingsScreenController _settingsScreen;
 
         [Header("Behavior")]
-        [Tooltip("Décoche si tu réutilises cet écran sur la Map pour masquer le bouton d'abandon de combat.")]
+        [Tooltip("DÃ©coche si tu rÃ©utilises cet Ã©cran sur la Map pour masquer le bouton d'abandon de combat.")]
         [SerializeField] private bool _showReturnToMapButton = true;
         [SerializeField] private bool _showHudPauseButton = true;
         [SerializeField] private bool _canPause = true;
         [SerializeField] private bool _requireConfirmation = true;
 
         [Header("Input (optional)")]
-        [Tooltip("Si vide, utilise la touche Échap via le New Input System.")]
+        [Tooltip("Si vide, utilise la touche Ã‰chap via le New Input System.")]
         [SerializeField] private InputActionReference _pauseAction;
 
         [Header("Audio")]
@@ -117,7 +117,7 @@ namespace Features.Pause
 
         private void Update()
         {
-            // Fallback Échap si aucune InputActionReference n'est assignée
+            // Fallback Ã‰chap si aucune InputActionReference n'est assignÃ©e
             if (_pauseAction != null && _pauseAction.action != null)
                 return;
 
@@ -161,6 +161,7 @@ namespace Features.Pause
             _resumeButton?.Focus();
 
             OnPaused?.Invoke();
+
         }
 
         public void Resume()
@@ -235,7 +236,7 @@ namespace Features.Pause
                 ShowConfirmation(
                     PendingConfirmAction.ReturnToMap,
                     "ABANDONNER LE COMBAT ?",
-                    "La progression de ce combat sera perdue et tu retourneras à la map nodale.",
+                    "La progression de ce combat sera perdue et tu retourneras Ã  la map nodale.",
                     "ABANDONNER");
                 return;
             }
@@ -252,8 +253,8 @@ namespace Features.Pause
             {
                 ShowConfirmation(
                     PendingConfirmAction.ReturnToTitle,
-                    "RETOUR À L'ÉCRAN TITRE ?",
-                    "La partie en cours sera réinitialisée et tu retourneras à l'écran titre.",
+                    "RETOUR Ã€ L'Ã‰CRAN TITRE ?",
+                    "La partie en cours sera rÃ©initialisÃ©e et tu retourneras Ã  l'Ã©cran titre.",
                     "QUITTER");
                 return;
             }

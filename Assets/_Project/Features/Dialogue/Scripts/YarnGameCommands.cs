@@ -26,7 +26,7 @@ namespace Features.Dialogue
         [YarnCommand("show_tutorial")]
         public static void ShowTutorial()
         {
-            Debug.Log("[Yarn] <<show_tutorial>> déclenché.");
+            Debug.Log("[Yarn] <<show_tutorial>> dÃ©clenchÃ©.");
             OnTutorialRequested?.Invoke();
         }
     }

@@ -15,7 +15,7 @@ public partial class ComboBar : VisualElement
         (PokerComboType.Straight, "Suite"),
         (PokerComboType.Flush, "Couleur"),
         (PokerComboType.FullHouse, "Full"),
-        (PokerComboType.FourOfAKind, "Carré"),
+        (PokerComboType.FourOfAKind, "CarrÃ©"),
         (PokerComboType.StraightFlush, "Quinte flush"),
     };
 
@@ -24,13 +24,13 @@ public partial class ComboBar : VisualElement
     public ComboBar()
     {
         AddToClassList("combo-bar");
-        // Empêche la barre (et chacun de ses enfants) de bloquer les clics sur le bas des cartes
+        // EmpÃªche la barre (et chacun de ses enfants) de bloquer les clics sur le bas des cartes
         pickingMode = PickingMode.Ignore;
 
         BuildItems(null);
     }
 
-    // Permet d'afficher exactement les noms configurés dans PokerHandDatabase
+    // Permet d'afficher exactement les noms configurÃ©s dans PokerHandDatabase
     public void Setup(PokerHandDatabase handDatabase)
     {
         BuildItems(handDatabase);

@@ -102,4 +102,16 @@ public sealed class DeckManager
         Shuffle();
     }
 
+    public bool TryAddDebugCards(IReadOnlyList<Card> cards, int maxHandSize = 15)
+    {
+        if (cards == null || cards.Count == 0)
+            return false;
+
+        if (_hand.Count + cards.Count > maxHandSize)
+            return false;
+
+        _hand.AddRange(cards);
+        return true;
+    }
+
 }

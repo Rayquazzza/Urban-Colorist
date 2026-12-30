@@ -42,7 +42,7 @@ namespace Features.Dialogue
 
             if (_runner == null || _runner.YarnProject == null)
             {
-                Debug.LogWarning($"[DialogueService] YarnProject absent — nœud '{nodeName}' ignoré.");
+                Debug.LogWarning($"[DialogueService] YarnProject absent â€” nÅ“ud '{nodeName}' ignorÃ©.");
                 onComplete?.Invoke();
                 return;
             }
@@ -59,7 +59,7 @@ namespace Features.Dialogue
 
         private async YarnTask PlayNodeInternalAsync(string nodeName, Action onComplete)
         {
-            // Arrête proprement un éventuel dialogue en cours avant d'en lancer un nouveau
+            // ArrÃªte proprement un Ã©ventuel dialogue en cours avant d'en lancer un nouveau
             if (_runner.IsDialogueRunning)
             {
                 CancelCurrent();

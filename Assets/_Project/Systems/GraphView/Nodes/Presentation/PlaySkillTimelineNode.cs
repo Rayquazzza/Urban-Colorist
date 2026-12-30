@@ -58,7 +58,7 @@ public class PlaySkillTimelineNode : ActionNode
             {
                 if (!signalsInTimeline.Contains(waitNode.expectedSignal.name))
                     Debug.LogWarning(
-                        $"[{owningSchematic.name}] '{timeline.name}' : le node attend le signal '{waitNode.expectedSignal.name}' mais aucun SignalEmitter correspondant n'existe dans cette Timeline. Le skill va rester bloqué en jeu.",
+                        $"[{owningSchematic.name}] '{timeline.name}' : le node attend le signal '{waitNode.expectedSignal.name}' mais aucun SignalEmitter correspondant n'existe dans cette Timeline. Le skill va rester bloquÃ© en jeu.",
                         owningSchematic);
             }
         }

@@ -57,11 +57,11 @@ namespace Core.Save.Editor
             if (File.Exists(DefaultFilePath))
             {
                 File.Delete(DefaultFilePath);
-                Debug.Log($"[SaveManagerMenu] Sauvegarde supprimée : {DefaultFilePath}");
+                Debug.Log($"[SaveManagerMenu] Sauvegarde supprimÃ©e : {DefaultFilePath}");
             }
             else
             {
-                Debug.Log("[SaveManagerMenu] Aucune sauvegarde à supprimer.");
+                Debug.Log("[SaveManagerMenu] Aucune sauvegarde Ã  supprimer.");
             }
         }
 

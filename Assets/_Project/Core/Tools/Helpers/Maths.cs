@@ -433,7 +433,7 @@ namespace Core.Tools
         }
 
         /// <summary>
-        /// Computes and returns the angle between two vectors, on a 360° scale
+        /// Computes and returns the angle between two vectors, on a 360Â° scale
         /// </summary>
         /// <returns>The <see cref="System.Single"/>.</returns>
         /// <param name="vectorA">Vector a.</param>

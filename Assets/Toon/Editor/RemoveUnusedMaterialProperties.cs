@@ -1,4 +1,4 @@
-﻿//
+//
 // RemoveUnusedMaterialProperties.cs
 // http://light11.hatenadiary.com/entry/2018/12/04/224253
 //

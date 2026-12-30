@@ -30,4 +30,15 @@ public abstract class BattlerBase : IBattler
 
         return IsDead;
     }
+
+    public virtual void Heal(int amount)
+    {
+        if (IsDead || amount <= 0) return;
+
+        int newHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
+        if (newHealth == CurrentHealth) return;
+
+        CurrentHealth = newHealth;
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
 }

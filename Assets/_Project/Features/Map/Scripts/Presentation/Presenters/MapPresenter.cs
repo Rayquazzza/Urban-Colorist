@@ -17,7 +17,12 @@ namespace Features.Map
         private readonly bool _moveMarkerToFirstNodeAfterIntro;
 
         private readonly Dictionary<int, MapNodeView> _nodesByIndex = new Dictionary<int, MapNodeView>();
+        private Action _pendingIntroReveal;
+        private int _focusedNodeIndex = -1;
         private bool _selectionSent;
+
+        public event Action<MapNodeData, MapNodeState> OnNodeFocused;
+        public event Action OnFocusCleared;
 
         public MapPresenter(
             MapProgress progress,
@@ -26,7 +31,8 @@ namespace Features.Map
             PlayerSprayMarker sprayMarker,
             bool animateFromPrevious,
             float markerMoveDuration = 0.6f,
-            bool moveMarkerToFirstNodeAfterIntro = true)
+            bool moveMarkerToFirstNodeAfterIntro = true,
+            bool deferIntroReveal = false)
         {
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _nodeViews = nodeViews ?? Array.Empty<MapNodeView>();
@@ -39,9 +45,49 @@ namespace Features.Map
             BindNodes();
 
             if (_progress.IsEnteringFromStart)
-                SetupIntroFromStart();
+                SetupIntroFromStart(deferIntroReveal);
             else
                 SetupProgression();
+        }
+
+        public void PlayPendingIntroReveal()
+        {
+            Action reveal = _pendingIntroReveal;
+            _pendingIntroReveal = null;
+            reveal?.Invoke();
+        }
+
+        public bool LaunchFocusedNode()
+        {
+            if (_selectionSent || _focusedNodeIndex < 0)
+                return false;
+
+            if (!_progress.CanSelectNode(_focusedNodeIndex))
+                return false;
+
+            if (!_progress.TryGetNode(_focusedNodeIndex, out var node))
+                return false;
+
+            _selectionSent = true;
+            EventBus.Publish(new MapNodeSelectedEvent
+            {
+                NodeIndex = _focusedNodeIndex,
+                NodeId = node.NodeId,
+                EncounterId = node.EncounterId
+            });
+            return true;
+        }
+
+        public void ClearFocus()
+        {
+            if (_focusedNodeIndex < 0)
+                return;
+
+            if (_nodesByIndex.TryGetValue(_focusedNodeIndex, out var prevView) && prevView != null)
+                prevView.SetSelected(false);
+
+            _focusedNodeIndex = -1;
+            OnFocusCleared?.Invoke();
         }
 
         private void BindNodes()
@@ -71,7 +117,7 @@ namespace Features.Map
             }
         }
 
-        private void SetupIntroFromStart()
+        private void SetupIntroFromStart(bool deferReveal)
         {
             MapPathSegment firstSegment = null;
             for (int i = 0; i < _pathSegments.Count; i++)
@@ -93,11 +139,9 @@ namespace Features.Map
             if (!hasFirst)
                 return;
 
-            // Capturé avant de passer localScale à 0 (utile si le pivot n'est pas centré)
             Vector3 firstWorldPos = GetNodeWorldCenter(firstNode);
             firstNode.PrepareHiddenForReveal();
 
-            // TODO Yarn Spinner : lancer le dialogue d'intro avant d'appeler RevealFirstNode()
             void RevealFirstNode()
             {
                 firstNode.PlayRevealAsAvailable();
@@ -105,10 +149,18 @@ namespace Features.Map
                     _sprayMarker?.MoveTo(firstWorldPos, _markerMoveDuration);
             }
 
-            if (firstSegment != null)
-                firstSegment.PlayReveal(RevealFirstNode);
+            void StartIntroReveal()
+            {
+                if (firstSegment != null)
+                    firstSegment.PlayReveal(RevealFirstNode);
+                else
+                    RevealFirstNode();
+            }
+
+            if (deferReveal)
+                _pendingIntroReveal = StartIntroReveal;
             else
-                RevealFirstNode();
+                StartIntroReveal();
         }
 
         private void SetupProgression()
@@ -178,17 +230,23 @@ namespace Features.Map
             if (!_progress.CanSelectNode(nodeIndex)) return;
             if (!_progress.TryGetNode(nodeIndex, out var node)) return;
 
-            _selectionSent = true;
-            EventBus.Publish(new MapNodeSelectedEvent
+            if (_focusedNodeIndex != nodeIndex)
             {
-                NodeIndex = nodeIndex,
-                NodeId = node.NodeId,
-                EncounterId = node.EncounterId
-            });
+                if (_nodesByIndex.TryGetValue(_focusedNodeIndex, out var prevView) && prevView != null)
+                    prevView.SetSelected(false);
+
+                _focusedNodeIndex = nodeIndex;
+
+                if (_nodesByIndex.TryGetValue(nodeIndex, out var newView) && newView != null)
+                    newView.SetSelected(true);
+            }
+
+            OnNodeFocused?.Invoke(node, _progress.GetNodeState(nodeIndex));
         }
 
         public void Dispose()
         {
+            _pendingIntroReveal = null;
             _sprayMarker?.CancelAnimation();
 
             foreach (var view in _nodesByIndex.Values)
@@ -198,6 +256,7 @@ namespace Features.Map
             }
 
             _nodesByIndex.Clear();
+            _focusedNodeIndex = -1;
         }
     }
 }

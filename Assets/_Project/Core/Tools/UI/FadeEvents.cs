@@ -3,7 +3,7 @@ using Core.Events;
 
 namespace Tools
 {
-    /// <summary>Arrête le fade en cours sur le fader d'ID donné (Restore : revient à l'état initial).</summary>
+    /// <summary>ArrÃªte le fade en cours sur le fader d'ID donnÃ© (Restore : revient Ã  l'Ã©tat initial).</summary>
     public struct FadeStopEvent
     {
         public int ID;
@@ -21,7 +21,7 @@ namespace Tools
         }
     }
 
-    /// <summary>Fait apparaître le fader (il COUVRE l'écran).</summary>
+    /// <summary>Fait apparaÃ®tre le fader (il COUVRE l'Ã©cran).</summary>
     public struct FadeInEvent
     {
         public int ID;
@@ -43,7 +43,7 @@ namespace Tools
         }
     }
 
-    /// <summary>Fait disparaître le fader (il DÉCOUVRE l'écran).</summary>
+    /// <summary>Fait disparaÃ®tre le fader (il DÃ‰COUVRE l'Ã©cran).</summary>
     public struct FadeOutEvent
     {
         public int ID;
@@ -66,7 +66,7 @@ namespace Tools
     }
 
     /// <summary>
-    /// Fade vers une opacité précise (Fader). Le DirectionalFader l'interprète ainsi :
+    /// Fade vers une opacitÃ© prÃ©cise (Fader). Le DirectionalFader l'interprÃ¨te ainsi :
     /// TargetAlpha &lt; 0 ou &gt;= 0.5 = FadeIn, sinon FadeOut.
     /// </summary>
     public struct FadeEvent

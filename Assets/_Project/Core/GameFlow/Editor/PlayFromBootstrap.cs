@@ -50,7 +50,7 @@ namespace Core.GameFlow.Editor
                     return;
                 }
 
-                // Ne pas écraser la scène cible si le bouton "Tester ce niveau" vient de la définir
+                // Ne pas Ã©craser la scÃ¨ne cible si le bouton "Tester ce niveau" vient de la dÃ©finir
                 if (EditorPrefs.HasKey("UrbanColorist.Debug.LevelAssetPath"))
                     return;
 
@@ -75,7 +75,7 @@ namespace Core.GameFlow.Editor
             SceneAsset bootstrapScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapScenePath);
             if (bootstrapScene == null)
             {
-                Debug.LogWarning($"[PlayFromBootstrap] Scène introuvable : {BootstrapScenePath}");
+                Debug.LogWarning($"[PlayFromBootstrap] ScÃ¨ne introuvable : {BootstrapScenePath}");
                 EditorSceneManager.playModeStartScene = null;
                 return;
             }

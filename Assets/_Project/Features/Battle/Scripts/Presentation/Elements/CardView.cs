@@ -13,7 +13,7 @@ public class CardView : VisualElement
     public event Func<CardView, bool> OnDraggedUp;
     public event Action<CardView> OnDragCanceled;
 
-    // --- RÉGLAGES VISUELS ---
+    // --- RÃ‰GLAGES VISUELS ---
     private float _selectedRaiseAmount = 50f;
     private float _selectionAnimDuration = 0.15f;
 
@@ -30,11 +30,12 @@ public class CardView : VisualElement
     private float _lockedLowerAmount = 30f;
     private float _lockedAnimDuration = 0.25f;
 
-    // --- ÉTAT ---
+    // --- Ã‰TAT ---
     private bool _isSelected;
     private bool _isDragging;
     private bool _isFollowing;
     private bool _isLocked;
+    private bool _isDealing;
     private bool _pointerDown;
     private int _activePointerId = -1;
 
@@ -82,7 +83,7 @@ public class CardView : VisualElement
         _arrangedPosition = position;
         _arrangedRotation = rotationDegrees;
 
-        if (_isDragging || _isFollowing) return;
+        if (_isDragging || _isFollowing || _isDealing) return;
 
         MoveTo(GetRestingPosition(), _arrangedRotation, animate ? duration : 0f, EasingMode.EaseOut);
     }
@@ -100,7 +101,7 @@ public class CardView : VisualElement
         if (_isSelected == selected) return;
         _isSelected = selected;
 
-        if (_isDragging || _isFollowing) return;
+        if (_isDragging || _isFollowing || _isDealing) return;
         MoveTo(GetRestingPosition(), _arrangedRotation, _selectionAnimDuration, EasingMode.EaseOut);
     }
 
@@ -109,6 +110,12 @@ public class CardView : VisualElement
         if (_isLocked == locked) return;
         _isLocked = locked;
 
+        if (_isDealing)
+        {
+            style.unityBackgroundImageTintColor = locked ? _lockedTintColor : _originalTintColor;
+            return;
+        }
+
         SetTransitionDuration(new[] { "translate", "rotate", "-unity-background-image-tint-color" }, _lockedAnimDuration, EasingMode.EaseOut);
         style.unityBackgroundImageTintColor = locked ? _lockedTintColor : _originalTintColor;
 
@@ -116,7 +123,58 @@ public class CardView : VisualElement
         MoveTo(GetRestingPosition(), _arrangedRotation, _lockedAnimDuration, EasingMode.EaseOut);
     }
 
-    // --- SUIVI EN PILE (piloté par HandPresenter) ---
+    // --- ANIMATION DE DISTRIBUTION (pilotÃ©e par HandPresenter) ---
+    public void PrepareForDeal()
+    {
+        _isDealing = true;
+        SetTransitionDuration(new[] { "translate", "rotate", "opacity", "-unity-background-image-tint-color" }, 0f, EasingMode.Linear);
+        style.visibility = Visibility.Hidden;
+        style.opacity = 0f;
+        style.unityBackgroundImageTintColor = _isLocked ? _lockedTintColor : _originalTintColor;
+    }
+
+    public void BeginDeal(Vector2 startOffset, float startRotationOffset)
+    {
+        _isDealing = true;
+        _currentPosition = GetRestingPosition() + startOffset;
+        _currentRotation = _arrangedRotation + startRotationOffset;
+
+        SetTransitionDuration(new[] { "translate", "rotate", "opacity" }, 0f, EasingMode.Linear);
+        style.translate = new Translate(_currentPosition.x, _currentPosition.y, 0f);
+        style.rotate = new Rotate(Angle.Degrees(_currentRotation));
+        style.opacity = 0f;
+        style.visibility = Visibility.Visible;
+    }
+
+    public void UpdateDeal(Vector2 startOffset, float startRotationOffset, float progress)
+    {
+        float eased = 1f - Mathf.Pow(1f - progress, 3f);
+        Vector2 targetPos = GetRestingPosition();
+
+        _currentPosition = targetPos + startOffset * (1f - eased);
+        _currentRotation = _arrangedRotation + startRotationOffset * (1f - eased);
+
+        style.translate = new Translate(_currentPosition.x, _currentPosition.y, 0f);
+        style.rotate = new Rotate(Angle.Degrees(_currentRotation));
+        style.opacity = Mathf.Clamp01(progress * 2.2f);
+    }
+
+    public void EndDeal()
+    {
+        if (!_isDealing) return;
+
+        _isDealing = false;
+        _currentPosition = GetRestingPosition();
+        _currentRotation = _arrangedRotation;
+
+        style.translate = new Translate(_currentPosition.x, _currentPosition.y, 0f);
+        style.rotate = new Rotate(Angle.Degrees(_currentRotation));
+        style.opacity = 1f;
+        style.visibility = Visibility.Visible;
+        style.unityBackgroundImageTintColor = _isLocked ? _lockedTintColor : _originalTintColor;
+    }
+
+    // --- SUIVI EN PILE (pilotÃ© par HandPresenter) ---
     public void BeginPileFollow()
     {
         if (_isDragging) return;
@@ -150,7 +208,7 @@ public class CardView : VisualElement
     // --- CLIC & DRAG ---
     private void OnPointerDown(PointerDownEvent evt)
     {
-        if (_isLocked || evt.button != 0) return;
+        if (_isLocked || _isDealing || evt.button != 0) return;
 
         _pointerDown = true;
         _isDragging = false;
@@ -163,7 +221,7 @@ public class CardView : VisualElement
 
     private void OnPointerMove(PointerMoveEvent evt)
     {
-        if (!_pointerDown || evt.pointerId != _activePointerId || _isLocked) return;
+        if (!_pointerDown || evt.pointerId != _activePointerId || _isLocked || _isDealing) return;
 
         Vector2 screenDelta = (Vector2)evt.position - _dragStartPointerPos;
 

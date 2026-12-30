@@ -5,10 +5,10 @@ public class DealDamageNode : ActionNode
 {
     public override string DisplayName => "Deal Damage";
 
-    [Tooltip("Multiplicateur sur les dÈg‚ts de base (ex: 0.5 pour un coup sur 2)")]
+    [Tooltip("Multiplicateur sur les d√©g√¢ts de base (ex: 0.5 pour un coup sur 2)")]
     public float damageMultiplier = 1f;
 
-    [Tooltip("Si >= 0, remplace les dÈg‚ts de base de la main ou du pattern")]
+    [Tooltip("Si >= 0, remplace les d√©g√¢ts de base de la main ou du pattern")]
     public int overrideDamage = -1;
 
     public override void OnStart() { }

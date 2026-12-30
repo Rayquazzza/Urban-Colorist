@@ -94,7 +94,6 @@ namespace Features.TitleScreen
         {
             if (_actionSent) return;
             _actionSent = true;
-            SetStartButtonsEnabled(false);
 
             EventBus.Publish(new ContinueRunRequestedEvent
             {
@@ -106,7 +105,6 @@ namespace Features.TitleScreen
         {
             if (_actionSent) return;
             _actionSent = true;
-            SetStartButtonsEnabled(false);
 
             EventBus.Publish(new StartRunRequestedEvent
             {

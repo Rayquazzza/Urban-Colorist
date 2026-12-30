@@ -25,7 +25,7 @@ namespace Features.Settings
         private const float SliderStep = 0.05f;
 
         [Header("Behavior")]
-        [Tooltip("Cocher uniquement pour tester l'écran seul dans une scène dédiée.")]
+        [Tooltip("Cocher uniquement pour tester l'Ã©cran seul dans une scÃ¨ne dÃ©diÃ©e.")]
         [SerializeField] private bool _startOpen;
 
         [Header("Optional URP Brightness")]
@@ -218,21 +218,21 @@ namespace Features.Settings
             BindCycle(docRoot, "mute-prev", "mute-next", _ => ToggleMute());
 
             // ===== DESCRIPTIONS (SURVOL + FOCUS) =====
-            RegisterInfo(docRoot, "row-screen-mode", "Mode d'écran",
-                "Choisit entre Plein écran exclusif, Sans bordure (recommandé pour changer de fenêtre rapidement) et Fenêtré.");
-            RegisterInfo(docRoot, "row-resolution", "Résolution",
-                "Définit la taille d'affichage du jeu. Une résolution plus élevée améliore la netteté mais demande plus de ressources.");
+            RegisterInfo(docRoot, "row-screen-mode", "Mode d'Ã©cran",
+                "Choisit entre Plein Ã©cran exclusif, Sans bordure (recommandÃ© pour changer de fenÃªtre rapidement) et FenÃªtrÃ©.");
+            RegisterInfo(docRoot, "row-resolution", "RÃ©solution",
+                "DÃ©finit la taille d'affichage du jeu. Une rÃ©solution plus Ã©levÃ©e amÃ©liore la nettetÃ© mais demande plus de ressources.");
             RegisterInfo(docRoot, "row-vsync", "Synchronisation verticale (V-Sync)",
-                "Synchronise l'image avec le taux de rafraîchissement de l'écran pour éviter le déchirement. Désactive pour débloquer la limite de FPS.");
+                "Synchronise l'image avec le taux de rafraÃ®chissement de l'Ã©cran pour Ã©viter le dÃ©chirement. DÃ©sactive pour dÃ©bloquer la limite de FPS.");
             RegisterInfo(docRoot, "row-fps-limit", "Limite de FPS",
-                "Plafonne le nombre d'images par seconde pour réduire la chauffe et la consommation. Ignoré tant que V-Sync est activé.");
-            RegisterInfo(docRoot, "row-quality", "Qualité graphique",
-                "Applique le profil de rendu URP configuré dans les Quality Settings du projet.");
-            RegisterInfo(docRoot, "row-brightness", "Luminosité",
-                "Ajuste l'exposition globale du rendu (nécessite un Volume URP avec ColorAdjustments assigné).");
+                "Plafonne le nombre d'images par seconde pour rÃ©duire la chauffe et la consommation. IgnorÃ© tant que V-Sync est activÃ©.");
+            RegisterInfo(docRoot, "row-quality", "QualitÃ© graphique",
+                "Applique le profil de rendu URP configurÃ© dans les Quality Settings du projet.");
+            RegisterInfo(docRoot, "row-brightness", "LuminositÃ©",
+                "Ajuste l'exposition globale du rendu (nÃ©cessite un Volume URP avec ColorAdjustments assignÃ©).");
 
-            RegisterInfo(docRoot, "row-master-volume", "Volume général",
-                "Contrôle le niveau global de l'ensemble du jeu.");
+            RegisterInfo(docRoot, "row-master-volume", "Volume gÃ©nÃ©ral",
+                "ContrÃ´le le niveau global de l'ensemble du jeu.");
             RegisterInfo(docRoot, "row-music-volume", "Musique",
                 "Ajuste le volume des musiques de la map, des menus et des combats.");
             RegisterInfo(docRoot, "row-sfx-volume", "Effets sonores",
@@ -240,16 +240,16 @@ namespace Features.Settings
             RegisterInfo(docRoot, "row-ui-volume", "Interface",
                 "Ajuste le volume des clics, survols et transitions de menu.");
             RegisterInfo(docRoot, "row-mute", "Muet",
-                "Coupe immédiatement l'ensemble du bus principal sans perdre tes réglages de volume.");
+                "Coupe immÃ©diatement l'ensemble du bus principal sans perdre tes rÃ©glages de volume.");
 
-            RegisterInfo(docRoot, "row-ctrl-select", "Sélectionner une carte",
-                "Sélectionne ou désélectionne une carte de ta main pendant le combat.");
+            RegisterInfo(docRoot, "row-ctrl-select", "SÃ©lectionner une carte",
+                "SÃ©lectionne ou dÃ©sÃ©lectionne une carte de ta main pendant le combat.");
             RegisterInfo(docRoot, "row-ctrl-play", "Jouer la main",
-                "Fais glisser la pile sélectionnée vers le haut pour déclencher la combinaison.");
+                "Fais glisser la pile sÃ©lectionnÃ©e vers le haut pour dÃ©clencher la combinaison.");
             RegisterInfo(docRoot, "row-ctrl-cancel", "Annuler / Retour",
                 "Ferme le menu actif ou annule l'action en cours.");
             RegisterInfo(docRoot, "row-ctrl-pause", "Pause",
-                "Ouvre le menu pause et l'accès aux options en partie.");
+                "Ouvre le menu pause et l'accÃ¨s aux options en partie.");
         }
 
         private void UnbindAll()
@@ -279,7 +279,7 @@ namespace Features.Settings
                 {
                     SettingsTab.Graphics => "GRAPHISMES",
                     SettingsTab.Audio => "AUDIO",
-                    SettingsTab.Controls => "CONTRÔLES",
+                    SettingsTab.Controls => "CONTRÃ”LES",
                     _ => "OPTIONS"
                 };
             }
@@ -289,13 +289,13 @@ namespace Features.Settings
             switch (tab)
             {
                 case SettingsTab.Graphics:
-                    SetInfo("Graphismes", "Ajuste l'affichage, la fluidité et la qualité visuelle du jeu.");
+                    SetInfo("Graphismes", "Ajuste l'affichage, la fluiditÃ© et la qualitÃ© visuelle du jeu.");
                     break;
                 case SettingsTab.Audio:
-                    SetInfo("Audio", "Règle indépendamment les volumes de la musique, des effets sonores et de l'interface.");
+                    SetInfo("Audio", "RÃ¨gle indÃ©pendamment les volumes de la musique, des effets sonores et de l'interface.");
                     break;
                 case SettingsTab.Controls:
-                    SetInfo("Contrôles", "Aperçu placeholder des touches. La reconfiguration sera ajoutée plus tard via l'Input System.");
+                    SetInfo("ContrÃ´les", "AperÃ§u placeholder des touches. La reconfiguration sera ajoutÃ©e plus tard via l'Input System.");
                     break;
             }
         }
@@ -313,7 +313,7 @@ namespace Features.Settings
             }
 
             if (_vsyncValue != null)
-                _vsyncValue.text = _data.VSyncEnabled ? "Activé" : "Désactivé";
+                _vsyncValue.text = _data.VSyncEnabled ? "ActivÃ©" : "DÃ©sactivÃ©";
 
             if (_fpsLimitValue != null)
                 _fpsLimitValue.text = SettingsData.GetFpsLimitLabel(SettingsData.SupportedFpsLimits[_data.FpsLimitIndex]);
@@ -323,7 +323,7 @@ namespace Features.Settings
                 string[] names = QualitySettings.names;
                 _qualityValue.text = names.Length > 0
                     ? names[Mathf.Clamp(_data.QualityIndex, 0, names.Length - 1)]
-                    : "Défaut";
+                    : "DÃ©faut";
             }
 
             SetSliderVisual(_brightnessSlider, _brightnessPercent, _brightnessFill, _data.Brightness);
@@ -342,7 +342,7 @@ namespace Features.Settings
             SetSliderVisual(_uiSlider, _uiPercent, _uiFill, ui);
 
             if (_muteValue != null)
-                _muteValue.text = muted ? "Activé" : "Désactivé";
+                _muteValue.text = muted ? "ActivÃ©" : "DÃ©sactivÃ©";
         }
 
         // ===================== ACTIONS GRAPHISMES =====================
@@ -457,7 +457,7 @@ namespace Features.Settings
                     _data.ResetGraphicsToDefaults();
                     SyncResolutionIndexFromData();
                     ApplyAndSaveGraphics();
-                    SetInfo("Graphismes réinitialisés", "Les paramètres d'affichage ont été remis par défaut.");
+                    SetInfo("Graphismes rÃ©initialisÃ©s", "Les paramÃ¨tres d'affichage ont Ã©tÃ© remis par dÃ©faut.");
                     break;
 
                 case SettingsTab.Audio:
@@ -472,11 +472,11 @@ namespace Features.Settings
                         audio.SaveSettings();
                     }
                     RefreshAllValues();
-                    SetInfo("Audio réinitialisé", "Tous les volumes ont été remis à 100%.");
+                    SetInfo("Audio rÃ©initialisÃ©", "Tous les volumes ont Ã©tÃ© remis Ã  100%.");
                     break;
 
                 case SettingsTab.Controls:
-                    SetInfo("Contrôles", "Aucune touche personnalisée à réinitialiser pour le moment.");
+                    SetInfo("ContrÃ´les", "Aucune touche personnalisÃ©e Ã  rÃ©initialiser pour le moment.");
                     break;
             }
         }

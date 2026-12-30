@@ -64,7 +64,7 @@ public class MonoBehaviourUITKEditor : Editor
     {
         if (_requiresConstantRepaintOnlyWhenPlaying)
         {
-            // 3. MODIFICATION : Vérification de la propriété '.enabled' uniquement si c'est un MonoBehaviour
+            // 3. MODIFICATION : VÃ©rification de la propriÃ©tÃ© '.enabled' uniquement si c'est un MonoBehaviour
             bool isEnabled = true;
             if (_targetObject is MonoBehaviour mb)
             {
@@ -86,7 +86,7 @@ public class MonoBehaviourUITKEditor : Editor
             return;
         }
 
-        // Bloquer l'exécution si le type sélectionné n'est ni MonoBehaviour ni ScriptableObject (ex: Material, Texture)
+        // Bloquer l'exÃ©cution si le type sÃ©lectionnÃ© n'est ni MonoBehaviour ni ScriptableObject (ex: Material, Texture)
         if (!(target is MonoBehaviour) && !(target is ScriptableObject))
         {
             _shouldDrawBase = true;

@@ -5,17 +5,17 @@ using UnityEngine;
 
 namespace Core.Tools
 {
-    /// <summary>Affiche la progression dans un TextMeshPro, avec remap, décimales et suffixe.</summary>
+    /// <summary>Affiche la progression dans un TextMeshPro, avec remap, dÃ©cimales et suffixe.</summary>
     public class SceneLoadingProgressText : MonoBehaviour
     {
         [Tooltip("Laisse vide pour utiliser le TMP_Text de ce GameObject")]
         public TMP_Text Text;
-        [Tooltip("Valeur affichée quand la progression est à 0")]
+        [Tooltip("Valeur affichÃ©e quand la progression est Ã  0")]
         public float RemapMin = 0f;
-        [Tooltip("Valeur affichée quand la progression est à 1")]
+        [Tooltip("Valeur affichÃ©e quand la progression est Ã  1")]
         public float RemapMax = 100f;
         public int NumberOfDecimals = 0;
-        [Tooltip("Texte ajouté après le nombre, ex : %")]
+        [Tooltip("Texte ajoutÃ© aprÃ¨s le nombre, ex : %")]
         public string Suffix = "%";
 
         void Awake()

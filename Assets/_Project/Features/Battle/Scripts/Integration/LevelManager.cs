@@ -1,4 +1,5 @@
-﻿using Core.Dialogue;
+using Core.Audio;
+using Core.Dialogue;
 using Core.Events;
 using Core.GameFlow;
 using Core.ServiceLocator;
@@ -18,12 +19,17 @@ public sealed class LevelManager : MonoBehaviour
     [Tooltip("Parent optionnel pour l'arène instanciée depuis LevelData.ArenaPrefab.")]
     [SerializeField, SceneObjectsOnly] private Transform _arenaParent;
 
+    [TitleGroup("Audio")]
+    [SerializeField, SceneObjectsOnly] private BattleAudioPresenter _battleAudioPresenter;
+
     [TitleGroup("UI & Databases")]
     [SerializeField] private UIDocument _uiDocument;
     [SerializeField, SceneObjectsOnly] private BattleResultController _resultScreen;
     [SerializeField, SceneObjectsOnly] private PauseScreenController _pauseScreen;
     [Required, SerializeField, AssetsOnly] private CardSpriteDatabase _spriteDatabase;
     [Required, SerializeField, AssetsOnly] private PokerHandDatabase _handDatabase;
+
+    
 
     [BoxGroup("Combat Rules")]
     [HorizontalGroup("Combat Rules/Row", LabelWidth = 130)]
@@ -64,6 +70,8 @@ public sealed class LevelManager : MonoBehaviour
     private BattlerAnimationPresenter _playerAnim;
     private BattlerAnimationPresenter _enemyAnim;
     private BattlePresenter _battlePresenter;
+    private HandDescriptionPresenter _handDescriptionPresenter;
+    private BattleDebugPresenter _debugPresenter;
 
     private GameObject _spawnedArenaInstance;
     private bool _isDialogueBlocking;
@@ -109,7 +117,7 @@ public sealed class LevelManager : MonoBehaviour
 
         IGameManager gameManager = GameServiceLocator.IsAvailable<IGameManager>() ? GameServiceLocator.Get<IGameManager>() : null;
 
-        if (gameManager != null && gameManager.RunState.HasSeenDialogue(nodeName))
+        if (gameManager != null && gameManager.RunState.IsNodeCleared(gameManager.RunState.ActiveNodeId))
         {
             onComplete?.Invoke();
             return;
@@ -134,6 +142,10 @@ public sealed class LevelManager : MonoBehaviour
         _enemyHud?.Dispose();
         _playerAnim?.Dispose();
         _enemyAnim?.Dispose();
+        _handPresenter?.Dispose();
+        _handDescriptionPresenter?.Dispose();
+        _debugPresenter?.Dispose();
+        _battleAudioPresenter?.Unbind();
 
         if (_battleManager != null)
             _battleManager.OnStateChanged -= HandleBattleStateChanged;
@@ -144,6 +156,9 @@ public sealed class LevelManager : MonoBehaviour
             _resultScreen.OnContinueClicked -= HandleContinueClicked;
             _resultScreen.OnReturnToMapClicked -= HandleReturnToMapClicked;
         }
+
+        if (_pauseScreen != null)
+            _pauseScreen.OnPaused -= HandlePaused;
 
         if (_spawnedArenaInstance != null)
             Destroy(_spawnedArenaInstance);
@@ -159,6 +174,10 @@ public sealed class LevelManager : MonoBehaviour
             Debug.LogError("[LevelManager] Aucun LevelData résolu — vérifie _levelResolver et son _debugFallbackLevel.");
 
         _currentLevel = level;
+
+        if (_currentLevel != null && _currentLevel.MusicCue != null && GameServiceLocator.IsAvailable<IAudioService>())
+            GameServiceLocator.Get<IAudioService>().PlayMusic(_currentLevel.MusicCue);
+
         _pendingResultState = null;
         _resultScreen?.Hide();
 
@@ -236,6 +255,7 @@ public sealed class LevelManager : MonoBehaviour
         comboBar?.Setup(_handDatabase);
 
         _handPresenter = new HandPresenter(root.Q<CardHandLayout>("hand-container"), _spriteDatabase);
+        _handDescriptionPresenter = new HandDescriptionPresenter(_cardSelection, _handPresenter, _handDatabase, root.Q<VisualElement>("hand-desc-banner"), root.Q<Label>("hand-desc-label"));
         _playerHud = new BattlerHud(player, root.Q<HealthBar>("player-hp-bar"));
         _enemyHud = new BattlerHud(enemy, root.Q<HealthBar>("ai-hp-bar"));
         _enemyTimerHud = new EnemyTimerHud(_battleManager, root.Q<TimerBar>("ai-timer-bar"));
@@ -248,9 +268,33 @@ public sealed class LevelManager : MonoBehaviour
 
         // 4. Branchement
         _battlePresenter = new BattlePresenter(_battleManager, _handPresenter, _cardSelection, comboBar);
+        _battleAudioPresenter?.Bind(_battleManager, _cardSelection, _handPresenter, _signalBridge);
         _handPresenter.Refresh(_deck.DrawUpTo(resolvedHandSize));
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (_pauseScreen != null)
+        {
+            UIDocument pauseDoc = _pauseScreen.GetComponent<UIDocument>();
+            if (pauseDoc != null)
+            {
+                _debugPresenter = new BattleDebugPresenter(
+                    pauseDoc.rootVisualElement,
+                    _battleManager,
+                    _deck,
+                    _handPresenter,
+                    () => _pauseScreen.Resume()); 
+            }
+        }
+
+        _pauseScreen.OnPaused += HandlePaused;
+#endif
+
         TryPlayBattleDialogue(_currentLevel != null ? _currentLevel.IntroDialogueNode : null, onComplete: null);
+    }
+
+    private void HandlePaused()
+    {
+        _debugPresenter?.Refresh();
     }
 
     private static GameObject ResolveBattlerVisual(

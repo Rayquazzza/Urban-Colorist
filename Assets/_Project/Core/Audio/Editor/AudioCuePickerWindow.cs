@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 
 public class AudioCuePickerWindow : EditorWindow
 {
-    // Dossiers à afficher en premier, dans cet ordre précis — le reste suit après, groupé par dossier
+    // Dossiers Ã  afficher en premier, dans cet ordre prÃ©cis â€” le reste suit aprÃ¨s, groupÃ© par dossier
     private static readonly string[] PriorityFolders = { "Assets/_Project/Core/Audio" };
 
     private sealed class CueEntry
@@ -70,7 +70,7 @@ public class AudioCuePickerWindow : EditorWindow
             .ToList();
     }
 
-    // Regroupe et trie : dossiers prioritaires d'abord (dans l'ordre donné), puis le reste par dossier
+    // Regroupe et trie : dossiers prioritaires d'abord (dans l'ordre donnÃ©), puis le reste par dossier
     private List<object> BuildDisplayItems(List<CueEntry> entries)
     {
         var items = new List<object>();
@@ -83,7 +83,7 @@ public class AudioCuePickerWindow : EditorWindow
                 .ToList();
             if (inFolder.Count == 0) continue;
 
-            items.Add($"— {folder} —");
+            items.Add($"â€” {folder} â€”");
             items.AddRange(inFolder);
         }
 
@@ -94,7 +94,7 @@ public class AudioCuePickerWindow : EditorWindow
 
         foreach (var group in remaining)
         {
-            items.Add($"— {group.Key} —");
+            items.Add($"â€” {group.Key} â€”");
             items.AddRange(group.OrderBy(e => e.Path));
         }
 
@@ -120,7 +120,7 @@ public class AudioCuePickerWindow : EditorWindow
         var label = (Label)element;
         var item = listView.itemsSource[index];
 
-        if (item is string header && header.StartsWith("—"))
+        if (item is string header && header.StartsWith("â€”"))
         {
             label.text = header;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
@@ -143,7 +143,7 @@ public class AudioCuePickerWindow : EditorWindow
     private void OnSelectionChanged(IEnumerable<object> selection)
     {
         var item = selection.FirstOrDefault();
-        if (item is not CueEntry entry) return; // ignore les en-têtes de groupe
+        if (item is not CueEntry entry) return; // ignore les en-tÃªtes de groupe
 
         var cue = AssetDatabase.LoadAssetAtPath<AudioCue>(entry.Path);
         if (cue == null) return;

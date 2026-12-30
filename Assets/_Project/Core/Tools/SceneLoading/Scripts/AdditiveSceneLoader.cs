@@ -8,20 +8,20 @@ using Tools;
 namespace Core.Tools
 {
     /// <summary>
-    /// Version additive : la scène de chargement est chargée PAR-DESSUS la scène d'origine.
-    /// À placer dans la scène de chargement (avec un Fader ou DirectionalFader du même ID).
+    /// Version additive : la scÃ¨ne de chargement est chargÃ©e PAR-DESSUS la scÃ¨ne d'origine.
+    /// Ã€ placer dans la scÃ¨ne de chargement (avec un Fader ou DirectionalFader du mÃªme ID).
     ///
-    /// Séquence :
-    /// delay avant fade d'entrée > entry fade (couvre) > delay après > [hold] > décharge origine > [hold]
-    /// > charge destination > delay avant activation > [hold] > activation > delay après
-    /// > [hold] > exit fade (découvre) > décharge la scène de chargement
+    /// SÃ©quence :
+    /// delay avant fade d'entrÃ©e > entry fade (couvre) > delay aprÃ¨s > [hold] > dÃ©charge origine > [hold]
+    /// > charge destination > delay avant activation > [hold] > activation > delay aprÃ¨s
+    /// > [hold] > exit fade (dÃ©couvre) > dÃ©charge la scÃ¨ne de chargement
     /// </summary>
     public class AdditiveSceneLoader : MonoBehaviour
     {
         const float AsyncProgressLimit = 0.9f;
 
         [Header("Settings")]
-        [Tooltip("Doit correspondre à l'ID du Fader ou du DirectionalFader")]
+        [Tooltip("Doit correspondre Ã  l'ID du Fader ou du DirectionalFader")]
         public int FaderID = 500;
 
         [Header("Progress Events")]
@@ -43,7 +43,7 @@ namespace Core.Tools
         public UnityEvent OnExitFade;
         public UnityEvent OnUnloadSceneLoader;
 
-        // État partagé entre la scène d'origine et la scène de chargement (static = survit aux changements de scène)
+        // Ã‰tat partagÃ© entre la scÃ¨ne d'origine et la scÃ¨ne de chargement (static = survit aux changements de scÃ¨ne)
         static string _sceneToLoad = "";
         static SceneLoadingSettings _settings;
         static Scene[] _initialScenes;
@@ -63,14 +63,14 @@ namespace Core.Tools
 
         // ---------------------------------------------------------------- API
 
-        /// <summary>Appelle ça depuis n'importe quelle scène.</summary>
+        /// <summary>Appelle Ã§a depuis n'importe quelle scÃ¨ne.</summary>
         public static void LoadScene(string sceneToLoad, SceneLoadingSettings settings = null)
         {
             settings = settings ?? new SceneLoadingSettings();
 
             if (_loadingInProgress)
             {
-                Debug.LogError("AdditiveSceneLoader : un chargement est déjà en cours.");
+                Debug.LogError("AdditiveSceneLoader : un chargement est dÃ©jÃ  en cours.");
                 return;
             }
 
@@ -91,7 +91,7 @@ namespace Core.Tools
             _loadingInProgress = true;
             _sceneToLoad = sceneToLoad;
             _settings = settings;
-            _initialScenes = GetScenesToUnload(settings.UnloadMethod); // AVANT de charger la scène de chargement
+            _initialScenes = GetScenesToUnload(settings.UnloadMethod); // AVANT de charger la scÃ¨ne de chargement
 
             Application.backgroundLoadingPriority = settings.ThreadPriority;
             SceneManager.LoadScene(settings.LoadingSceneName, LoadSceneMode.Additive);
@@ -121,7 +121,7 @@ namespace Core.Tools
         void Awake()
         {
             Time.timeScale = 1f; // on peut arriver ici depuis un menu pause
-            if (string.IsNullOrEmpty(_sceneToLoad) || _settings == null) return; // lancée directement dans l'éditeur
+            if (string.IsNullOrEmpty(_sceneToLoad) || _settings == null) return; // lancÃ©e directement dans l'Ã©diteur
             StartCoroutine(LoadSequence());
         }
 
@@ -162,7 +162,7 @@ namespace Core.Tools
             return _settings.ProgressBarSpeed;
         }
 
-        // ---------------------------------------------------------------- Séquence
+        // ---------------------------------------------------------------- SÃ©quence
 
         IEnumerator LoadSequence()
         {
@@ -172,14 +172,14 @@ namespace Core.Tools
 
             Notify(LoadingStatus.LoadStarted, OnLoadStarted);
 
-            // 1. delay avant fade d'entrée
+            // 1. delay avant fade d'entrÃ©e
             if (s.BeforeEntryFadeDelay > 0f)
             {
                 Notify(LoadingStatus.BeforeEntryFade, OnBeforeEntryFade);
                 yield return new WaitForSecondsRealtime(s.BeforeEntryFadeDelay);
             }
 
-            // 2. entry fade : le panneau couvre l'écran (l'ancienne scène est encore là dessous)
+            // 2. entry fade : le panneau couvre l'Ã©cran (l'ancienne scÃ¨ne est encore lÃ  dessous)
             if (s.EntryFadeDuration > 0f)
             {
                 Notify(LoadingStatus.EntryFade, OnEntryFade);
@@ -196,7 +196,7 @@ namespace Core.Tools
                 yield return new WaitForSecondsRealtime(s.AfterEntryFadeDelay);
             }
 
-            // 3. on décharge l'ancienne scène (invisible car couverte)
+            // 3. on dÃ©charge l'ancienne scÃ¨ne (invisible car couverte)
             yield return UnloadOriginScenes();
             yield return WaitWhileHeld(HoldPoint.AfterUnloadOrigin);
 
@@ -229,7 +229,7 @@ namespace Core.Tools
 
             yield return WaitWhileHeld(HoldPoint.BeforeExitReveal);
 
-            // 7. exit fade : le panneau repart, on découvre la nouvelle scène
+            // 7. exit fade : le panneau repart, on dÃ©couvre la nouvelle scÃ¨ne
             if (s.ExitFadeDuration > 0f)
             {
                 Notify(LoadingStatus.ExitFade, OnExitFade);
@@ -237,7 +237,7 @@ namespace Core.Tools
                 yield return new WaitForSecondsRealtime(s.ExitFadeDuration);
             }
 
-            // 8. on décharge la scène de chargement (ce qui détruit ce composant)
+            // 8. on dÃ©charge la scÃ¨ne de chargement (ce qui dÃ©truit ce composant)
             Notify(LoadingStatus.UnloadSceneLoader, OnUnloadSceneLoader);
             yield return null;
             AsyncOperation unloadLoader = SceneManager.UnloadSceneAsync(s.LoadingSceneName);
@@ -252,7 +252,7 @@ namespace Core.Tools
             {
                 if (!scene.IsValid() || !scene.isLoaded)
                 {
-                    Debug.LogWarning("AdditiveSceneLoader : scène invalide ignorée : " + scene.name);
+                    Debug.LogWarning("AdditiveSceneLoader : scÃ¨ne invalide ignorÃ©e : " + scene.name);
                     continue;
                 }
 
@@ -269,7 +269,7 @@ namespace Core.Tools
             op.allowSceneActivation = false;
             onOperation(op);
 
-            // la progression Unity s'arrête à 0.9 tant que l'activation est bloquée : on la normalise sur 0..1
+            // la progression Unity s'arrÃªte Ã  0.9 tant que l'activation est bloquÃ©e : on la normalise sur 0..1
             while (op.progress < AsyncProgressLimit)
             {
                 _loadProgress = Mathf.Clamp01(op.progress / AsyncProgressLimit);

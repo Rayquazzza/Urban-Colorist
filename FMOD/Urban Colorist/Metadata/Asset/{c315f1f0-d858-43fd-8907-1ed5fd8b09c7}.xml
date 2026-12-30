@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{c315f1f0-d858-43fd-8907-1ed5fd8b09c7}">
+		<property name="assetPath">
+			<value>SFX/DialogueBlip/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3defc9c3-6555-4feb-8db1-ff35e3ac73a6}</destination>
+		</relationship>
+	</object>
+</objects>

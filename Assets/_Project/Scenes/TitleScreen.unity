@@ -119,6 +119,52 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &806831225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 806831226}
+  - component: {fileID: 806831227}
+  m_Layer: 0
+  m_Name: "\U0001F3BC---Music---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &806831226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806831225}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &806831227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806831225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af2e3452b0455bd4bbfaa7bc2985a821, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.SceneMusicPlayer
+  _musicCue: {fileID: 11400000, guid: 3505794fd01e66c44b7fc76f5b0d9387, type: 2}
+  _stopIfEmpty: 0
 --- !u!1 &1528317133
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,6 +324,7 @@ GameObject:
   - component: {fileID: 1895777073}
   - component: {fileID: 1895777072}
   - component: {fileID: 1895777074}
+  - component: {fileID: 1895777075}
   m_Layer: 0
   m_Name: "\U0001F5A5\uFE0F---TitleScreen---"
   m_TagString: Untagged
@@ -337,6 +384,24 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1895777075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1895777071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd13bc7ccb20c804392e19a467536630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core.Audio::Core.Audio.UIAudioBinder
+  _hoverCue: {fileID: 11400000, guid: 6ea48025ec99e0f4c96923947775508a, type: 2}
+  _clickCue: {fileID: 11400000, guid: c4799465de520b24cb9e25d1cb2b599c, type: 2}
+  _backClickCue: {fileID: 11400000, guid: 9843f401ce1196b48bb652e17741fa37, type: 2}
+  _confirmClickCue: {fileID: 11400000, guid: 678c43b736afa4748ab3309e54be19cd, type: 2}
+  _minHoverInterval: 0.04
+  _minClickInterval: 0.03
 --- !u!1001 &3539082291714162766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -401,3 +466,4 @@ SceneRoots:
   - {fileID: 1528317137}
   - {fileID: 1895777073}
   - {fileID: 3539082291714162766}
+  - {fileID: 806831226}

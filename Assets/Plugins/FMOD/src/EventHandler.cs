@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 #if UNITY_UI_EXIST
 using UnityEngine.EventSystems;
 #endif

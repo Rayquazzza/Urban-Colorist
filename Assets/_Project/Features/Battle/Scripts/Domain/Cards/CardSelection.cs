@@ -10,7 +10,7 @@ public sealed class CardSelection
     public IReadOnlyList<Card> SelectedCards => _selectedCards;
     public PokerComboType CurrentCombo { get; private set; } = PokerComboType.Invalid;
 
-    // Utile aussi plus tard pour afficher un aperçu du combo en direct
+    // Utile aussi plus tard pour afficher un aperÃ§u du combo en direct
     public event Action<IReadOnlyList<Card>, PokerComboType> OnSelectionChanged;
 
     public CardSelection(DeckManager deck)

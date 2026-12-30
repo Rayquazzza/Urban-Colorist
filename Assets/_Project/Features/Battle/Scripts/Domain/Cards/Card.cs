@@ -1,8 +1,8 @@
 public enum Suit
 {
-    Clubs,    // Trèfle
+    Clubs,    // TrÃ¨fle
     Diamonds, // Carreau
-    Hearts,   // Cœur
+    Hearts,   // CÅ“ur
     Spades    // Pique
 }
 

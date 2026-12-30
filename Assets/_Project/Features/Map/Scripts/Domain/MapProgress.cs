@@ -52,7 +52,14 @@ namespace Features.Map
             return MapNodeState.Locked;
         }
 
-        public bool CanSelectNode(int index) => GetNodeState(index) == MapNodeState.Available;
+        public bool CanSelectNode(int index)
+        {
+            if (!TryGetNode(index, out var node) || node.NodeType == MapNodeType.Start)
+                return false;
+
+            MapNodeState state = GetNodeState(index);
+            return state == MapNodeState.Available || state == MapNodeState.Cleared;
+        }
 
         public bool TryGetNode(int index, out MapNodeData node)
         {

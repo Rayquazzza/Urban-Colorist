@@ -197,7 +197,7 @@
         <!-- FOOTER -->
         <ui:VisualElement class="settings-footer">
             <ui:Button name="reset-button" text="RÉINITIALISER" class="menu-button" />
-            <ui:Button name="back-button" text="RETOUR" class="menu-button" />
+            <ui:Button name="back-button" text="RETOUR" class="menu-button sfx-back" />
         </ui:VisualElement>
 
     </ui:VisualElement>

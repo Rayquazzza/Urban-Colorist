@@ -133,3 +133,51 @@
     top: 64px;   /* Ajuste si tu as déplacé ou redimensionné #ai-hp-bar */
     right: 30px; /* Remplace par left: 30px si ta barre ennemie est à gauche */
 }
+
+.hand-desc-anchor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 210px;
+    align-items: center;
+}
+
+.hand-desc-banner {
+    max-width: 720px;
+    padding: 10px 26px;
+    border-width: 2px;
+    border-color: rgb(18, 18, 22);
+    border-radius: 6px;
+    background-color: rgba(230, 46, 77, 0.92);
+
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.92 0.92;
+
+    transition-property: opacity, translate, scale;
+    transition-duration: 0.18s, 0.22s, 0.2s;
+    transition-timing-function: ease-out-cubic, ease-out-back, ease-out-cubic;
+}
+
+.hand-desc-banner--visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1 1;
+}
+
+.hand-desc-banner--dimmed {
+    opacity: 0.28;
+    scale: 0.97 0.97;
+}
+
+.hand-desc-banner--pulse {
+    scale: 1.06 1.06;
+}
+
+.hand-desc-label {
+    color: rgb(255, 255, 255);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

@@ -56,16 +56,16 @@ namespace Features.Settings
         {
             return mode switch
             {
-                FullScreenMode.ExclusiveFullScreen => "Plein écran",
+                FullScreenMode.ExclusiveFullScreen => "Plein Ã©cran",
                 FullScreenMode.FullScreenWindow => "Sans bordure",
-                FullScreenMode.Windowed => "Fenêtré",
+                FullScreenMode.Windowed => "FenÃªtrÃ©",
                 _ => mode.ToString()
             };
         }
 
         public static string GetFpsLimitLabel(int fps)
         {
-            return fps <= 0 ? "Illimité" : $"{fps} FPS";
+            return fps <= 0 ? "IllimitÃ©" : $"{fps} FPS";
         }
 
         public void Load()
@@ -111,7 +111,7 @@ namespace Features.Settings
             ResolutionWidth = Screen.currentResolution.width;
             ResolutionHeight = Screen.currentResolution.height;
             VSyncEnabled = true;
-            FpsLimitIndex = 0; // Illimité
+            FpsLimitIndex = 0; // IllimitÃ©
             QualityIndex = Mathf.Max(0, QualitySettings.names.Length - 1);
             Brightness = 0.5f;
         }
@@ -139,7 +139,7 @@ namespace Features.Settings
             if (brightnessVolume == null || brightnessVolume.profile == null)
                 return;
 
-            // .profile crée automatiquement une instance runtime sans modifier l'asset sur disque
+            // .profile crÃ©e automatiquement une instance runtime sans modifier l'asset sur disque
             if (brightnessVolume.profile.TryGet(out ColorAdjustments colorAdjustments))
             {
                 colorAdjustments.postExposure.overrideState = true;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{6824d4db-d88c-4033-b855-14e12562612e}">
+		<property name="assetPath">
+			<value>Music/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3defc9c3-6555-4feb-8db1-ff35e3ac73a6}</destination>
+		</relationship>
+	</object>
+</objects>

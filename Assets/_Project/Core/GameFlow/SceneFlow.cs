@@ -1,4 +1,4 @@
-﻿using Core.Events;
+using Core.Events;
 using Core.ServiceLocator;
 using UnityEngine;
 using UnityEngine.SceneManagement;

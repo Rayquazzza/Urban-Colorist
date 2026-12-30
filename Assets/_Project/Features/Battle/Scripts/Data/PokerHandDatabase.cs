@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -23,6 +23,20 @@ public class PokerHandDatabase : SerializedScriptableObject
 
         [LabelWidth(75)]
         public Schematic schematic;
+
+        [LabelWidth(75), TextArea(1, 2)]
+        [Tooltip("Balises disponibles : {dmg}, {name}")]
+        public string description;
+
+        public string GetFormattedDescription()
+        {
+            if (string.IsNullOrWhiteSpace(description))
+                return string.Empty;
+
+            return description
+                .Replace("{dmg}", baseDamage.ToString())
+                .Replace("{name}", string.IsNullOrWhiteSpace(displayName) ? comboType.ToString() : displayName);
+        }
     }
 
     [InfoBox("Chaque PokerComboType doit être unique.", InfoMessageType.Error, nameof(HasDuplicateCombos))]
@@ -128,4 +142,6 @@ public class PokerHandDatabase : SerializedScriptableObject
         return false;
     }
 #endif
+
+
 }

@@ -30,6 +30,6 @@ public static class SchematicRenameMigration
         }
 
         AssetDatabase.SaveAssets();
-        Debug.Log($"{count} Schematic(s) renommé(s).");
+        Debug.Log($"{count} Schematic(s) renommÃ©(s).");
     }
 }

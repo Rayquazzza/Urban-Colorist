@@ -371,7 +371,7 @@ MonoBehaviour:
   _bootstrapScene: Bootstrap
   _initialScene: TitleScreen
   _initialTransitionMode: 2
-  _returnToTitleOnDefeat: 1
+  _returnToTitleOnDefeat: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

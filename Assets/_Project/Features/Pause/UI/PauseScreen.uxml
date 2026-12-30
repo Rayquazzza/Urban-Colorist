@@ -17,7 +17,7 @@
 
             <!-- COLONNE DES 4 BOUTONS -->
             <ui:VisualElement name="menu-container" class="menu-container">
-                <ui:Button name="resume-button" text="REPRENDRE" class="menu-button menu-button--selected" />
+                <ui:Button name="resume-button" text="REPRENDRE" class="menu-button menu-button--selected sfx-confirm" />
                 <ui:Button name="options-button" text="OPTIONS" class="menu-button" />
                 <ui:Button name="map-button" text="RETOUR À LA MAP" class="menu-button" />
                 <ui:Button name="title-button" text="ÉCRAN TITRE" class="menu-button menu-button--last" />
@@ -30,14 +30,60 @@
 
         </ui:VisualElement>
 
+        <!-- ENCADRÉ DEBUG (visible uniquement en combat) -->
+        <ui:VisualElement name="debug-panel" class="debug-panel hidden">
+            <ui:VisualElement class="debug-header">
+                <ui:Label text="Debug" class="debug-title" />
+                <ui:Label name="debug-hand-count" text="0/15" class="debug-counter" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="PV ennemi" class="debug-row-label" />
+                <ui:VisualElement class="debug-buttons-wrap">
+                    <ui:Button name="debug-hp-m50" text="-50" focusable="false" class="debug-btn" />
+                    <ui:Button name="debug-hp-m10" text="-10" focusable="false" class="debug-btn" />
+                    <ui:Button name="debug-hp-p10" text="+10" focusable="false" class="debug-btn" />
+                    <ui:Button name="debug-hp-p50" text="+50" focusable="false" class="debug-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="debug-row debug-row--top">
+                <ui:Label text="Labo" class="debug-row-label" />
+                <ui:VisualElement class="debug-buttons-wrap">
+                    <ui:Button name="debug-add-card" text="+ carte" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-pair" text="Paire" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-twopair" text="Double paire" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-trips" text="Brelan" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-straight" text="Suite" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-flush" text="Couleur" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-full" text="Full" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-quads" text="Carré" focusable="false" class="debug-pill" />
+                    <ui:Button name="debug-add-straightflush" text="Quinte flush" focusable="false" class="debug-pill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="debug-sliders">
+                <ui:VisualElement class="debug-slider-row">
+                    <ui:Label text="Timer ennemi" class="debug-slider-label" />
+                    <ui:Slider name="debug-timer-slider" low-value="1" high-value="60" value="20" focusable="false" class="debug-slider" />
+                    <ui:Label name="debug-timer-value" text="20 s" class="debug-slider-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-slider-row">
+                    <ui:Label text="Retrait / action" class="debug-slider-label" />
+                    <ui:Slider name="debug-reduction-slider" low-value="0" high-value="20" value="5" focusable="false" class="debug-slider" />
+                    <ui:Label name="debug-reduction-value" text="5 s" class="debug-slider-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
         <!-- ENCADRÉ DE CONFIRMATION -->
         <ui:VisualElement name="confirm-overlay" class="confirm-overlay hidden">
             <ui:VisualElement name="confirm-box" class="confirm-box">
                 <ui:Label name="confirm-title" text="CONFIRMER" class="confirm-title" />
                 <ui:Label name="confirm-message" text="Es-tu sûr ?" class="confirm-message" />
                 <ui:VisualElement class="confirm-actions">
-                    <ui:Button name="confirm-cancel-button" text="ANNULER" class="menu-button confirm-button confirm-button--cancel" />
-                    <ui:Button name="confirm-accept-button" text="CONFIRMER" class="menu-button confirm-button confirm-button--danger" />
+                    <ui:Button name="confirm-cancel-button" text="ANNULER" class="menu-button confirm-button confirm-button--cancel sfx-back" />
+                    <ui:Button name="confirm-accept-button" text="CONFIRMER" class="menu-button confirm-button confirm-button--danger sfx-confirm" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

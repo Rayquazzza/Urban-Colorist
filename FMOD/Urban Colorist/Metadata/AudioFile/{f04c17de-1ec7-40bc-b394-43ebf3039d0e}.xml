@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{f04c17de-1ec7-40bc-b394-43ebf3039d0e}">
 		<property name="assetPath">
-			<value>888129__cat-fox_alex__creative-kick-design-tool-3.wav</value>
+			<value>UI/888129__cat-fox_alex__creative-kick-design-tool-3.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

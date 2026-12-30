@@ -20,11 +20,13 @@ namespace Features.Map
         [SerializeField] private Color _availableColor = Color.white;
         [SerializeField] private Color _clearedColor = new Color(0.95f, 0.2f, 0.3f, 1f);
         [SerializeField] private float _availableScale = 1.08f;
+        [SerializeField] private float _selectedScale = 1.15f;
 
         private Button _button;
         private RectTransform _rectTransform;
         private MapNodeType _nodeType = MapNodeType.Battle;
-        private Tween _revealTween;
+        private Tween _scaleTween;
+        private bool _isSelected;
 
         public int NodeIndex => _nodeIndex;
         public MapNodeState CurrentState { get; private set; } = MapNodeState.Locked;
@@ -41,7 +43,7 @@ namespace Features.Map
 
         private void OnDestroy()
         {
-            _revealTween?.Kill();
+            _scaleTween?.Kill();
             if (_button != null)
                 _button.onClick.RemoveListener(HandleClick);
         }
@@ -74,7 +76,8 @@ namespace Features.Map
 
         public void SetState(MapNodeState state)
         {
-            _revealTween?.Kill();
+            _scaleTween?.Kill();
+            _isSelected = false;
             CurrentState = state;
 
             if (_button == null)
@@ -89,7 +92,7 @@ namespace Features.Map
                 return;
             }
 
-            _button.interactable = state == MapNodeState.Available;
+            _button.interactable = state == MapNodeState.Available || state == MapNodeState.Cleared;
 
             if (_backgroundImage != null)
             {
@@ -101,13 +104,28 @@ namespace Features.Map
                 };
             }
 
-            float scale = state == MapNodeState.Available ? _availableScale : 1f;
+            float scale = GetBaseScale();
             transform.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        public void SetSelected(bool selected)
+        {
+            if (_nodeType == MapNodeType.Start || _isSelected == selected)
+                return;
+
+            _isSelected = selected;
+            float targetScale = selected ? _selectedScale : GetBaseScale();
+
+            _scaleTween?.Kill();
+            _scaleTween = transform
+                .DOScale(new Vector3(targetScale, targetScale, 1f), 0.15f)
+                .SetEase(Ease.OutBack);
         }
 
         public void PrepareHiddenForReveal()
         {
-            _revealTween?.Kill();
+            _scaleTween?.Kill();
+            _isSelected = false;
             CurrentState = MapNodeState.Locked;
 
             if (_button == null)
@@ -119,7 +137,8 @@ namespace Features.Map
 
         public void PlayRevealAsAvailable(float duration = 0.35f)
         {
-            _revealTween?.Kill();
+            _scaleTween?.Kill();
+            _isSelected = false;
             CurrentState = MapNodeState.Available;
 
             if (_button == null)
@@ -131,14 +150,19 @@ namespace Features.Map
                 _backgroundImage.color = _availableColor;
 
             transform.localScale = Vector3.zero;
-            _revealTween = transform
+            _scaleTween = transform
                 .DOScale(new Vector3(_availableScale, _availableScale, 1f), duration)
                 .SetEase(Ease.OutBack);
         }
 
+        private float GetBaseScale() => CurrentState == MapNodeState.Available ? _availableScale : 1f;
+
         private void HandleClick()
         {
-            if (CurrentState == MapNodeState.Available)
+            if (_nodeType == MapNodeType.Start)
+                return;
+
+            if (CurrentState == MapNodeState.Available || CurrentState == MapNodeState.Cleared)
                 OnClicked?.Invoke(_nodeIndex);
         }
     }

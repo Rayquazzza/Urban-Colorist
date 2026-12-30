@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 public class ScenePickerWindow : EditorWindow
 {
-    // Dossiers à afficher en premier, dans cet ordre précis — le reste suit après, groupé par dossier
+    // Dossiers Ã  afficher en premier, dans cet ordre prÃ©cis â€” le reste suit aprÃ¨s, groupÃ© par dossier
     private static readonly string[] PriorityFolders = { "Assets/_Project/Scenes" };
 
     private List<string> allScenePaths = new List<string>();
@@ -46,7 +46,7 @@ public class ScenePickerWindow : EditorWindow
         allScenePaths = guids.Select(AssetDatabase.GUIDToAssetPath).ToList();
     }
 
-    // Regroupe et trie : dossiers prioritaires d'abord (dans l'ordre donné), puis le reste par dossier
+    // Regroupe et trie : dossiers prioritaires d'abord (dans l'ordre donnÃ©), puis le reste par dossier
     private List<object> BuildDisplayItems(List<string> paths)
     {
         var items = new List<object>();
@@ -56,7 +56,7 @@ public class ScenePickerWindow : EditorWindow
             var inFolder = paths.Where(p => p.StartsWith(folder)).OrderBy(p => p).ToList();
             if (inFolder.Count == 0) continue;
 
-            items.Add($"— {folder} —");
+            items.Add($"â€” {folder} â€”");
             items.AddRange(inFolder);
         }
 
@@ -67,7 +67,7 @@ public class ScenePickerWindow : EditorWindow
 
         foreach (var group in remaining)
         {
-            items.Add($"— {group.Key} —");
+            items.Add($"â€” {group.Key} â€”");
             items.AddRange(group.OrderBy(p => p));
         }
 
@@ -91,7 +91,7 @@ public class ScenePickerWindow : EditorWindow
         var label = (Label)element;
         var item = listView.itemsSource[index];
 
-        if (item is string s && s.StartsWith("—"))
+        if (item is string s && s.StartsWith("â€”"))
         {
             label.text = s;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
@@ -107,13 +107,13 @@ public class ScenePickerWindow : EditorWindow
     private void OnSelectionChanged(IEnumerable<object> selection)
     {
         var item = selection.FirstOrDefault();
-        if (item is not string path || path.StartsWith("—")) return; // ignore le clic sur un en-tête de groupe
+        if (item is not string path || path.StartsWith("â€”")) return; // ignore le clic sur un en-tÃªte de groupe
 
         if (EditorSceneManager.GetActiveScene().isDirty)
         {
             bool save = EditorUtility.DisplayDialog(
-                "Scène modifiée",
-                "La scène actuelle a des modifications non sauvegardées. Sauvegarder avant de changer de scène ?",
+                "ScÃ¨ne modifiÃ©e",
+                "La scÃ¨ne actuelle a des modifications non sauvegardÃ©es. Sauvegarder avant de changer de scÃ¨ne ?",
                 "Sauvegarder", "Ignorer");
 
             if (save) EditorSceneManager.SaveOpenScenes();

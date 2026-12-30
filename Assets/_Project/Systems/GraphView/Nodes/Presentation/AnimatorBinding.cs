@@ -11,14 +11,14 @@ public class AnimatorBinding : BlackboardBinding
     {
         if (!blackBoard.TryGetValue<GameObject>(unitKey, out var unit) || unit == null)
         {
-            Debug.LogWarning($"[AnimatorBinding] Aucun GameObject trouvé pour la clé '{unitKey}'.");
+            Debug.LogWarning($"[AnimatorBinding] Aucun GameObject trouvÃ© pour la clÃ© '{unitKey}'.");
             return;
         }
 
         var animator = unit.GetComponentInChildren<Animator>();
         if (animator == null)
         {
-            Debug.LogWarning($"[AnimatorBinding] Aucun Animator trouvé sur '{unit.name}'.");
+            Debug.LogWarning($"[AnimatorBinding] Aucun Animator trouvÃ© sur '{unit.name}'.");
             return;
         }
 

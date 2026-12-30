@@ -202,3 +202,131 @@
     border-color: rgb(230, 46, 77);
     background-color: rgba(230, 46, 77, 0.2);
 }
+
+.debug-panel {
+    width: 740px;
+    margin-top: 24px;
+    padding: 14px 18px;
+    background-color: rgba(13, 18, 28, 0.94);
+    border-width: 1px;
+    border-color: rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    flex-direction: column;
+}
+
+.debug-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.debug-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(125, 211, 252);
+}
+
+.debug-counter {
+    font-size: 13px;
+    color: rgb(148, 163, 184);
+}
+
+.debug-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.debug-row--top {
+    align-items: flex-start;
+}
+
+.debug-row-label {
+    width: 96px;
+    flex-shrink: 0;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(226, 232, 240);
+    margin-top: 4px;
+}
+
+.debug-buttons-wrap {
+    flex-grow: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.debug-btn {
+    min-width: 56px;
+    height: 36px;
+    margin-right: 8px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(241, 245, 249);
+    background-color: rgba(20, 28, 42, 0.95);
+    border-width: 1px;
+    border-color: rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+}
+
+.debug-pill {
+    height: 28px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    font-size: 12px;
+    color: rgb(226, 232, 240);
+    background-color: rgba(20, 28, 42, 0.95);
+    border-width: 1px;
+    border-color: rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+}
+
+.debug-btn:hover,
+.debug-pill:hover {
+    background-color: rgb(42, 54, 76);
+    border-color: rgb(125, 211, 252);
+}
+
+.debug-btn:disabled,
+.debug-pill:disabled {
+    opacity: 0.35;
+}
+
+.debug-sliders {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-top-color: rgba(148, 163, 184, 0.16);
+}
+
+.debug-slider-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.debug-slider-label {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: rgb(203, 213, 225);
+}
+
+.debug-slider {
+    flex-grow: 1;
+    margin-right: 12px;
+}
+
+.debug-slider-value {
+    width: 54px;
+    flex-shrink: 0;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(241, 245, 249);
+    -unity-text-align: middle-right;
+}

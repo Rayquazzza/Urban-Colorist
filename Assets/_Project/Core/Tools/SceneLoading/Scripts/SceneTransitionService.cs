@@ -7,7 +7,7 @@ namespace Core.Tools
 {
     public sealed class SceneTransitionService : MonoBehaviour, ISceneTransitionService
     {
-        [Header("Mode par défaut")]
+        [Header("Mode par dÃ©faut")]
         [SerializeField] private SceneTransitionMode _defaultMode = SceneTransitionMode.Additive;
 
         [Header("Configuration Additive")]
@@ -38,7 +38,7 @@ namespace Core.Tools
             {
                 if (value == SceneTransitionMode.Default)
                 {
-                    Debug.LogWarning("[SceneTransitionService] DefaultMode ne peut pas être 'Default'. Valeur ignorée.");
+                    Debug.LogWarning("[SceneTransitionService] DefaultMode ne peut pas Ãªtre 'Default'. Valeur ignorÃ©e.");
                     return;
                 }
                 _defaultMode = value;
@@ -87,13 +87,13 @@ namespace Core.Tools
         {
             if (_isTransitioning)
             {
-                Debug.LogWarning($"[SceneTransitionService] Transition déjà en cours, '{sceneName}' ignoré.");
+                Debug.LogWarning($"[SceneTransitionService] Transition dÃ©jÃ  en cours, '{sceneName}' ignorÃ©.");
                 return;
             }
 
             if (string.IsNullOrEmpty(sceneName))
             {
-                Debug.LogError("[SceneTransitionService] Nom de scène vide.");
+                Debug.LogError("[SceneTransitionService] Nom de scÃ¨ne vide.");
                 return;
             }
 

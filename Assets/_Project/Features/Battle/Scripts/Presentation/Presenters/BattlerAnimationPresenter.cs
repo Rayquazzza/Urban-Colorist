@@ -22,8 +22,8 @@ public sealed class BattlerAnimationPresenter : IDisposable
     {
         if (amount <= 0 || _battler.IsDead || _animator == null) return;
 
-        // CrossFade/Play redémarre proprement l'anim si plusieurs hits s'enchaînent vite
-        // (contrairement à SetTrigger qui peut rester "armé" ou être ignoré).
+        // CrossFade/Play redÃ©marre proprement l'anim si plusieurs hits s'enchaÃ®nent vite
+        // (contrairement Ã  SetTrigger qui peut rester "armÃ©" ou Ãªtre ignorÃ©).
         _animator.CrossFadeInFixedTime(HitStateHash, 0.05f, 0, 0f);
     }
 

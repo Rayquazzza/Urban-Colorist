@@ -142,9 +142,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd13bc7ccb20c804392e19a467536630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core.Audio::Core.Audio.UIAudioBinder
-  _hoverCue: {fileID: 0}
-  _clickCue: {fileID: 0}
-  _backClickCue: {fileID: 0}
-  _confirmClickCue: {fileID: 0}
+  _hoverCue: {fileID: 11400000, guid: 6ea48025ec99e0f4c96923947775508a, type: 2}
+  _clickCue: {fileID: 11400000, guid: c4799465de520b24cb9e25d1cb2b599c, type: 2}
+  _backClickCue: {fileID: 11400000, guid: 9843f401ce1196b48bb652e17741fa37, type: 2}
+  _confirmClickCue: {fileID: 11400000, guid: 678c43b736afa4748ab3309e54be19cd, type: 2}
   _minHoverInterval: 0.04
   _minClickInterval: 0.03

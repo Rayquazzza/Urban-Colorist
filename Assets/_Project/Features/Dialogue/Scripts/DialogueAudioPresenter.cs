@@ -21,7 +21,7 @@ namespace Features.Dialogue
             [Min(0f)] public float MinBlipInterval;
         }
 
-        [Header("Boîte de dialogue")]
+        [Header("BoÃ®te de dialogue")]
         [SerializeField] private AudioCue _boxOpenCue;
         [SerializeField] private AudioCue _boxCloseCue;
 
@@ -33,7 +33,7 @@ namespace Features.Dialogue
         [Header("Radio / Agence")]
         [SerializeField] private string _radioSpeakerName = "Agence";
         [SerializeField] private AudioCue _radioStaticCue;
-        [Tooltip("Coche si le grésillement est une boucle continue à couper quand un autre personnage parle.")]
+        [Tooltip("Coche si le grÃ©sillement est une boucle continue Ã  couper quand un autre personnage parle.")]
         [SerializeField] private bool _loopRadioStatic;
         [SerializeField] private AudioCue _radioDuckSnapshotCue;
 
