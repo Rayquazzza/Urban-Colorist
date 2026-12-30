@@ -4,7 +4,7 @@ using System;
 namespace Core.Audio
 {
     /// <summary>
-    /// Les "tracks" logiques du jeu. Chacune correspond à un bus FMOD (chemins configurables dans FMODAudioManager).
+    /// Les "tracks" logiques du jeu. Chacune correspond Ã  un bus FMOD (chemins configurables dans FMODAudioManager).
     /// </summary>
     public enum AudioBus
     {
@@ -15,7 +15,7 @@ namespace Core.Audio
     }
 
     /// <summary>
-    /// Référence opaque vers un son en cours de lecture.
+    /// RÃ©fÃ©rence opaque vers un son en cours de lecture.
     /// Le reste du jeu ne manipule jamais d'EventInstance FMOD directement : uniquement ce handle.
     /// </summary>
     public readonly struct AudioHandle : IEquatable<AudioHandle>

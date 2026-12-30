@@ -4,15 +4,15 @@ using UnityEngine;
 namespace Core.Audio
 {
     /// <summary>
-    /// Une "fiche son" : un asset éditable qui dit quel event FMOD jouer et comment.
+    /// Une "fiche son" : un asset Ã©ditable qui dit quel event FMOD jouer et comment.
     /// </summary>
     [CreateAssetMenu(menuName = "Audio/Audio Cue", fileName = "Cue_")]
     public class AudioCue : ScriptableObject
     {
-        [Tooltip("L'event FMOD à jouer")]
+        [Tooltip("L'event FMOD Ã  jouer")]
         public EventReference Event;
 
-        [Tooltip("Si coché, le son survit aux changements de scène")]
+        [Tooltip("Si cochÃ©, le son survit aux changements de scÃ¨ne")]
         public bool Persistent;
     }
 }
