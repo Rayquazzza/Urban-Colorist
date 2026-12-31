@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{c277af9f-1541-40a7-8835-a3655d682fee}">
+		<property name="assetPath">
+			<value>UI/Card Play.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.47960416666666666</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3defc9c3-6555-4feb-8db1-ff35e3ac73a6}</destination>
+		</relationship>
+	</object>
+</objects>

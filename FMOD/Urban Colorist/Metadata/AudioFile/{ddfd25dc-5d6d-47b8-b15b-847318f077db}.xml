@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{ddfd25dc-5d6d-47b8-b15b-847318f077db}">
 		<property name="assetPath">
-			<value>Victory Sound.wav</value>
+			<value>SFX/Victory Sound.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
