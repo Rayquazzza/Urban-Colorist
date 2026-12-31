@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b962e5996068f54faf668c6b38525c2, type: 3}
+  m_Name: SuitColorPalette
+  m_EditorClassIdentifier: Battle::SuitColorPalette
+  _clubsColor: {r: 0.6784314, g: 0.29803923, b: 0.9490196, a: 1}
+  _diamondsColor: {r: 1, g: 0.8509804, b: 0.14901961, a: 1}
+  _heartsColor: {r: 0.95, g: 0.2, b: 0.3, a: 1}
+  _spadesColor: {r: 0.2, g: 0.55, b: 1, a: 1}
