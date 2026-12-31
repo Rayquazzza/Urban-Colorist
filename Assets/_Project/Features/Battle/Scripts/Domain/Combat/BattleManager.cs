@@ -20,22 +20,35 @@ public sealed class BattleManager
     public float EnemyTimeRemaining => _enemyTimer;
     public float TimeReductionPerHand => _timeReductionPerHand;
 
+    public float DrawInterval => _drawInterval;
+    public float DrawTimeRemaining => _drawTimer;
+    public int MaxAutoDrawHandSize => _maxAutoDrawHandSize;
+    public int CurrentHandCount => _deck != null && _deck.Hand != null ? _deck.Hand.Count : 0;
+    public bool IsHandFullForAutoDraw => _maxAutoDrawHandSize > 0 && CurrentHandCount >= _maxAutoDrawHandSize;
+
     private readonly DeckManager _deck;
     private readonly PokerHandDatabase _handDatabase;
     private readonly IReadOnlyList<EnemyPatternEntry> _enemyPatterns;
     private float _attackInterval;
     private readonly PokerHandEvaluator _handEvaluator = new();
     private readonly int _minHandSize;
+    private readonly float _drawInterval;
+    private readonly int _maxAutoDrawHandSize;
 
     private float _enemyTimer;
+    private float _drawTimer;
+    private bool _wasDrawFull;
+    private int _lastReportedHandCount = -1;
     private int _currentPatternIndex;
     private float _timeReductionPerHand;
 
     public event Action<BattleState> OnStateChanged;
     public event Action<float, float> OnEnemyTimerChanged;
+    public event Action<float, float, int, int, bool> OnDrawTimerChanged;
     public event Action<CombatActionRequest> OnActionRequested;
     public event Action<PokerComboType, int> OnPlayerHandPlayed;
     public event Action<int> OnCardsDrawn;
+    public event Action<IReadOnlyList<Card>> OnAutoCardsDrawn;
 
     public BattleManager(
         IBattler player,
@@ -45,7 +58,9 @@ public sealed class BattleManager
         float attackInterval,
         IReadOnlyList<EnemyPatternEntry> enemyPatterns,
         int minHandSize = 8,
-        float timeReductionPerHand = 5f)
+        float timeReductionPerHand = 5f,
+        float drawInterval = 10f,
+        int maxAutoDrawHandSize = 10)
     {
         Player = player;
         Ai = ai;
@@ -55,13 +70,28 @@ public sealed class BattleManager
         _enemyPatterns = enemyPatterns ?? Array.Empty<EnemyPatternEntry>();
         _minHandSize = minHandSize;
         _timeReductionPerHand = timeReductionPerHand;
+        _drawInterval = Mathf.Max(0f, drawInterval);
+        _maxAutoDrawHandSize = Mathf.Max(0, maxAutoDrawHandSize);
 
         _enemyTimer = AttackInterval;
+        _drawTimer = _drawInterval;
     }
 
     public void Tick(float deltaTime)
     {
         AdvanceEnemyTimer(deltaTime);
+        AdvanceDrawTimer(deltaTime);
+    }
+
+    public void RefreshDrawTimerDisplay()
+    {
+        if (_drawInterval <= 0f || _maxAutoDrawHandSize <= 0)
+            return;
+
+        int handCount = CurrentHandCount;
+        bool isFull = handCount >= _maxAutoDrawHandSize;
+        _wasDrawFull = isFull;
+        EmitDrawTimerChanged(handCount, isFull);
     }
 
     public bool PlayCards(IReadOnlyList<Card> cards, out List<Card> drawnCards)
@@ -85,7 +115,7 @@ public sealed class BattleManager
         OnPlayerHandPlayed?.Invoke(combo, damage);
 
         OnActionRequested?.Invoke(new CombatActionRequest(
-            this, Player, Ai, damage, schematic, isPlayerAction: true));
+            this, Player, Ai, damage, schematic, isPlayerAction: true, playedCards: cardList));
 
         if (State == BattleState.Fighting)
             AdvanceEnemyTimer(_timeReductionPerHand);
@@ -95,9 +125,77 @@ public sealed class BattleManager
             drawnCards = _deck.DrawUpTo(_minHandSize);
             if (drawnCards.Count > 0)
                 OnCardsDrawn?.Invoke(drawnCards.Count);
+
+            // Met immédiatement à jour l'état du compteur (ex. passage de 10 à 9 cartes)
+            AdvanceDrawTimer(0f);
         }
 
         return true;
+    }
+
+    private void AdvanceDrawTimer(float deltaTime)
+    {
+        if (State != BattleState.Fighting || _drawInterval <= 0f || _maxAutoDrawHandSize <= 0)
+            return;
+
+        int handCount = CurrentHandCount;
+        if (handCount >= _maxAutoDrawHandSize)
+        {
+            _drawTimer = _drawInterval;
+            if (!_wasDrawFull || _lastReportedHandCount != handCount)
+            {
+                _wasDrawFull = true;
+                EmitDrawTimerChanged(handCount, isFull: true);
+            }
+            return;
+        }
+
+        _wasDrawFull = false;
+
+        if (deltaTime > 0f)
+            _drawTimer -= deltaTime;
+
+        while (_drawTimer <= 0f)
+        {
+            handCount = CurrentHandCount;
+            if (handCount >= _maxAutoDrawHandSize)
+            {
+                _drawTimer = _drawInterval;
+                _wasDrawFull = true;
+                EmitDrawTimerChanged(handCount, isFull: true);
+                return;
+            }
+
+            List<Card> drawn = _deck.DrawUpTo(handCount + 1);
+            if (drawn == null || drawn.Count == 0)
+            {
+                // Pioche et défausse épuisées : on réarme sans boucler à l'infini
+                _drawTimer = _drawInterval;
+                break;
+            }
+
+            OnAutoCardsDrawn?.Invoke(drawn);
+            OnCardsDrawn?.Invoke(drawn.Count);
+
+            handCount = CurrentHandCount;
+            if (handCount >= _maxAutoDrawHandSize)
+            {
+                _drawTimer = _drawInterval;
+                _wasDrawFull = true;
+                EmitDrawTimerChanged(handCount, isFull: true);
+                return;
+            }
+
+            _drawTimer += _drawInterval;
+        }
+
+        EmitDrawTimerChanged(CurrentHandCount, isFull: false);
+    }
+
+    private void EmitDrawTimerChanged(int handCount, bool isFull)
+    {
+        _lastReportedHandCount = handCount;
+        OnDrawTimerChanged?.Invoke(Mathf.Max(0f, _drawTimer), _drawInterval, handCount, _maxAutoDrawHandSize, isFull);
     }
 
     private void AdvanceEnemyTimer(float amount)

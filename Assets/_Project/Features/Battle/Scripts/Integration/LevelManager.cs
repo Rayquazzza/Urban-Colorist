@@ -9,6 +9,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 public sealed class LevelManager : MonoBehaviour
 {
@@ -39,6 +40,14 @@ public sealed class LevelManager : MonoBehaviour
     [MinValue(0f), SuffixLabel("s", overlay: true), SerializeField]
     private float _timeReductionPerHand = 5f;
 
+    [HorizontalGroup("Combat Rules/DrawRow", LabelWidth = 130)]
+    [MinValue(0f), SuffixLabel("s", overlay: true), SerializeField]
+    private float _autoDrawInterval = 10f;
+
+    [HorizontalGroup("Combat Rules/DrawRow")]
+    [MinValue(1), SerializeField]
+    private int _maxAutoDrawHandSize = 10;
+
     [TitleGroup("Scene & Timeline")]
     [FoldoutGroup("Scene & Timeline/Timeline", expanded: true)]
     [Required, SerializeField, SceneObjectsOnly] private PlayableDirector _playSkillDirector;
@@ -51,6 +60,9 @@ public sealed class LevelManager : MonoBehaviour
 
     [FoldoutGroup("Scene & Timeline/Battlers")]
     [Required, SerializeField, SceneObjectsOnly] private GameObject _enemyObject;
+
+    [FoldoutGroup("Scene & Timeline/Battlers")]
+    [Required, SerializeField, SceneObjectsOnly] private GraffitiVFXPresenter _graffitiPresenter;
 
     [TitleGroup("Battler Stats (Fallback)")]
     [MinValue(1), SerializeField] private int _playerMaxHp = 30;
@@ -66,12 +78,14 @@ public sealed class LevelManager : MonoBehaviour
     private HandPresenter _handPresenter;
     private BattlerHud _playerHud;
     private BattlerHud _enemyHud;
+    private DrawTimerHud _drawTimerHud;
     private EnemyTimerHud _enemyTimerHud;
     private BattlerAnimationPresenter _playerAnim;
     private BattlerAnimationPresenter _enemyAnim;
     private BattlePresenter _battlePresenter;
     private HandDescriptionPresenter _handDescriptionPresenter;
     private BattleDebugPresenter _debugPresenter;
+
 
     private GameObject _spawnedArenaInstance;
     private bool _isDialogueBlocking;
@@ -145,10 +159,17 @@ public sealed class LevelManager : MonoBehaviour
         _handPresenter?.Dispose();
         _handDescriptionPresenter?.Dispose();
         _debugPresenter?.Dispose();
+        _drawTimerHud?.Dispose();
         _battleAudioPresenter?.Unbind();
+        if(_graffitiPresenter != null)
+            _graffitiPresenter?.Unbind();
 
         if (_battleManager != null)
+        {
             _battleManager.OnStateChanged -= HandleBattleStateChanged;
+            _battleManager.OnAutoCardsDrawn -= HandleAutoCardsDrawn;
+        }
+            
 
         if (_resultScreen != null)
         {
@@ -236,10 +257,13 @@ public sealed class LevelManager : MonoBehaviour
             enemyConfig != null ? enemyConfig.AttackInterval : 20f,
             enemyConfig?.Patterns,
             resolvedHandSize,
-            _timeReductionPerHand
+            _timeReductionPerHand,
+            _autoDrawInterval,
+            _maxAutoDrawHandSize
         );
 
         _battleManager.OnStateChanged += HandleBattleStateChanged;
+        _battleManager.OnAutoCardsDrawn += HandleAutoCardsDrawn;
 
         // Les ancres _playerObject / _enemyObject restent les racines côté CombatSequenceRunner
         _sequenceRunner = new CombatSequenceRunner(
@@ -247,7 +271,8 @@ public sealed class LevelManager : MonoBehaviour
             _playSkillDirector,
             _signalBridge,
             _playerObject,
-            _enemyObject
+            _enemyObject,
+            _graffitiPresenter
         );
 
         // 3. Vues / Presenters
@@ -269,7 +294,9 @@ public sealed class LevelManager : MonoBehaviour
         // 4. Branchement
         _battlePresenter = new BattlePresenter(_battleManager, _handPresenter, _cardSelection, comboBar);
         _battleAudioPresenter?.Bind(_battleManager, _cardSelection, _handPresenter, _signalBridge);
+        _graffitiPresenter?.Bind(_signalBridge);
         _handPresenter.Refresh(_deck.DrawUpTo(resolvedHandSize));
+        _drawTimerHud = new DrawTimerHud(_battleManager, root.Q<VisualElement>("draw-timer-bar"));
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (_pauseScreen != null)
@@ -375,6 +402,11 @@ public sealed class LevelManager : MonoBehaviour
             OverrideDefeatBehavior = true,
             ReturnToTitleOnDefeat = false
         });
+    }
+
+    private void HandleAutoCardsDrawn(IReadOnlyList<Card> drawnCards)
+    {
+        _handPresenter?.AddCards(drawnCards);
     }
 
 }

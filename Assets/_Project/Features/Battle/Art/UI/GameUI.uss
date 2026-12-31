@@ -181,3 +181,50 @@
     -unity-text-align: middle-center;
     white-space: normal;
 }
+
+.draw-timer {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 300px;
+    height: 18px;
+    justify-content: center;
+}
+
+.draw-timer__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(18, 18, 22, 0.85);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.draw-timer__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background-color: rgb(245, 197, 66);
+}
+
+.draw-timer__label {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.draw-timer--full .draw-timer__fill {
+    background-color: rgba(245, 197, 66, 0.35);
+}
+
+.draw-timer--full .draw-timer__label {
+    color: rgba(255, 255, 255, 0.8);
+}

@@ -10,4 +10,10 @@
     </ui:VisualElement>
     <ComboBar name="combo-bar" style="bottom: 0;"/>
     <TimerBar name="ai-timer-bar" back-left="project://database/Assets/_Project/Features/Battle/UI/Sprites/bar/barBack_horizontalLeft.png?fileID=21300000&amp;guid=b8e8bbe8ee7b9a8479f4eff6dbd4d876&amp;type=3#barBack_horizontalLeft" back-mid="project://database/Assets/_Project/Features/Battle/UI/Sprites/bar/barBack_horizontalMid.png?fileID=21300000&amp;guid=6d79ebe40f6e1ff46851b89ef214476c&amp;type=3#barBack_horizontalMid" back-right="project://database/Assets/_Project/Features/Battle/UI/Sprites/bar/barBack_horizontalRight.png?fileID=21300000&amp;guid=6634e88f800caaf4fb8e1b653143e7a9&amp;type=3#barBack_horizontalRight" fill-left="project://database/Assets/_Project/Features/Battle/UI/Sprites/Bar/barBlue_horizontalLeft.png?fileID=21300000&amp;guid=9fd437ea1894e8348bc82ff7f7fa367c&amp;type=3#barBlue_horizontalLeft" fill-mid="project://database/Assets/_Project/Features/Battle/UI/Sprites/Bar/barBlue_horizontalBlue.png?fileID=21300000&amp;guid=e34cde2afa494ee4d8a4fbd08d46b740&amp;type=3#barBlue_horizontalBlue" fill-right="project://database/Assets/_Project/Features/Battle/UI/Sprites/Bar/barBlue_horizontalRight.png?fileID=21300000&amp;guid=b841e4ecda74c204cb387362ec54a6fa&amp;type=3#barBlue_horizontalRight"/>
+    <ui:VisualElement name="draw-timer-bar" class="draw-timer" picking-mode="Ignore">
+        <ui:VisualElement class="draw-timer__track" picking-mode="Ignore">
+            <ui:VisualElement name="draw-timer-fill" class="draw-timer__fill" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:Label name="draw-timer-label" text="Pioche : 10.0s" class="draw-timer__label" picking-mode="Ignore"/>
+    </ui:VisualElement>
 </ui:UXML>
