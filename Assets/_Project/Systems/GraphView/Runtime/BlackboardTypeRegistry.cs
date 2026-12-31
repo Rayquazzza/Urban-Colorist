@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -19,3 +20,4 @@ public static class BlackboardTypeRegistry
         return builtins.Concat(custom);
     }
 }
+#endif

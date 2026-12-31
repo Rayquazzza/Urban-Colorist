@@ -10,7 +10,5 @@ public static class SchematicLookup
         if (string.IsNullOrEmpty(path)) return null;
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Schematic>().FirstOrDefault();
     }
-#endif
 }
-
-
+#endif

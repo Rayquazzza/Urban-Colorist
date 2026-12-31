@@ -115,7 +115,6 @@ public class PokerHandDatabase : SerializedScriptableObject
 #endif
     }
 
-#if UNITY_EDITOR
     private bool HasDuplicateCombos()
     {
         var seen = new HashSet<PokerComboType>();
@@ -141,7 +140,6 @@ public class PokerHandDatabase : SerializedScriptableObject
 
         return false;
     }
-#endif
 
 
 }

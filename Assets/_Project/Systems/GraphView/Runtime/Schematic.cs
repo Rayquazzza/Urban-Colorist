@@ -5,13 +5,12 @@ using UnityEditor;
 #endif
 using UnityEngine;
 
-
 [CreateAssetMenu()]
 public class Schematic : ScriptableObject
 {
     public Node rootNode;
 
-    public Node.State treeState  = Node.State.Running;
+    public Node.State treeState = Node.State.Running;
 
     public List<Node> nodes = new List<Node>();
 
@@ -21,12 +20,12 @@ public class Schematic : ScriptableObject
 
     public Node.State Update()
     {
-        if(rootNode.state == Node.State.Running)
+        if (rootNode.state == Node.State.Running)
         {
             treeState = rootNode.Update();
         }
 
-       return treeState;
+        return treeState;
     }
 
 #if UNITY_EDITOR
@@ -63,7 +62,7 @@ public class Schematic : ScriptableObject
     public void AddChild(Node parent, Node child)
     {
         DecoratorNode decorator = parent as DecoratorNode;
-        if(decorator)
+        if (decorator)
         {
             Undo.RecordObject(decorator, "Schematic (Add Child)");
             decorator.child = child;
@@ -71,15 +70,15 @@ public class Schematic : ScriptableObject
         }
 
         RootNode rootNode = parent as RootNode;
-        if(rootNode)
+        if (rootNode)
         {
             Undo.RecordObject(rootNode, "Schematic (Add Child)");
             rootNode.child = child;
             EditorUtility.SetDirty(rootNode);
-        }   
+        }
 
         CompositeNode composite = parent as CompositeNode;
-        if(composite)
+        if (composite)
         {
             Undo.RecordObject(composite, "Schematic (Add Child)");
             composite.children.Add(child);
@@ -94,7 +93,7 @@ public class Schematic : ScriptableObject
         {
             Undo.RecordObject(decorator, "Schematic (Remove Child)");
             decorator.child = null;
-            EditorUtility.SetDirty(decorator);  
+            EditorUtility.SetDirty(decorator);
         }
 
         RootNode rootNode = parent as RootNode;
@@ -112,31 +111,6 @@ public class Schematic : ScriptableObject
             composite.children.Remove(child);
             EditorUtility.SetDirty(composite);
         }
-    }
-
-    public List<Node> GetChildren(Node parent)
-    {
-        List<Node> children = new List<Node>();
-
-        DecoratorNode decorator = parent as DecoratorNode;
-        if (decorator && decorator.child != null)
-        {
-            children.Add(decorator.child);
-        }
-
-        RootNode rootNode = parent as RootNode;
-        if (rootNode && rootNode.child != null)
-        {
-            children.Add(rootNode.child);
-        }
-
-        CompositeNode composite = parent as CompositeNode;
-        if (composite)
-        {
-            return composite.children;
-        }
-
-        return children;
     }
 
     public void AddBlackboardEntry(string name, Type type)
@@ -163,6 +137,32 @@ public class Schematic : ScriptableObject
         AssetDatabase.SaveAssets();
     }
 #endif
+
+    public List<Node> GetChildren(Node parent)
+    {
+        List<Node> children = new List<Node>();
+
+        DecoratorNode decorator = parent as DecoratorNode;
+        if (decorator && decorator.child != null)
+        {
+            children.Add(decorator.child);
+        }
+
+        RootNode rootNode = parent as RootNode;
+        if (rootNode && rootNode.child != null)
+        {
+            children.Add(rootNode.child);
+        }
+
+        CompositeNode composite = parent as CompositeNode;
+        if (composite)
+        {
+            return composite.children;
+        }
+
+        return children;
+    }
+
     public void Traverse(Node node, System.Action<Node> visiter)
     {
         if (node == null) return;
@@ -170,6 +170,7 @@ public class Schematic : ScriptableObject
         List<Node> children = GetChildren(node);
         children.ForEach(n => Traverse(n, visiter));
     }
+
     public Schematic Clone()
     {
         Schematic tree = Instantiate(this);
@@ -178,7 +179,7 @@ public class Schematic : ScriptableObject
         Traverse(tree.rootNode, n =>
         {
             tree.nodes.Add(n);
-            n.blackBoard = tree.blackBoard; 
+            n.blackBoard = tree.blackBoard;
         });
         return tree;
     }
