@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public sealed class CombatActionRequest
 {
     public BattleManager BattleManager { get; }
@@ -6,6 +8,7 @@ public sealed class CombatActionRequest
     public int Damage { get; }
     public Schematic Schematic { get; }
     public bool IsPlayerAction { get; }
+    public IReadOnlyList<Card> PlayedCards { get; }
 
     public CombatActionRequest(
         BattleManager battleManager,
@@ -13,7 +16,8 @@ public sealed class CombatActionRequest
         IBattler target,
         int damage,
         Schematic schematic,
-        bool isPlayerAction)
+        bool isPlayerAction,
+        IReadOnlyList<Card> playedCards = null)
     {
         BattleManager = battleManager;
         Caster = caster;
@@ -21,5 +25,6 @@ public sealed class CombatActionRequest
         Damage = damage;
         Schematic = schematic;
         IsPlayerAction = isPlayerAction;
+        PlayedCards = playedCards;
     }
 }

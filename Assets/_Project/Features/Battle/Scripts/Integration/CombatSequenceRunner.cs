@@ -1,3 +1,4 @@
+using Features.Battle;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,7 @@ public sealed class CombatSequenceRunner : IDisposable
     private readonly TimelineSignalBridge _signalBridge;
     private readonly GameObject _playerObject;
     private readonly GameObject _enemyObject;
+    private readonly GraffitiVFXPresenter _graffitiPresenter;
 
     private readonly Queue<CombatActionRequest> _queue = new();
     private Schematic _activeTree;
@@ -21,13 +23,15 @@ public sealed class CombatSequenceRunner : IDisposable
         PlayableDirector director,
         TimelineSignalBridge signalBridge,
         GameObject playerObject,
-        GameObject enemyObject)
+        GameObject enemyObject,
+        GraffitiVFXPresenter graffitiPresenter = null)
     {
         _battleManager = battleManager;
         _director = director;
         _signalBridge = signalBridge;
         _playerObject = playerObject;
         _enemyObject = enemyObject;
+        _graffitiPresenter = graffitiPresenter;
 
         _battleManager.OnActionRequested += Enqueue;
     }
@@ -87,6 +91,10 @@ public sealed class CombatSequenceRunner : IDisposable
         bb.SetValue(CombatBlackboardKeys.TargetObject, request.IsPlayerAction ? _enemyObject : _playerObject);
         bb.SetValue(CombatBlackboardKeys.Damage, request.Damage);
         bb.SetValue(CombatBlackboardKeys.IsPlayerAction, request.IsPlayerAction);
+        bb.SetValue(CombatBlackboardKeys.PlayedCards, request.PlayedCards);
+
+        if (_graffitiPresenter != null)
+            bb.SetValue(CombatBlackboardKeys.GraffitiPresenter, _graffitiPresenter);
 
         if (_director != null)
             bb.SetValue(CombatBlackboardKeys.Director, _director);
