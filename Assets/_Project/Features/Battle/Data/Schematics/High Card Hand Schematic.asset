@@ -34,6 +34,9 @@ MonoBehaviour:
   guid: 0605859cd0ddc05499d00af0f47fb269
   position: {x: 12.000061, y: 461.60004}
   timeline: {fileID: 11400000, guid: e97cb5a6cb225a448a6b23ad218c8a27, type: 2}
+  defaultGraffitiLayers:
+  - {fileID: 21300000, guid: b610770b132537e45ad047d4007a4fe4, type: 3}
+  variants: []
 --- !u!114 &-2503238978578813834
 MonoBehaviour:
   m_ObjectHideFlags: 0
